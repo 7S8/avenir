@@ -16,6 +16,8 @@ All text and lists are in [`js/content.js`](js/content.js), in both languages. T
 
 Colours and layout are in `css/style.css`.
 
+After changing any file in `css` or `js`, raise the number in every `?v=13` in `index.html` (all to the same new number). Browsers keep old files for a while, and the new number makes them load the fresh ones.
+
 ## Put it online with GitHub Pages
 
 1. Open the repository's **Settings → Pages**.
