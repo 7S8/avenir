@@ -14,7 +14,7 @@
 */
 {
   const COLOR = "#ff4fa3", CELL = 12, BRUSH = 28;    // symbol colour, cell and trail size in px
-  const FADE = .95, DRAG = .885, PUSH = .22;         // ink and speed kept per step, how hard the pointer pushes
+  const FADE = .958, DRAG = .885, PUSH = .22;         // ink and speed kept per step, how hard the pointer pushes
   const WORD = "avenir";                             // what the letters say
 
   const cv = document.getElementById("symbols"), x = cv.getContext("2d"), places = document.querySelectorAll("[data-symbols]");
@@ -129,7 +129,7 @@
       for (let i = 0, px = CELL / 2; px < W + CELL; i++, px += CELL) {
         let d = thick(px, y); if (d < .012) continue;
         alive = true; d *= open; if (d < .012) continue;
-        x.globalAlpha = .22 * d ** 1.35; x.fillRect(i * side, j * side, side, side);
+        x.globalAlpha = .44 * d ** 1.7; x.fillRect(i * side, j * side, side, side);
         const k = spell(i, j); if (k === WORD.length) continue;
         const s = clamp((d - .02) / .1, 0, 1), noise = Math.sin(i * 127.1 + j * 311.7 + beat * 74.7) * 43758.5453;
         const glow = clamp(.3 + d * 1.6 + (noise - Math.floor(noise) - .5) * .14, 0, 1), hot = clamp((d - .55) / .4, 0, .9);

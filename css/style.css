@@ -59,8 +59,8 @@ h2+.sub{margin-top:18px}
 .burger[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}
 .burger[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
-/* White pill with a pink sheen */
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:99px;color:#111;font-weight:500;white-space:nowrap;background:radial-gradient(90px 60px at 82% 100%,#ff8fc4,transparent 72%),#f6f5f7}
+/* White pill */
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:99px;color:#111;font-weight:500;white-space:nowrap;background:#f6f5f7}
 .pill:hover{background-color:#ffdcec}
 .pill.small{min-height:44px;padding:0 20px;font-size:15px}
 
@@ -218,12 +218,15 @@ dd{font-size:clamp(42px,6vw,84px);font-weight:600;line-height:1;letter-spacing:-
 footer{padding-top:clamp(56px,7vw,96px)}
 .foot{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:36px 16px}
 .tagline{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.035em;max-width:13em}
+.tagline .key{color:var(--hot)}
 .foot h3{font-size:16px;font-weight:600;margin-bottom:8px}
 .foot div div>*{display:block;color:var(--mute);padding-block:8px;font-size:16px}
 .foot a:hover,.foot button:hover,.legal a:hover{color:var(--ink)}
 .legal{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(40px,5vw,72px);padding-block:12px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-.legal a{min-height:44px;display:inline-flex;align-items:center}
-footer canvas{width:min(1400px,100% - 2*var(--gut));margin:12px auto 40px;aspect-ratio:358.5/128}
+.legal a{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.legal a::after{content:"↑";content:"↑"/""}
+/* the sign moves up so that only the peak of the logo rises through the line, between the two texts */
+footer canvas{width:min(1400px,100% - 2*var(--gut));margin:calc(min(1400px,100% - 2*var(--gut))*-.1) auto clamp(24px,2.6vw,40px);aspect-ratio:358.5/128;position:relative;pointer-events:none}
 
 .toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translate(-50%,90px);background:#fff;color:#111;padding:14px 22px;border-radius:99px;font-weight:500;transition:transform .35s,visibility .35s;max-width:calc(100% - 32px);visibility:hidden;box-shadow:0 8px 40px rgb(0 0 0/.4)}
 .toast.on{transform:translate(-50%,0);visibility:visible}

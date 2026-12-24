@@ -16,7 +16,8 @@
   - Ecosystem: `status: "soon"` shows a "Soon" label, `status: "live"` removes it.
     `art` is the moving picture: "planet", "pulse", "eye", "signal" or "crowd".
   - Links: put the full address in `url`. While it is empty, a click says "Link coming soon".
-  - A line break in a big title is written as \n. In `mission.lead`, *stars* mark the pink words.
+  - A line break in a big title is written as \n. In `mission.lead` and
+    `footer.tagline`, *stars* mark the pink words.
 */
 window.AVENIR = {
   meta: {
@@ -421,7 +422,7 @@ window.AVENIR = {
   },
 
   footer: {
-    tagline: { ru: "AVENIR: место, где возможности становятся ближе.", en: "AVENIR: the place where opportunities get closer." },
+    tagline: { ru: "AVENIR: место, где *возможности становятся ближе.*", en: "AVENIR: the place where *opportunities get closer.*" },
     sections: { ru: "Разделы", en: "Explore" },
     ecosystem: { ru: "Экосистема", en: "Ecosystem" },
     follow: { ru: "Соцсети", en: "Follow" },
