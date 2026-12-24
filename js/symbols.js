@@ -15,12 +15,12 @@
   const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 
   const cv = document.getElementById("symbols"), x = cv.getContext("2d"), places = document.querySelectorAll("[data-symbols]");
-  const still = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
   let W = 0, H = 0, D = 1, side = 0, atlas = null;
   let g = 8, nx = 0, ny = 0, u, v, ink, a, b, p, q, div; // simulation grid: speed (u, v), ink, pressure
-  let raf = 0, last = 0, debt = 0, spot = null, goal = null, idleAt = performance.now() + 900, way = 0;
+  let raf = 0, last = 0, debt = 0, spot = null, goal = null;
 
   function size() {
     W = cv.clientWidth; H = cv.clientHeight; D = Math.min(2, devicePixelRatio || 1);
@@ -36,9 +36,9 @@
   }
 
   // pour ink and push along the stretch the pointer has just travelled
-  function pour(x0, y0, x1, y1, power = 1) {
+  function pour(x0, y0, x1, y1) {
     const mx = x1 - x0, my = y1 - y0, len = Math.hypot(mx, my), r = BRUSH * 2.6, l2 = len * len || 1;
-    const add = Math.min(1, .3 + len * .05) * power, i0 = clamp(Math.floor((Math.min(x0, x1) - r) / g), 1, nx - 2), i1 = clamp(Math.ceil((Math.max(x0, x1) + r) / g), 1, nx - 2);
+    const add = Math.min(1, .3 + len * .05), i0 = clamp(Math.floor((Math.min(x0, x1) - r) / g), 1, nx - 2), i1 = clamp(Math.ceil((Math.max(x0, x1) + r) / g), 1, nx - 2);
     const j0 = clamp(Math.floor((Math.min(y0, y1) - r) / g), 1, ny - 2), j1 = clamp(Math.ceil((Math.max(y0, y1) + r) / g), 1, ny - 2);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const cx = i * g, cy = j * g, f = clamp(((cx - x0) * mx + (cy - y0) * my) / l2, 0, 1);
@@ -95,18 +95,12 @@
   function frame(now) {
     raf = 0;
     debt = Math.min(debt + (now - last) * .06, 3); last = now; // steps are 1/60 s on any screen
-    // on phones a quiet trail wanders over the first screen until it is scrolled away
-    const roam = touch.matches && scrollY < H * .6;
     while (debt >= 1) {
       debt--;
       if (goal) { const s = spot || goal; pour(s.x, s.y, goal.x, goal.y); spot = goal; goal = null; }
-      else if (roam && now > idleAt) {
-        const at = t => [W * (.5 + .42 * Math.sin(t * .83)), H * (.42 + .3 * Math.sin(t * 1.27 + 1))];
-        pour(...at(way), ...at(way + .022), .5); way += .022;
-      }
       step();
     }
-    if (paint(now) || goal || roam) wake(); else { u.fill(0); v.fill(0); ink.fill(0); debt = 0; }
+    if (paint(now) || goal) wake(); else { u.fill(0); v.fill(0); ink.fill(0); debt = 0; }
   }
   function wake() { if (!raf && !document.hidden && !still.matches) { if (performance.now() - last > 200) { last = performance.now() - 17; } raf = requestAnimationFrame(frame); } }
   const lead = (px, py) => { goal = { x: px, y: py }; wake(); };
@@ -114,10 +108,9 @@
   addEventListener("pointermove", e => { if (e.pointerType !== "touch") lead(e.clientX, e.clientY); }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { spot = null; });
   // touch events keep coming while the page scrolls, pointer events do not
-  const finger = e => { const t = e.touches[0]; if (!t) return; if (e.type === "touchstart") spot = null; idleAt = performance.now() + 1600; lead(t.clientX, t.clientY); };
+  const finger = e => { const t = e.touches[0]; if (!t) return; if (e.type === "touchstart") spot = null; lead(t.clientX, t.clientY); };
   addEventListener("touchstart", finger, { passive: true });
   addEventListener("touchmove", finger, { passive: true });
-  addEventListener("scroll", () => { if (touch.matches) wake(); }, { passive: true });
   addEventListener("visibilitychange", wake);
   addEventListener("resize", () => { if (cv.clientWidth !== W || cv.clientHeight !== H) { size(); wake(); } });
   size(); wake();
