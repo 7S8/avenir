@@ -1,35 +1,35 @@
 /*
-  Pink symbols that flow like smoke behind the cursor or a finger.
+  Small pink letters, "avenir avenir avenir", that flow like smoke behind the cursor or a finger.
 
   A small fluid simulation runs underneath: the pointer pushes it and pours in "ink",
-  the ink drifts, swirls and thins out. Each 12 px cell shows a symbol: the thicker
-  the ink, the denser the symbol.
+  the ink drifts, swirls and thins out. Each 12 px cell holds one letter: the thicker
+  the ink, the brighter the letter.
 
-  The symbols appear only in sections marked with data-symbols in index.html: add or
+  The letters appear only in sections marked with data-symbols in index.html: add or
   remove that word to choose where. The canvas lies above the globe and below
   everything else, so it works on black sections; coloured ones cover it.
 */
 {
-  const COLOR = "#ff4fa3", CELL = 12, BRUSH = 23;    // symbol colour, cell and trail size in px
+  const COLOR = "#ff4fa3", CELL = 12, BRUSH = 28;    // symbol colour, cell and trail size in px
   const FADE = .95, DRAG = .885, PUSH = .22;         // ink and speed kept per step, how hard the pointer pushes
-  const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+  const WORD = "avenir";                             // what the letters say
 
   const cv = document.getElementById("symbols"), x = cv.getContext("2d"), places = document.querySelectorAll("[data-symbols]");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
-  let W = 0, H = 0, D = 1, side = 0, atlas = null;
+  let W = 0, H = 0, D = 1, side = 0, atlas = null; // atlas: the letters in pink, below them in white
   let g = 8, nx = 0, ny = 0, u, v, ink, a, b, p, q, div; // simulation grid: speed (u, v), ink, pressure
   let raf = 0, last = 0, debt = 0, spot = null, goal = null;
 
   function size() {
     W = cv.clientWidth; H = cv.clientHeight; D = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.round(W * D); cv.height = Math.round(H * D); side = Math.round(CELL * D);
-    atlas = document.createElement("canvas"); atlas.width = side * RAMP.length; atlas.height = side;
+    atlas = document.createElement("canvas"); atlas.width = side * WORD.length; atlas.height = side * 2;
     const t = atlas.getContext("2d");
-    t.fillStyle = COLOR; t.textAlign = "center"; t.textBaseline = "middle";
+    t.textAlign = "center"; t.textBaseline = "middle";
     t.font = `700 ${side * .74}px ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace`;
-    [...RAMP].forEach((c, i) => t.fillText(c, side * (i + .5), side * .55));
+    [COLOR, "#fff"].forEach((color, j) => { t.fillStyle = color; [...WORD].forEach((c, i) => t.fillText(c, side * (i + .5), side * (j + .55))); });
     g = Math.max(7, Math.sqrt(W * H / 22000));
     nx = Math.ceil(W / g) + 2; ny = Math.ceil(H / g) + 2;
     [u, v, ink, a, b, p, q, div] = Array.from({ length: 8 }, () => new Float32Array(nx * ny));
@@ -73,6 +73,9 @@
     return (ink[k] * (1 - fx) + ink[k + 1] * fx) * (1 - fy) + (ink[k + nx] * (1 - fx) + ink[k + nx + 1] * fx) * fy;
   }
 
+  // the word repeats along a row with a space after it, and each row is shifted like bricks
+  const spell = (i, j) => (i + j * 3) % (WORD.length + 1);
+
   function paint(now) {
     x.clearRect(0, 0, cv.width, cv.height); x.fillStyle = COLOR;
     const zones = [...places].map(e => e.getBoundingClientRect()), beat = Math.floor(now / 100);
@@ -83,9 +86,11 @@
         let d = thick(px, y); if (d < .012) continue;
         alive = true; d *= open; if (d < .012) continue;
         x.globalAlpha = .22 * d ** 1.35; x.fillRect(i * side, j * side, side, side);
+        const k = spell(i, j); if (k === WORD.length) continue;
         const s = clamp((d - .02) / .1, 0, 1), noise = Math.sin(i * 127.1 + j * 311.7 + beat * 74.7) * 43758.5453;
-        const c = Math.floor(clamp(d + (noise - Math.floor(noise) - .5) * .05, 0, .999) * RAMP.length);
-        x.globalAlpha = s * s * (3 - 2 * s); x.drawImage(atlas, c * side, 0, side, side, i * side, j * side, side, side);
+        const glow = clamp(.3 + d * 1.6 + (noise - Math.floor(noise) - .5) * .14, 0, 1), hot = clamp((d - .55) / .4, 0, .9);
+        x.globalAlpha = s * s * (3 - 2 * s) * glow; x.drawImage(atlas, k * side, 0, side, side, i * side, j * side, side, side);
+        if (hot) { x.globalAlpha = hot; x.drawImage(atlas, k * side, side, side, side, i * side, j * side, side, side); }
       }
     }
     x.globalAlpha = 1;
