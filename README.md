@@ -32,7 +32,7 @@ To use your own domain, enter it under **Custom domain** on the same page.
 | `js/content.js` | All text, opportunities, projects and links |
 | `js/main.js` | Language switch, filters, checklists, cities |
 | `js/globe.js`, `js/earth.js` | The night Earth and its light map |
-| `js/symbols.js` | Small "avenir" letters that light up under the cursor or a finger, in sections marked `data-symbols` |
+| `js/symbols.js` | Small "avenir" letters that light up under the cursor or a finger, in sections marked `data-symbols`, and the big AVENIR sign in the footer |
 | `js/scenes.js` | Moving dotted pictures on the ecosystem steps |
 | `js/art.js`, `js/land.js`, `js/logo.js` | Dotted pictures, map shape, logo and icons |
 | `assets/` | Logo files and favicon |

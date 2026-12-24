@@ -8,6 +8,9 @@
   The letters appear only in sections marked with data-symbols in index.html: add or
   remove that word to choose where. The canvas lies above the globe and below
   everything else, so it works on black sections; coloured ones cover it.
+
+  The same ink colours the big word in the footer, canvas[data-word]: the logo is built
+  of plus signs, and where the trail touches them they turn pink and thicker.
 */
 {
   const COLOR = "#ff4fa3", CELL = 12, BRUSH = 28;    // symbol colour, cell and trail size in px
@@ -15,6 +18,9 @@
   const WORD = "avenir";                             // what the letters say
 
   const cv = document.getElementById("symbols"), x = cv.getContext("2d"), places = document.querySelectorAll("[data-symbols]");
+  const SIGNS = "++xX**##%@", GREY = [201, 202, 209], HOT = [255, 46, 147]; // the big word: from rest to full ink
+  const AFTERGLOW = .982;                            // how slowly the big word cools down
+
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
@@ -33,6 +39,44 @@
     g = Math.max(7, Math.sqrt(W * H / 22000));
     nx = Math.ceil(W / g) + 2; ny = Math.ceil(H / g) + 2;
     [u, v, ink, a, b, p, q, div] = Array.from({ length: 8 }, () => new Float32Array(nx * ny));
+  }
+
+  // the big word: which cells the logo covers, and every sign in every colour
+  const word = document.querySelector("canvas[data-word]"), wx = word.getContext("2d");
+  let cell = 1, left = 0, spots = [], heat = null, level = null, signs = null;
+  function build() {
+    const w = word.clientWidth, N = SIGNS.length; if (!w) return;
+    word.width = Math.round(w * D); word.height = Math.round(word.clientHeight * D);
+    cell = Math.round(clamp(w / 128, 5, 10.5) * D);
+    const cols = Math.floor(word.width / cell), rows = Math.floor(word.height / cell), { box, d } = window.AVENIR_SHAPES.word;
+    const [bx, by, bw, bh] = box.split(" ").map(Number), sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h }).getContext("2d");
+    left = (word.width - cols * cell) >> 1;
+    const t = sheet(cols, rows); t.setTransform(cols / bw, 0, 0, rows / bh, -bx * cols / bw, -by * rows / bh); t.fill(new Path2D(d), "evenodd");
+    const cover = t.getImageData(0, 0, cols, rows).data;
+    spots = []; for (let k = 0; k < cols * rows; k++) if (cover[k * 4 + 3] > 115) spots.push([k % cols, k / cols | 0]);
+    heat = new Float32Array(spots.length); level = new Int8Array(spots.length).fill(-1);
+    // each sign sits on a black square, so the small letters of the trail do not show through
+    const s = sheet(cell * N, cell); s.fillStyle = "#08080a"; s.fillRect(0, 0, cell * N, cell);
+    const type = size => { s.font = `700 ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace`; };
+    s.textAlign = "center"; s.lineWidth = cell * .07; s.lineJoin = "round";
+    [...SIGNS].forEach((c, i) => {
+      const f = Math.min(1, i / (N - 3)), ink = m => [m.actualBoundingBoxLeft + m.actualBoundingBoxRight, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent];
+      type(100); type(cell * 82 / Math.max(...ink(s.measureText(c)))); const m = s.measureText(c); // every sign fills its square
+      s.fillStyle = s.strokeStyle = `rgb(${GREY.map((g, n) => Math.round(g + (HOT[n] - g) * f))})`;
+      const at = [c, cell * (i + .5), cell / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2];
+      s.fillText(...at); s.strokeText(...at);
+    });
+    signs = s.canvas; tint(1);
+  }
+  function tint(keep) {
+    const r = word.getBoundingClientRect(), top = SIGNS.length - 1; let warm = false;
+    for (let n = 0; n < spots.length; n++) {
+      const X = left + spots[n][0] * cell, Y = spots[n][1] * cell;
+      heat[n] = Math.max(heat[n] * keep, thick(r.left + (X + cell / 2) / D, r.top + (Y + cell / 2) / D));
+      const l = Math.round(Math.min(1, heat[n] * 1.6) * top); if (l) warm = true;
+      if (l !== level[n]) { level[n] = l; wx.drawImage(signs, l * cell, 0, cell, cell, X, Y, cell, cell); }
+    }
+    return warm;
   }
 
   // pour ink and push along the stretch the pointer has just travelled
@@ -99,13 +143,14 @@
 
   function frame(now) {
     raf = 0;
-    debt = Math.min(debt + (now - last) * .06, 3); last = now; // steps are 1/60 s on any screen
+    const passed = Math.min((now - last) * .06, 3); debt = Math.min(debt + passed, 3); last = now; // steps are 1/60 s on any screen
     while (debt >= 1) {
       debt--;
       if (goal) { const s = spot || goal; pour(s.x, s.y, goal.x, goal.y); spot = goal; goal = null; }
       step();
     }
-    if (paint(now) || goal) wake(); else { u.fill(0); v.fill(0); ink.fill(0); debt = 0; }
+    const lit = paint(now), warm = tint(AFTERGLOW ** passed);
+    if (lit || warm || goal) wake(); else { u.fill(0); v.fill(0); ink.fill(0); debt = 0; }
   }
   function wake() { if (!raf && !document.hidden && !still.matches) { if (performance.now() - last > 200) { last = performance.now() - 17; } raf = requestAnimationFrame(frame); } }
   const lead = (px, py) => { if (![...places].some(e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < H; })) return; goal = { x: px, y: py }; wake(); };
@@ -118,5 +163,5 @@
   addEventListener("touchmove", finger, { passive: true });
   addEventListener("visibilitychange", wake);
   addEventListener("resize", () => { if (cv.clientWidth !== W || cv.clientHeight !== H) { size(); wake(); } });
-  size(); wake();
+  size(); new ResizeObserver(build).observe(word); wake();
 }

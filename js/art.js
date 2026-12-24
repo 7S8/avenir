@@ -1,4 +1,4 @@
-/* Small dotted pictures for the cards and the footer. Colour comes from CSS `color`. */
+/* Small dotted pictures for the cards. Colour comes from CSS `color`. */
 {
   const LAND = window.AVENIR_LAND, S = window.AVENIR_SHAPES;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -69,35 +69,17 @@
       const c = document.createElement("canvas").getContext("2d");
       half(x, W, H, Math.max(7, k * 5.2), (px, y) => c.isPointInPath(p, (px - ox) / k + bx, (y - oy) / k + by, "evenodd") ? .95 : .14);
     },
-    wordmark(x, W, H, cv) {
-      const [bx, by, bw] = S.word.box.split(" ").map(Number), k = W / bw, p = new Path2D(S.word.d), c = document.createElement("canvas").getContext("2d");
-      const step = Math.max(3.4, W / 170), m = cv.pointer, hot = [];
-      half(x, W, H, step, (px, y) => {
-        if (!c.isPointInPath(p, px / k + bx, y / k + by, "evenodd")) return 0;
-        const near = m ? clamp(1 - Math.hypot(px - m.x, y - m.y) / (W * .11)) : 0;
-        if (near > .05) { hot.push([px, y, near]); return 0; }
-        return .72;
-      });
-      x.fillStyle = "#ff2e93"; x.beginPath();
-      for (const [a, b, n] of hot) { const r = step * (.34 + .16 * n); x.moveTo(a + r, b); x.arc(a, b, r, 0, 7); }
-      x.fill();
-    },
   };
 
   const paint = cv => {
     const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
     const d = Math.min(2, devicePixelRatio || 1), x = cv.getContext("2d");
     cv.width = W * d; cv.height = H * d; x.scale(d, d); x.fillStyle = getComputedStyle(cv).color;
-    (ART[cv.dataset.art] || ART.peak)(x, W, H, cv);
+    (ART[cv.dataset.art] || ART.peak)(x, W, H);
   };
   const sizes = new ResizeObserver(es => es.forEach(e => paint(e.target)));
   window.AVENIR_ART = {
     names: ["world", "people", "pins", "ripple", "peak"],
     scan() { sizes.disconnect(); for (const cv of document.querySelectorAll("canvas[data-art]")) sizes.observe(cv); },
   };
-  if (matchMedia("(hover:hover)").matches) {
-    const cv = document.querySelector('[data-art="wordmark"]');
-    cv.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); cv.pointer = { x: e.clientX - b.left, y: e.clientY - b.top }; paint(cv); });
-    cv.addEventListener("pointerleave", () => { cv.pointer = null; paint(cv); });
-  }
 }
