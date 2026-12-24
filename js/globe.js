@@ -139,17 +139,18 @@ void main(){
     get size() { return { W, H, dpr, r: place.r }; },
   };
   if (opt.drag) {
-    canvas.style.touchAction = "pan-y"; canvas.style.cursor = "grab";
+    const grip = opt.grip || canvas; // the element that catches the pointer
+    grip.style.touchAction = "pan-y"; grip.style.cursor = "grab";
     let moved = 0;
-    canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; moved = 0; target = null; vel = 0; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; wake(); });
-    canvas.addEventListener("pointermove", e => {
+    grip.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; moved = 0; target = null; vel = 0; grip.setPointerCapture(e.pointerId); grip.style.cursor = "grabbing"; wake(); });
+    grip.addEventListener("pointermove", e => {
       if (!drag) return;
       const k = 57 / place.r, dx = e.clientX - drag.x, dy = e.clientY - drag.y, dt = Math.max(8, e.timeStamp - drag.t) / 1000;
       lon -= dx * k; lat = Math.max(-50, Math.min(60, lat + dy * k)); vel = -dx * k / dt * .5; moved += Math.abs(dx) + Math.abs(dy);
       drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; opt.rest = performance.now() + 5000; wake();
     });
-    const up = e => { if (!drag) return; drag = null; canvas.style.cursor = "grab"; if (e.type === "pointerup" && moved < 6) { const b = canvas.getBoundingClientRect(); opt.tap?.(e.clientX - b.left, e.clientY - b.top); } wake(); };
-    canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+    const up = e => { if (!drag) return; drag = null; grip.style.cursor = "grab"; if (e.type === "pointerup" && moved < 6) { const b = canvas.getBoundingClientRect(); opt.tap?.(e.clientX - b.left, e.clientY - b.top); } wake(); };
+    grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
   }
   const ro = new ResizeObserver(size); ro.observe(canvas);
   const io = new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; if (seen) { last = performance.now(); wake(); } }); io.observe(canvas);

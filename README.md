@@ -32,6 +32,7 @@ To use your own domain, enter it under **Custom domain** on the same page.
 | `js/content.js` | All text, opportunities, projects and links |
 | `js/main.js` | Language switch, filters, checklists, cities |
 | `js/globe.js`, `js/earth.js` | The night Earth and its light map |
+| `js/symbols.js` | Symbols that light up under the cursor or a finger |
 | `js/art.js`, `js/land.js`, `js/logo.js` | Dotted pictures, map shape, logo and icons |
 | `assets/` | Logo files and favicon |
 

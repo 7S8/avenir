@@ -114,7 +114,8 @@
       x.stroke();
     }
     x.font = "600 15px Geist, system-ui, sans-serif"; x.textBaseline = "middle";
-    for (const c of G.cities) {
+    // the latest city goes last, so its name is never covered by another dot
+    for (const c of [...G.cities].sort((a, b) => (a.id === lit.at(-1)) - (b.id === lit.at(-1)))) {
       const s = map.project(c.lat, c.lon); if (s.z < .04) continue;
       const on = lit.includes(c.id), top = c.id === lit.at(-1);
       x.fillStyle = on ? "#ff2e93" : "#fff"; x.beginPath(); x.arc(s.x, s.y, on ? 6.5 : 4, 0, 7); x.fill();
@@ -206,7 +207,7 @@
       place(W, H) { const c = $(".hero-copy"), r = Math.min(960, W * .42 + 210); return { x: W / 2, y: c.offsetTop + c.offsetHeight + Math.min(70, W * .05 + 34) + r, r }; },
     });
     map = window.AVENIR_GLOBE($("#map"), {
-      lat: 24, lon: 34, spin: 2.4, flare: .4, gain: 1.35, drag: true,
+      lat: 24, lon: 34, spin: 2.4, flare: .4, gain: 1.35, drag: true, grip: $(".globe"),
       place(W, H) { return { x: W / 2, y: H / 2, r: Math.min(W, H) * .455 }; },
       after: now => map && drawCities(now),
       tap(px, py) {
