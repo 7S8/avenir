@@ -54,8 +54,16 @@
         <form class="filters" id="filters">
           <input type="search" id="f-q" autocomplete="off">
           <div class="two">
-            <label><span data-t="catalog.type"></span><select id="f-type"></select></label>
-            <label><span data-t="catalog.country"></span><select id="f-country"></select></label>
+            <div class="pick" data-pick="type">
+              <span id="l-type" data-t="catalog.type"></span>
+              <button type="button" id="f-type" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="o-type" aria-labelledby="l-type f-type"></button>
+              <ul id="o-type" role="listbox" aria-labelledby="l-type" hidden></ul>
+            </div>
+            <div class="pick" data-pick="country">
+              <span id="l-country" data-t="catalog.country"></span>
+              <button type="button" id="f-country" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="o-country" aria-labelledby="l-country f-country"></button>
+              <ul id="o-country" role="listbox" aria-labelledby="l-country" hidden></ul>
+            </div>
           </div>
           <div class="two">
             <button type="button" class="chip" id="f-saved" aria-pressed="false" data-t="catalog.savedOnly"></button>
@@ -148,6 +156,7 @@
 <script src="js/land.js"></script>
 <script src="js/content.js"></script>
 <script src="js/art.js"></script>
+<script src="js/scenes.js"></script>
 <script src="js/earth.js"></script>
 <script src="js/globe.js"></script>
 <script src="js/main.js"></script>

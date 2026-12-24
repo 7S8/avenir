@@ -9,7 +9,7 @@ It is a plain static site: no build step, no dependencies to install. Open `inde
 All text and lists are in [`js/content.js`](js/content.js), in both languages. The notes at the top of that file explain how to add:
 
 - "What we offer" cards
-- opportunities (new types and countries appear in the filters by themselves)
+- opportunities (the type and country filters fill themselves and show up once there are two or more choices)
 - projects
 - cities on the globe
 - social media links
@@ -32,7 +32,8 @@ To use your own domain, enter it under **Custom domain** on the same page.
 | `js/content.js` | All text, opportunities, projects and links |
 | `js/main.js` | Language switch, filters, checklists, cities |
 | `js/globe.js`, `js/earth.js` | The night Earth and its light map |
-| `js/symbols.js` | Symbols that light up under the cursor or a finger, in sections marked `data-symbols` |
+| `js/symbols.js` | Symbols that light up under the cursor or a finger, in sections marked `data-symbols`, and the small "avenir" on a click |
+| `js/scenes.js` | Moving dotted pictures on the ecosystem steps |
 | `js/art.js`, `js/land.js`, `js/logo.js` | Dotted pictures, map shape, logo and icons |
 | `assets/` | Logo files and favicon |
 

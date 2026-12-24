@@ -6,12 +6,13 @@
   - "What we offer" cards: copy a block in `offers.items`. Add as many as you like,
     the grid and colours arrange themselves. `art` is the picture:
     "world", "people", "pins", "ripple" or "peak".
-  - Opportunities: copy a block in `catalog.items`. New types and countries
-    appear in the filters by themselves. `id` must be unique.
+  - Opportunities: copy a block in `catalog.items`. `id` must be unique. The Type and
+    Country filters fill themselves; each one shows up once it has two or more choices.
   - Projects: copy a block in `projects.items`.
   - Cities on the globe: `lat` and `lon` place the light. Set `active: true`
     once a chapter really works there.
   - Ecosystem: `status: "soon"` shows a "Soon" label, `status: "live"` removes it.
+    `art` is the moving picture: "planet", "pulse", "eye", "signal" or "crowd".
   - Links: put the full address in `url`. While it is empty, a click says "Link coming soon".
   - A line break in a big title is written as \n. In `mission.lead`, *stars* mark the pink words.
 */
@@ -128,11 +129,11 @@ window.AVENIR = {
       en: "Five steps we are building: from the first opportunity you find to a club of your own.",
     },
     items: [
-      { name: "Space", status: "soon", text: { ru: "База возможностей, ваш профиль и портфолио.", en: "A base of opportunities, your profile and portfolio." } },
-      { name: "Pulse", status: "soon", text: { ru: "Лента новостей, обновлений и подходящих вам возможностей.", en: "A feed of news, updates and opportunities that suit you." } },
-      { name: "Vision", status: "soon", text: { ru: "Продвижение проектов и инициатив.", en: "Promotion of projects and initiatives." } },
-      { name: "Local Chapters", href: "#chapters", status: "soon", text: { ru: "Городские сообщества: встречи, инициативы, проекты.", en: "City communities: meetups, initiatives, projects." } },
-      { name: "AVENIR Clubs", href: "#clubs", status: "soon", text: { ru: "Школьные и университетские клубы.", en: "School and university clubs." } },
+      { name: "Space", art: "planet", status: "soon", text: { ru: "База возможностей, ваш профиль и портфолио.", en: "A base of opportunities, your profile and portfolio." } },
+      { name: "Pulse", art: "pulse", status: "soon", text: { ru: "Лента новостей, обновлений и подходящих вам возможностей.", en: "A feed of news, updates and opportunities that suit you." } },
+      { name: "Vision", art: "eye", status: "soon", text: { ru: "Продвижение проектов и инициатив.", en: "Promotion of projects and initiatives." } },
+      { name: "Local Chapters", art: "signal", href: "#chapters", status: "soon", text: { ru: "Городские сообщества: встречи, инициативы, проекты.", en: "City communities: meetups, initiatives, projects." } },
+      { name: "AVENIR Clubs", art: "crowd", href: "#clubs", status: "soon", text: { ru: "Школьные и университетские клубы.", en: "School and university clubs." } },
     ],
   },
 

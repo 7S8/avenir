@@ -28,15 +28,16 @@
     const inner = (icon ? shape(s.id) : "") + esc(s.name);
     return s.url ? `<a href="${esc(s.url)}"${ext(s.url)}>${inner}</a>` : `<button type="button" data-soon>${inner}</button>`;
   }).join("");
-  const ART = window.AVENIR_ART;
+  const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
+  let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // ecosystem steps that are already up
 
   /* Lists built from content.js */
   const lists = {
     nav: () => C.nav.map(n => `<a href="${esc(n.href)}">${t(n.label)}</a>`).join(""),
     offers: () => C.offers.items.map((o, i) => link(o.href,
       `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join(""),
-    ecosystem: () => C.ecosystem.items.map((e, i) => `<li style="--i:${Math.min(i, 4)}">${link(e.href,
-      `<h3>${t(e.name)}</h3><p>${t(e.text)}</p>${e.status === "soon" ? `<span class="tag">${t(C.ui.soon)}</span>` : ""}`)}</li>`).join(""),
+    ecosystem: () => C.ecosystem.items.map((e, i) => `<li style="--i:${Math.min(i, 4)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,
+      `<h3>${t(e.name)}</h3><p>${t(e.text)}</p><canvas data-scene="${esc(e.art || SCENES.names[i % SCENES.names.length])}" aria-hidden="true"></canvas>${e.status === "soon" ? `<span class="tag">${t(C.ui.soon)}</span>` : ""}`)}</li>`).join(""),
     mission: () => C.mission.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
     stats: () => C.impact.stats.map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
     projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h4>${t(p.title)}</h4><p>${t(p.text)}</p>${
@@ -49,14 +50,60 @@
   };
 
   /* Opportunities: search, filters, saved */
-  const K = C.catalog, options = (field, all) => {
-    const seen = new Map(K.items.map(i => [key(i[field]), i[field]]));
-    return `<option value="">${t(all)}</option>` + [...seen].map(([k, v]) => `<option value="${esc(k)}">${t(v)}</option>`).join("");
-  };
+  const K = C.catalog, picks = $$(".pick").map(box => {
+    // a drop-down list in the site's own style, with full keyboard control
+    const field = box.dataset.pick, btn = $("button", box), ul = $("ul", box);
+    let opts = [], cur = 0, typed = "", typedAt = 0;
+    const open = () => !ul.hidden;
+    const mark = (i, scroll = true) => {
+      cur = Math.max(0, Math.min(opts.length - 1, i));
+      [...ul.children].forEach((li, n) => li.classList.toggle("now", n === cur));
+      btn.setAttribute("aria-activedescendant", ul.children[cur].id);
+      if (scroll) ul.children[cur].scrollIntoView({ block: "nearest" });
+    };
+    const show = on => {
+      if (on === open()) return;
+      ul.hidden = !on; btn.setAttribute("aria-expanded", on);
+      if (!on) return btn.removeAttribute("aria-activedescendant");
+      btn.focus({ preventScroll: true });
+      const r = btn.getBoundingClientRect(), below = innerHeight - r.bottom, up = below < 200 && r.top - 68 > below;
+      ul.classList.toggle("up", up); ul.style.maxHeight = Math.min(316, (up ? r.top - 68 : below) - 20) + "px";
+      mark(opts.findIndex(o => o[0] === filter[field]));
+    };
+    const choose = i => { filter[field] = opts[i][0]; show(false); draw(); found(); };
+    function draw() {
+      const seen = new Map(K.items.filter(i => i[field]).map(i => [key(i[field]), i[field]]));
+      box.hidden = seen.size < 2; // one choice is no choice: the filter waits for a second one
+      if (box.hidden || !seen.has(filter[field])) filter[field] = "";
+      opts = [["", field === "type" ? K.allTypes : K.allCountries], ...seen];
+      btn.innerHTML = `<b>${t(opts.find(o => o[0] === filter[field])[1])}</b>`;
+      ul.innerHTML = opts.map(([k, v], i) => `<li role="option" id="o-${field}-${i}" aria-selected="${k === filter[field]}">${t(v)}</li>`).join("");
+    }
+    btn.addEventListener("click", () => show(!open()));
+    btn.addEventListener("blur", () => show(false));
+    btn.addEventListener("keyup", e => { if (e.key === " ") e.preventDefault(); });
+    btn.addEventListener("keydown", e => {
+      const k = e.key, go = { ArrowDown: cur + 1, ArrowUp: cur - 1, Home: 0, End: opts.length - 1 }[k];
+      if (go !== undefined) { e.preventDefault(); open() ? mark(go) : show(true); }
+      else if (k === "Escape") show(false);
+      else if (k === "Enter" || k === " ") { e.preventDefault(); open() ? choose(cur) : show(true); }
+      else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typed = (e.timeStamp - typedAt < 700 ? typed : "") + k.toLowerCase(); typedAt = e.timeStamp;
+        const i = opts.findIndex(o => raw(o[1]).toLowerCase().startsWith(typed));
+        show(true); if (i >= 0) mark(i);
+      }
+    });
+    const nth = e => [...ul.children].indexOf(e.target.closest("li"));
+    ul.addEventListener("mousedown", e => e.preventDefault()); // keeps the focus on the button
+    ul.addEventListener("mousemove", e => { const i = nth(e); if (i >= 0 && i !== cur) mark(i, false); });
+    ul.addEventListener("click", e => { const i = nth(e); if (i >= 0) choose(i); });
+    document.addEventListener("pointerdown", e => { if (!box.contains(e.target)) show(false); });
+    return { box, draw };
+  });
   function filtersUI() {
     $("#f-q").placeholder = raw(K.search); $("#f-q").setAttribute("aria-label", raw(K.search)); $("#f-q").value = filter.q;
-    $("#f-type").innerHTML = options("type", K.allTypes); $("#f-type").value = filter.type;
-    $("#f-country").innerHTML = options("country", K.allCountries); $("#f-country").value = filter.country;
+    for (const p of picks) p.draw();
+    picks[0].box.parentElement.hidden = picks.every(p => p.box.hidden);
     $("#f-saved").setAttribute("aria-pressed", filter.saved);
   }
   function found() {
@@ -150,10 +197,10 @@
     for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
     $(".burger").setAttribute("aria-label", raw(C.ui.menu));
     filtersUI(); found(); steps(); cities();
-    ART.scan(); scrolled();
+    ART.scan(); SCENES.scan(); scrolled();
   }
 
-  /* Scroll: header, progress, current section, lit words */
+  /* Scroll: header, progress, current section, lit words, ecosystem steps */
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   function scrolled() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
@@ -165,6 +212,12 @@
     for (const a of $$("#menu a")) a.getAttribute("href") === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     const box = $(".lit").getBoundingClientRect(), k = still.matches ? 1 : (innerHeight * .86 - box.top) / (innerHeight * .34 + box.height * .5);
     litWords.forEach((w, i) => w.classList.toggle("on", k >= (i + 1) / litWords.length));
+    // on a wide screen all steps rise together, one after another; on a phone each one waits for its turn
+    const waiting = $$(".stairs .wait");
+    if (waiting.length) {
+      const ol = $(".stairs"), top = ol.getBoundingClientRect().top, column = innerWidth <= 980;
+      for (const li of waiting) if (top + (column ? li.offsetTop - ol.offsetTop : 0) < innerHeight * (column ? .86 : .62)) { li.classList.replace("wait", "rise"); risen++; }
+    }
   }
 
   /* Events */
@@ -189,7 +242,7 @@
     }
   });
   $("#filters").addEventListener("submit", e => e.preventDefault());
-  $("#filters").addEventListener("input", () => { filter.q = $("#f-q").value; filter.type = $("#f-type").value; filter.country = $("#f-country").value; found(); });
+  $("#filters").addEventListener("input", () => { filter.q = $("#f-q").value; found(); });
   $(".burger").addEventListener("click", () => menu($(".burger").getAttribute("aria-expanded") !== "true"));
   addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
   matchMedia("(min-width: 981px)").addEventListener("change", () => menu(false));
