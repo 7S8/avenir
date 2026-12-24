@@ -1,15 +1,16 @@
 /*
   Symbols that light up under the cursor or a finger and fade away.
   Every grid cell has a heat from 0 to 1: the hotter it is, the denser the symbol.
-  The canvas lies above the globes and section colours, and below all text and cards.
+  They appear only in sections marked with data-symbols in index.html: add or
+  remove that word to choose where. The canvas lies above the globe and below
+  everything else, so it works on black sections; coloured ones cover it.
 */
 {
-  const cv = document.getElementById("symbols"), x = cv.getContext("2d");
+  const cv = document.getElementById("symbols"), x = cv.getContext("2d"), places = document.querySelectorAll("[data-symbols]");
   const still = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)");
   const RAMP = "'`^\",:;Il!i~+_?][}{1)(|tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&";
   const CW = 15, CH = 17, REACH = 92, FADE = 2.1;
-  // section class -> [outer symbol, hot symbol, cell]
-  const TONES = { dark: ["#ff2e93", "#ff9ccb", "#ff2e93"], soft: ["#ff2e93", "#c4005f", "#ff2e93"], chrome: ["#ff2e93", "#d10067", "#ff2e93"], join: ["#ffc9e0", "#ffffff", "#ffffff"] };
+  const PINK = "#ff2e93", LIGHT = "#ff9ccb";
 
   let W = 0, H = 0, cols = 0, rows = 0, heat = new Float32Array(0), seed = heat, raf = 0, last = 0, from = null, idleAt = performance.now() + 900, way = 0;
 
@@ -49,18 +50,17 @@
       warm(px, py, .8, 74);
     }
     x.clearRect(0, 0, W, H);
-    const zones = [...document.querySelectorAll(".band, .join")].map(e => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, e.classList.contains("join") ? "join" : e.classList.contains("soft") ? "soft" : "chrome"]; });
+    const zones = [...places].map(e => e.getBoundingClientRect());
     const beat = Math.floor(now / 110); let alive = false;
     for (let j = 0; j < rows; j++) {
-      const y = (j + .5) * CH; let tone = null;
+      const y = (j + .5) * CH, open = Math.max(0, ...zones.map(z => Math.min(1, (y - z.top) / 90, (z.bottom - y) / 90))); // soft edges
       for (let i = 0; i < cols; i++) {
-        const k = j * cols + i, h = heat[k]; if (h < .012) { heat[k] = 0; continue; }
-        alive = true; heat[k] = h * cool;
-        tone ||= TONES[(zones.find(z => y >= z[0] && y < z[1]) || [0, 0, "dark"])[2]];
+        const k = j * cols + i; let h = heat[k]; if (h < .012) { heat[k] = 0; continue; }
+        alive = true; heat[k] = h * cool; h *= open; if (h < .012) continue;
         const flick = ((seed[k] * 97 + beat * (.3 + seed[k])) % 1) * .16 - .08, v = Math.max(0, Math.min(1, h * 1.12 + flick * (h > .1)));
         const px = (i + .5) * CW;
-        if (h > .42) { x.globalAlpha = (h - .42) * .62; x.fillStyle = tone[2]; x.fillRect(i * CW, j * CH, CW - 1, CH - 1); }
-        x.globalAlpha = Math.min(1, .22 + h * 1.15); x.fillStyle = h > .6 ? tone[1] : tone[0];
+        if (h > .42) { x.globalAlpha = (h - .42) * .62; x.fillStyle = PINK; x.fillRect(i * CW, j * CH, CW - 1, CH - 1); }
+        x.globalAlpha = Math.min(1, .22 + h * 1.15); x.fillStyle = h > .6 ? LIGHT : PINK;
         x.fillText(RAMP[Math.round(v * (RAMP.length - 1))], px, y + 1);
       }
     }
