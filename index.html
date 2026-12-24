@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AVENIR</title>
+<meta name="claude:search" content="Website of AVENIR, an international opportunities platform for young people, in Russian and English. Visitors search and save opportunities, light up cities on a rotating night Earth, tick off steps to start a club or chapter, and see projects and the mission. Black page with a glowing globe of real city lights, hot pink, soft pink and chrome silver.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Международная платформа возможностей для молодёжи: образование, проекты, программы, гранты и сообщество.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Roboto+Flex:wdth,wght@151,900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="ui.skip">К содержанию</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
+  <nav id="menu" data-list="nav"></nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <a class="pill small" href="#join" data-t="ui.join">Присоединиться</a>
+    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas id="earth" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 data-lines="hero.title"><span>Возможности</span><span>всё ближе</span></h1>
+      <p data-t="hero.text">AVENIR — международная платформа возможностей для молодёжи. Образование, проекты, программы, гранты и сообщество в одном месте.</p>
+      <a class="pill" href="#opportunities" data-t="hero.cta">Смотреть возможности</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="opportunities">
+    <h2 data-t="offers.title"></h2>
+    <div class="offers" data-list="offers"></div>
+  </section>
+
+  <section class="band soft" id="catalog">
+    <div class="wrap split">
+      <div>
+        <h2 data-t="catalog.title"></h2>
+        <p class="sub" data-t="catalog.text"></p>
+        <form class="filters" id="filters">
+          <input type="search" id="f-q" autocomplete="off">
+          <div class="two">
+            <label><span data-t="catalog.type"></span><select id="f-type"></select></label>
+            <label><span data-t="catalog.country"></span><select id="f-country"></select></label>
+          </div>
+          <div class="two">
+            <button type="button" class="chip" id="f-saved" aria-pressed="false" data-t="catalog.savedOnly"></button>
+            <button type="button" class="chip" id="f-reset" data-t="catalog.reset"></button>
+          </div>
+        </form>
+      </div>
+      <div>
+        <p class="count" id="shown" role="status"></p>
+        <ul class="rows" id="found"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="ecosystem">
+    <div class="split head"><h2 data-t="ecosystem.title"></h2><p class="sub" data-t="ecosystem.text"></p></div>
+    <ol class="stairs" data-list="ecosystem"></ol>
+  </section>
+
+  <section class="chapters" id="chapters">
+    <div class="wrap">
+      <div class="chapters-copy">
+        <h2 data-t="chapters.title"></h2>
+        <p class="sub" data-t="chapters.text"></p>
+        <div class="cities" id="cities"></div>
+        <p class="city" id="city" role="status"></p>
+        <a class="pill" href="#join" data-t="chapters.cta"></a>
+      </div>
+      <div class="globe"><canvas id="map" role="img"></canvas><canvas id="map-top" aria-hidden="true"></canvas></div>
+    </div>
+  </section>
+
+  <section class="band chrome" id="clubs">
+    <div class="wrap split">
+      <div>
+        <h2 data-t="start.title"></h2>
+        <p class="sub" data-t="start.text"></p>
+        <div class="tabs" id="plans"></div>
+      </div>
+      <div>
+        <ol class="rows steps" id="steps"></ol>
+        <p class="count"><span id="done" role="status"></span> <a href="#join" data-t="start.write"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <p class="lit" data-lit="mission.lead"></p>
+    <div class="split why">
+      <h2 data-t="mission.title"></h2>
+      <div data-list="mission"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="impact">
+    <div class="split">
+      <h2 data-t="impact.title"></h2>
+      <dl data-list="stats"></dl>
+    </div>
+    <div class="projects" id="projects">
+      <div class="split head"><h3 class="mid" data-t="projects.title"></h3><p class="sub" data-t="projects.text"></p></div>
+      <div class="works" data-list="projects"></div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <span class="peak" data-shape="mark" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2 data-lines="join.title"></h2>
+      <p data-t="join.text"></p>
+      <div class="follow" data-list="social"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="tagline" data-t="footer.tagline"></p>
+    <div><h3 data-t="footer.sections"></h3><div data-list="footnav"></div></div>
+    <div><h3 data-t="footer.ecosystem"></h3><div data-list="footeco"></div></div>
+    <div><h3 data-t="footer.follow"></h3><div data-list="footsocial"></div></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#top" data-t="footer.top"></a></div>
+  <canvas data-art="wordmark" aria-hidden="true"></canvas>
+</footer>
+
+<div class="toast" role="status"></div>
+
+<script src="js/logo.js"></script>
+<script src="js/land.js"></script>
+<script src="js/content.js"></script>
+<script src="js/art.js"></script>
+<script src="js/earth.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
