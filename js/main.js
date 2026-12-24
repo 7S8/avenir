@@ -50,7 +50,12 @@
   };
 
   /* Opportunities: search, filters, saved */
-  const K = C.catalog, picks = $$(".pick").map(box => {
+  const dated = i => /^\d{4}-\d\d-\d\d$/.test(i.deadline || "");
+  const due = i => dated(i) ? i.deadline : "9", now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+  // the nearest deadline comes first, past ones disappear, items without a date go last
+  const K = C.catalog, items = K.items.filter(i => !dated(i) || i.deadline >= today).sort((a, b) => due(a).localeCompare(due(b)));
+  const until = i => dated(i) ? `<time datetime="${i.deadline}">${t(K.until)} ${esc(new Date(i.deadline + "T12:00").toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "long", year: "numeric" }).replace(/\s*г\.$/, ""))}</time>` : t(i.deadline);
+  const picks = $$(".pick").map(box => {
     // a drop-down list in the site's own style, with full keyboard control
     const field = box.dataset.pick, btn = $("button", box), ul = $("ul", box);
     let opts = [], cur = 0, typed = "", typedAt = 0;
@@ -72,7 +77,7 @@
     };
     const choose = i => { filter[field] = opts[i][0]; show(false); draw(); found(); };
     function draw() {
-      const seen = new Map(K.items.filter(i => i[field]).map(i => [key(i[field]), i[field]]));
+      const seen = new Map(items.filter(i => i[field]).map(i => [key(i[field]), i[field]]));
       box.hidden = seen.size < 2; // one choice is no choice: the filter waits for a second one
       if (box.hidden || !seen.has(filter[field])) filter[field] = "";
       opts = [["", field === "type" ? K.allTypes : K.allCountries], ...seen];
@@ -108,13 +113,13 @@
   }
   function found() {
     const words = filter.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = K.items.filter(i => {
+    const hits = items.filter(i => {
       const hay = [i.title, i.type, i.country, i.info].flatMap(v => v && typeof v === "object" ? [v.ru, v.en] : [v]).join(" ").toLowerCase();
       return words.every(w => hay.includes(w)) && (!filter.type || key(i.type) === filter.type) && (!filter.country || key(i.country) === filter.country) && (!filter.saved || saved.has(i.id));
     });
     $("#shown").textContent = `${raw(K.shown)}: ${hits.length}`;
-    $("#found").innerHTML = hits.map(i => `<li class="item"><h3>${i.url ? `<a href="${esc(i.url)}"${ext(i.url)}>${t(i.title)}</a>` : t(i.title)}</h3><p>${t(i.type)}, ${t(i.country)}</p><p>${t(i.info)}</p>
-      <button type="button" class="save" data-save="${esc(i.id)}" aria-pressed="${saved.has(i.id)}">${t(saved.has(i.id) ? K.saved : K.save)}</button></li>`).join("") || `<li class="none">${t(K.empty)}</li>`;
+    $("#found").innerHTML = hits.map(i => `<li class="item"><h3>${i.url ? `<a href="${esc(i.url)}"${ext(i.url)}>${t(i.title)}</a>` : t(i.title)}</h3><p>${t(i.type)}, ${t(i.country)}</p>${i.deadline ? `<p class="until">${until(i)}</p>` : ""}<p>${t(i.info)}</p>
+      <button type="button" class="save" data-save="${esc(i.id)}" aria-pressed="${saved.has(i.id)}">${t(saved.has(i.id) ? K.saved : K.save)}</button></li>`).join("") || `<li class="none">${t(items.length ? K.empty : K.over)}</li>`;
   }
 
   /* Steps for a club or a chapter */

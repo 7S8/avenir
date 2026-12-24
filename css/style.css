@@ -60,9 +60,8 @@ h2+.sub{margin-top:18px}
 .burger[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
 /* White pill with a pink sheen */
-@property --sx{syntax:"<percentage>";inherits:false;initial-value:82%}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:99px;color:#111;font-weight:500;white-space:nowrap;background:radial-gradient(90px 60px at var(--sx) 100%,#ff8fc4,transparent 72%),#f6f5f7;transition:--sx .5s,box-shadow .3s}
-.pill:hover{--sx:22%;box-shadow:0 0 36px rgb(255 46 147/.45)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:99px;color:#111;font-weight:500;white-space:nowrap;background:radial-gradient(90px 60px at 82% 100%,#ff8fc4,transparent 72%),#f6f5f7}
+.pill:hover{background-color:#ffdcec}
 .pill.small{min-height:44px;padding:0 20px;font-size:15px}
 
 /* Hero */
@@ -95,6 +94,7 @@ h1 span{background:linear-gradient(180deg,#fff 34%,#b4b6c0 88%);-webkit-backgrou
 a:hover>.go{transform:rotate(45deg)}
 
 /* Opportunities list */
+@media (min-width:981px) and (min-height:720px){.stay{position:sticky;top:96px;align-self:start}}
 .filters{display:grid;gap:14px;margin-top:32px;max-width:460px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
 .two[hidden]{display:none}
@@ -120,7 +120,8 @@ a:hover>.go{transform:rotate(45deg)}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:26px 0;align-items:start}
 .item h3{font-size:clamp(24px,2.5vw,32px);font-weight:600;line-height:1.1;letter-spacing:-.035em}
 .item p{grid-column:1}
-.save{grid-row:1/span 3;grid-column:2;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--black);font-size:15px;font-weight:500}
+.item .until{font-weight:600}
+.save{grid-row:1/span 4;grid-column:2;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--black);font-size:15px;font-weight:500}
 .save[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
 .none{padding:26px 0}
 
@@ -270,3 +271,4 @@ footer canvas{width:min(1400px,100% - 2*var(--gut));margin:12px auto 40px;aspect
   .save{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:480px){.chip{padding:0 8px;font-size:15px}}

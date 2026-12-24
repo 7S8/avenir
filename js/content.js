@@ -8,6 +8,8 @@
     "world", "people", "pins", "ripple" or "peak".
   - Opportunities: copy a block in `catalog.items`. `id` must be unique. The Type and
     Country filters fill themselves; each one shows up once it has two or more choices.
+    Write `deadline` as "2027-01-31": the list sorts itself by it and hides the item the
+    day after. Any other text, such as { ru: "Круглый год", en: "All year" }, is shown as is.
   - Projects: copy a block in `projects.items`.
   - Cities on the globe: `lat` and `lon` place the light. Set `active: true`
     once a chapter really works there.
@@ -96,8 +98,8 @@ window.AVENIR = {
   catalog: {
     title: { ru: "Найдите следующий шаг", en: "Find your next step" },
     text: {
-      ru: "Из канала AVENIR. Условия и сроки проверяйте на сайте организатора.",
-      en: "From the AVENIR channel. Check terms and dates on the organiser's website.",
+      ru: "Сначала те, где срок ближе. Даты взяты с сайтов организаторов в декабре 2026: перед подачей проверьте их ещё раз.",
+      en: "The nearest deadlines come first. Dates were taken from the organisers' websites in December 2026, so check them again before you apply.",
     },
     search: { ru: "Поиск по названию, типу, стране", en: "Search by name, type or country" },
     allTypes: { ru: "Все типы", en: "All types" },
@@ -109,15 +111,153 @@ window.AVENIR = {
     saved: { ru: "Сохранено", en: "Saved" },
     reset: { ru: "Сбросить", en: "Reset" },
     shown: { ru: "Показано", en: "Showing" },
+    until: { ru: "Подать до", en: "Apply by" },
     empty: { ru: "Ничего не нашлось. Попробуйте изменить фильтры.", en: "Nothing found. Try changing the filters." },
+    over: { ru: "Сейчас открытых возможностей нет.", en: "There are no open opportunities right now." },
     items: [
+      {
+        id: "yale-young-global-scholars-2027",
+        title: "Yale Young Global Scholars 2027",
+        type: { ru: "Летняя программа", en: "Summer program" },
+        country: { ru: "США", en: "USA" },
+        deadline: "2027-01-06",
+        info: {
+          ru: "16–18 лет на 18 июля 2027. Заявка стоит $100, взнос могут отменить. Финансовая помощь покрывает до 100% обучения.",
+          en: "Ages 16–18 on July 18, 2027. The application costs $100, and the fee can be waived. Financial aid covers up to 100% of tuition.",
+        },
+        url: "https://globalscholars.yale.edu/application-deadlines",
+      },
+      {
+        id: "earth-prize-2027",
+        title: "The Earth Prize 2027",
+        type: { ru: "Конкурс", en: "Competition" },
+        country: { ru: "Онлайн", en: "Online" },
+        deadline: "2027-01-10",
+        info: {
+          ru: "Экологические проекты школьников 13–19 лет, команда до 5 человек. Бесплатно. До 10 января нужно зарегистрироваться, до 31 января сдать проект.",
+          en: "Environmental projects by school students aged 13–19, in teams of up to 5. Free. Register by January 10, submit the project by January 31.",
+        },
+        url: "https://www.theearthprize.org/competition",
+      },
+      {
+        id: "diamond-challenge-2027",
+        title: "Diamond Challenge 2027",
+        type: { ru: "Конкурс", en: "Competition" },
+        country: { ru: "США", en: "USA" },
+        deadline: "2027-01-14",
+        info: {
+          ru: "Идеи стартапов и социальных проектов. 14–18 лет, команда от 2 до 4 человек и взрослый наставник от 21 года.",
+          en: "Ideas for startups and social ventures. Ages 14–18, a team of 2 to 4 and an adult advisor aged 21 or older.",
+        },
+        url: "https://diamondchallenge.org/competition/",
+      },
+      {
+        id: "stipendium-hungaricum-2027",
+        title: "Stipendium Hungaricum 2027/28",
+        type: { ru: "Стипендия", en: "Scholarship" },
+        country: { ru: "Венгрия", en: "Hungary" },
+        deadline: "2027-02-01",
+        info: {
+          ru: "Учёба в вузах Венгрии для граждан стран-партнёров, включая Казахстан, Кыргызстан и Узбекистан. Срок продлили с 15 января, но на части страниц стоит старая дата: лучше успеть до неё.",
+          en: "Study at Hungarian universities for citizens of partner countries, including Kazakhstan, Kyrgyzstan and Uzbekistan. The deadline was moved from January 15, but some pages still show the old date, so it is safer to apply by then.",
+        },
+        url: "https://apply.stipendiumhungaricum.hu/",
+      },
+      {
+        id: "space-settlement-contest-2027",
+        title: "Space Settlement Contest 2027",
+        type: { ru: "Конкурс", en: "Competition" },
+        country: { ru: "Онлайн", en: "Online" },
+        deadline: "2027-02-15",
+        info: {
+          ru: "Проект космического поселения, для школьников до 12 класса. Взнос $15, его могут отменить. Приём закрывается в 10:00 UTC.",
+          en: "Design a space settlement. For school students up to grade 12. The $15 fee can be waived. Entries close at 10:00 UTC.",
+        },
+        url: "https://nss.org/nss-space-settlement-contest/about-the-contest/",
+      },
+      {
+        id: "brunei-scholarship-2027",
+        title: "Brunei Government Scholarship 2027/28",
+        type: { ru: "Стипендия", en: "Scholarship" },
+        country: { ru: "Бруней", en: "Brunei" },
+        deadline: "2027-02-15",
+        info: {
+          ru: "Учёба в вузах Брунея без платы за обучение. В прошлом наборе: бакалавриат до 25 лет, магистратура до 35, IELTS от 6.0.",
+          en: "Tuition-free study at universities in Brunei. Last year's rules: bachelor's up to age 25, master's up to 35, IELTS 6.0 or higher.",
+        },
+        url: "https://www.mfa.gov.bn/scholarships/applications",
+      },
+      {
+        id: "summer-science-program-2027",
+        title: "Summer Science Program 2027",
+        type: { ru: "Летняя программа", en: "Summer program" },
+        country: { ru: "США", en: "USA" },
+        deadline: "2027-02-17",
+        info: {
+          ru: "Пять недель научных исследований, для предпоследнего класса школы. Нужен тест по английскому. Стоит $12 200, есть финансовая помощь. Заявки с 4 января.",
+          en: "Five weeks of scientific research for students in their second-to-last year of school. An English test is required. Costs $12,200, financial aid is available. Applications open January 4.",
+        },
+        url: "https://ssp.org/application/",
+      },
+      {
+        id: "mathcamp-2027",
+        title: "Canada/USA Mathcamp 2027",
+        type: { ru: "Летняя программа", en: "Summer program" },
+        country: { ru: "США", en: "USA" },
+        deadline: "2027-02-17",
+        info: {
+          ru: "Математика для школьников 13–18 лет, 27 июня – 1 августа 2027. От $0 до $8000 в зависимости от финансовой помощи. Заявки с 11 января.",
+          en: "Maths for school students aged 13–18, June 27 – August 1, 2027. From $0 to $8,000 depending on financial aid. Applications open January 11.",
+        },
+        url: "https://www.mathcamp.org/admission/deadlines/",
+      },
       {
         id: "genius-olympiad-2027",
         title: "GENIUS Olympiad 2027",
-        type: { ru: "Олимпиада проектов", en: "Project olympiad" },
+        type: { ru: "Олимпиада", en: "Olympiad" },
         country: { ru: "США", en: "USA" },
-        info: { ru: "8–12 классы, финал 7–12 июня 2027", en: "Grades 8–12, final June 7–12, 2027" },
-        url: "",
+        deadline: "2027-03-01",
+        info: {
+          ru: "Проекты школьников 8–12 классов, финал 7–12 июня 2027. Заявка $75 за проект, участие в финале $695.",
+          en: "Projects by students in grades 8–12, final June 7–12, 2027. $75 per project to apply, $695 to take part in the final.",
+        },
+        url: "https://geniusolympiad.org/",
+      },
+      {
+        id: "technovation-2027",
+        title: "Technovation Challenge 2027",
+        type: { ru: "Конкурс", en: "Competition" },
+        country: { ru: "Онлайн", en: "Online" },
+        deadline: "2027-03-11",
+        info: {
+          ru: "Технологические проекты, 8–18 лет, команда до 5 человек. Бесплатно. До 11 марта нужно зарегистрироваться, до 5 мая сдать проект.",
+          en: "Technology projects, ages 8–18, teams of up to 5. Free. Register by March 11, submit the project by May 5.",
+        },
+        url: "https://technovationchallenge.org/competition/",
+      },
+      {
+        id: "beamline-for-schools-2027",
+        title: "CERN Beamline for Schools 2027",
+        type: { ru: "Конкурс", en: "Competition" },
+        country: { ru: "Швейцария", en: "Switzerland" },
+        deadline: "2027-03-12",
+        info: {
+          ru: "Идея физического эксперимента, 16–19 лет, команда от 5 человек. Бесплатно. Победителям оплачивают поездку в CERN или в лабораторию в Германии.",
+          en: "An idea for a physics experiment, ages 16–19, a team of 5 or more. Free. Winners get a paid trip to CERN or a laboratory in Germany.",
+        },
+        url: "https://beamlineforschools.cern/how-to-take-part/",
+      },
+      {
+        id: "iaac-2027",
+        title: "IAAC 2027",
+        type: { ru: "Олимпиада", en: "Olympiad" },
+        country: { ru: "Онлайн", en: "Online" },
+        deadline: "2027-03-14",
+        info: {
+          ru: "Международное соревнование по астрономии и астрофизике для школьников и студентов из любой страны. Первый тур бесплатный, второй стоит 8 €.",
+          en: "International astronomy and astrophysics competition for school and university students from any country. The first round is free, the second costs €8.",
+        },
+        url: "https://iaac.space/en/",
       },
     ],
   },

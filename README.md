@@ -9,7 +9,7 @@ It is a plain static site: no build step, no dependencies to install. Open `inde
 All text and lists are in [`js/content.js`](js/content.js), in both languages. The notes at the top of that file explain how to add:
 
 - "What we offer" cards
-- opportunities (the type and country filters fill themselves and show up once there are two or more choices)
+- opportunities (sorted by deadline; an item disappears the day after its deadline, so add new ones from time to time)
 - projects
 - cities on the globe
 - social media links
