@@ -4,7 +4,7 @@
   Each scene answers one question for every dot of a grid: how big is it right now?
   0 is nothing, 1 is a full dot; a negative number means the same in the accent colour.
   Colours come from CSS: `color` for the dots, `--accent` for the accent.
-  Only the pictures on the screen move, and only if the visitor has not asked for less motion.
+  Only the pictures on the screen (and, on a phone, in the open step) move, and only if the visitor has not asked for less motion.
 */
 {
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, fract = v => v - Math.floor(v), TAU = Math.PI * 2;
@@ -112,7 +112,7 @@
   const seen = new Set(); let raf = 0, last = 0;
   function frame(now) {
     raf = 0;
-    if (now - last > 30) { last = now; for (const cv of seen) draw(cv, now / 1000); }
+    if (now - last > 30) { last = now; for (const cv of seen) if (getComputedStyle(cv).visibility !== "hidden") draw(cv, now / 1000); }
     wake();
   }
   function wake() { if (!raf && seen.size && !document.hidden && !still.matches) raf = requestAnimationFrame(frame); }
