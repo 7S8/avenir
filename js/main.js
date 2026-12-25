@@ -29,15 +29,15 @@
     return s.url ? `<a href="${esc(s.url)}"${ext(s.url)}>${inner}</a>` : `<button type="button" data-soon>${inner}</button>`;
   }).join("");
   const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
-  let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0, fold = 0; // ecosystem: steps that are already up, the one open on a phone
+  let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // ecosystem steps that are already up
 
   /* Lists built from content.js */
   const lists = {
     nav: () => C.nav.map(n => `<a href="${esc(n.href)}">${t(n.label)}</a>`).join(""),
     offers: () => C.offers.items.map((o, i) => link(o.href,
       `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join(""),
-    ecosystem: () => C.ecosystem.items.map((e, i) => `<li style="--i:${Math.min(i, 4)};--n:${C.ecosystem.items.length}" class="${i === fold ? "open" : ""}${i < risen ? "" : " wait"}">${link(e.href,
-      `<h3>${t(e.name)}</h3><p>${t(e.text)}</p><canvas data-scene="${esc(e.art || SCENES.names[i % SCENES.names.length])}" aria-hidden="true"></canvas>${e.status === "soon" ? `<span class="tag">${t(C.ui.soon)}</span>` : ""}`)}<button type="button" class="spine" data-fold="${i}" aria-expanded="${i === fold}"><span>${t(e.name)}</span></button></li>`).join(""),
+    ecosystem: () => C.ecosystem.items.map((e, i) => `<li style="--i:${Math.min(i, 4)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,
+      `<h3>${t(e.name)}</h3><p>${t(e.text)}</p><canvas data-scene="${esc(e.art || SCENES.names[i % SCENES.names.length])}" aria-hidden="true"></canvas>${e.status === "soon" ? `<span class="tag">${t(C.ui.soon)}</span>` : ""}`)}</li>`).join(""),
     mission: () => C.mission.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
     stats: () => C.impact.stats.map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
     projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h4>${t(p.title)}</h4><p>${t(p.text)}</p>${
@@ -217,11 +217,9 @@
     for (const a of $$("#menu a")) a.getAttribute("href") === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     const box = $(".lit").getBoundingClientRect(), k = still.matches ? 1 : (innerHeight * .86 - box.top) / (innerHeight * .34 + box.height * .5);
     litWords.forEach((w, i) => w.classList.toggle("on", k >= (i + 1) / litWords.length));
-    // the ecosystem steps rise one after another once the staircase is on the screen
-    const waiting = $$(".stairs .wait");
-    if (waiting.length) {
-      if ($(".stairs").getBoundingClientRect().top < innerHeight * .62) for (const li of waiting) { li.classList.replace("wait", "rise"); risen++; }
-    }
+    // the ecosystem steps rise together on a wide screen; on a phone each name lights up in its turn
+    const names = innerWidth <= 980;
+    for (const li of $$(".stairs .wait")) if ((names ? li : $(".stairs")).getBoundingClientRect().top < innerHeight * (names ? .8 : .62)) { li.classList.replace("wait", "rise"); risen++; }
   }
 
   /* Events */
@@ -236,7 +234,6 @@
     if (d.save) { toggle(saved, d.save, "saved"); found(); refocus(`[data-save="${CSS.escape(d.save)}"]`); }
     if (d.plan) { plan = d.plan; steps(); refocus(`[data-plan="${CSS.escape(plan)}"]`); }
     if (d.step) { toggle(done, d.step, "steps"); steps(); refocus(`[data-step="${CSS.escape(d.step)}"]`); }
-    if (d.fold) { fold = +d.fold; $$(".stairs li").forEach((li, i) => { li.classList.toggle("open", i === fold); $(".spine", li).setAttribute("aria-expanded", i === fold); }); }
     if (d.city) { light(d.city); refocus(`[data-city="${CSS.escape(d.city)}"]`); }
     if (b.id === "f-saved") { filter.saved = !filter.saved; filtersUI(); found(); }
     if (b.id === "f-reset") { filter = { q: "", type: "", country: "", saved: false }; filtersUI(); found(); }

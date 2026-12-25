@@ -137,7 +137,6 @@ a:hover>.go{transform:rotate(45deg)}
 @media(hover:hover) and (min-width:981px){.stairs li:not(.wait):hover{transform:translateY(4px)}}
 .stairs li>*{height:calc(100% - 20px);display:flex;flex-direction:column;padding:22px 20px;position:relative}
 .stairs a:focus-visible{outline-offset:-6px;outline-color:#000}
-.stairs .spine{display:none}
 .stairs canvas{flex:1;height:0;min-height:0;width:calc(100% + 40px);margin:14px -20px -22px;color:var(--black);--accent:var(--hot)}
 .stairs li:nth-child(5n+1) canvas{color:var(--hot);--accent:var(--black)}
 .stairs li:nth-child(5n+4) canvas,.stairs li:nth-child(5n) canvas{--accent:#fff}
@@ -241,22 +240,19 @@ footer canvas{width:min(1400px,100% - 2*var(--gut));margin:calc(min(1400px,100% 
   .menu-open #menu{visibility:visible;opacity:1}
   .menu-open{overflow:hidden}
 }
-/* the same staircase on a phone: all steps fit the screen, one is open, a tap opens another */
+/* the same five steps on a phone: only names, each one bigger than the last; no pictures, no blocks */
 @media(max-width:980px){
-  .stairs{--c:clamp(36px,12.4vw,96px);container-type:inline-size;display:flex;height:500px;margin:24px calc(-1*var(--gut)) 0;clip-path:none;overflow:hidden;overflow:clip}
-  .stairs li{flex:0 0 var(--c);height:calc(64% + var(--i)*9%);transform:none;position:relative;overflow:hidden;overflow:clip;transition:flex-grow .55s cubic-bezier(.3,.8,.3,1)}
-  .stairs .open{flex-grow:1}
-  .stairs li>*{width:calc(100cqw - (var(--n) - 1)*var(--c));height:100%;padding:22px 16px;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
-  .stairs .open>*{opacity:1;visibility:visible;transition:opacity .35s .2s,visibility .35s .2s}
-  .stairs canvas{width:calc(100% + 32px);margin-inline:-16px}
-  .stairs p{font-size:15px}
-  .stairs .tag{left:16px}
-  .stairs .spine{display:flex;align-items:center;justify-content:space-between;position:absolute;left:0;top:0;width:100%;padding:20px 0 14px;font-size:21px;font-weight:600;letter-spacing:-.03em;color:var(--black)}
-  .stairs li:not(.open) .spine{opacity:1;visibility:visible;transition:opacity .3s .2s,visibility .3s .2s}
-  .stairs .open .spine{opacity:0;visibility:hidden;transition:opacity .1s,visibility .1s}
-  .spine span{writing-mode:vertical-rl;white-space:nowrap}
-  .spine::after{content:"+";font-size:26px;font-weight:500;line-height:1}
-  .stairs .spine:focus-visible{outline-offset:-6px;outline-color:#000}
+  .stairs{display:block;height:auto;clip-path:none;margin-top:28px;border-bottom:1px solid var(--line)}
+  .stairs li:nth-child(n){height:auto;transform:none;animation:none;background:none;color:var(--ink);border-top:1px solid var(--line)}
+  .stairs li>*{height:auto;display:grid;grid-template-columns:1fr auto;align-items:last baseline;gap:12px 24px;padding:22px 0 24px}
+  .stairs canvas{display:none}
+  .stairs h3{grid-column:1/-1;font-size:min(9.2vw + var(--i)*1vw,52px + var(--i)*5px);line-height:1;letter-spacing:-.045em;color:var(--name);transition:color .9s .1s,transform .9s cubic-bezier(.16,1,.3,1)}
+  .stairs li{--name:var(--soft)}.stairs li:nth-child(5n+3){--name:#fff}.stairs li:nth-child(5n+4){--name:#ff7fbb}.stairs li:nth-child(5n){--name:var(--hot)}
+  .stairs li:nth-child(5n+2){--name:transparent}.stairs li:nth-child(5n+2) h3{background:var(--chrome);-webkit-background-clip:text;background-clip:text}
+  .stairs .wait h3{color:#33323a;transform:translateY(16px)}
+  .stairs p{margin:0;max-width:30em;color:#bcbbc4}
+  .stairs .tag{position:static;padding:0;background:none}
+  .stairs a:focus-visible{outline-color:var(--hot);outline-offset:0}
 }
 @media(max-width:860px){
   section.wrap,.band{padding-block:72px}
