@@ -217,11 +217,10 @@
     for (const a of $$("#menu a")) a.getAttribute("href") === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     const box = $(".lit").getBoundingClientRect(), k = still.matches ? 1 : (innerHeight * .86 - box.top) / (innerHeight * .34 + box.height * .5);
     litWords.forEach((w, i) => w.classList.toggle("on", k >= (i + 1) / litWords.length));
-    // on a wide screen all steps rise together, one after another; on a phone each one waits for its turn
+    // the ecosystem steps rise one after another once the staircase is on the screen
     const waiting = $$(".stairs .wait");
     if (waiting.length) {
-      const ol = $(".stairs"), top = ol.getBoundingClientRect().top, column = innerWidth <= 980;
-      for (const li of waiting) if (top + (column ? li.offsetTop - ol.offsetTop : 0) < innerHeight * (column ? .86 : .62)) { li.classList.replace("wait", "rise"); risen++; }
+      if ($(".stairs").getBoundingClientRect().top < innerHeight * .62) for (const li of waiting) { li.classList.replace("wait", "rise"); risen++; }
     }
   }
 
