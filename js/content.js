@@ -18,14 +18,15 @@
   - Cities on the globe: `lat` and `lon` place the light. Set `active: true`
     once a chapter really works there.
   - Links: put the full address in `url`. While it is empty, a click says "Link coming soon".
-  - `accounts`: the address and the public key of the Supabase project. While they are empty,
-    the site says "Accounts open soon". Never put a secret key here: this file is public.
+  - `accounts`: the address and the public key of the Supabase project, and `open`. While `open` is
+    false, the site says "Accounts open soon"; the team can still try accounts at account.html?try
+    (account.html?try=off leaves the test). Never put a secret key here: this file is public.
   - `contact.email`: once it is filled in, it appears in the footer and under Partnerships.
   - A line break in a big title is written as \n. In `mission.lead` and
     `footer.tagline`, *stars* mark the pink words.
 */
 window.AVENIR = {
-  accounts: { url: "", key: "" },
+  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: false },
 
   meta: {
     home: {
@@ -766,6 +767,7 @@ window.AVENIR = {
       invalid_credentials: { ru: "Почта или пароль не подходят.", en: "The email or password is wrong." },
       weak_password: { ru: "Слишком простой пароль: нужно не меньше 8 символов.", en: "This password is too weak: use at least 8 characters." },
       same_password: { ru: "Это ваш текущий пароль. Придумайте другой.", en: "This is your current password. Choose a different one." },
+      email_address_not_authorized: { ru: "Регистрация для этого адреса пока не открыта.", en: "Sign-up is not open for this address yet." },
       email_address_invalid: { ru: "Проверьте адрес почты.", en: "Check the email address." },
       over_email_send_rate_limit: { ru: "Слишком много писем. Подождите немного и попробуйте снова.", en: "Too many emails. Wait a little and try again." },
       over_request_rate_limit: { ru: "Слишком много попыток. Подождите немного и попробуйте снова.", en: "Too many attempts. Wait a little and try again." },

@@ -1,13 +1,17 @@
 /*
   Accounts: the connection to Supabase (sign-in and database).
-  The address and the public key are in content.js, `accounts`. While they are empty, accounts are closed
-  and the site works as before. Who may read or change what is decided by the database rules
+  The address and the public key are in content.js, `accounts`. While `open` is false there, accounts are
+  closed for visitors; account.html?try turns them on in one browser, for testing. Who may read or change what is decided by the database rules
   in supabase/migrations, never by this file.
 */
 window.AVENIR_CLOUD = (() => {
-  const A = window.AVENIR.accounts, open = /^https?:\/\//.test(A.url) && !!A.key;
+  const A = window.AVENIR.accounts;
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem("avenir-" + k)) ?? d; } catch { return d; } };
   const write = (k, v) => { try { v === undefined ? localStorage.removeItem("avenir-" + k) : localStorage.setItem("avenir-" + k, JSON.stringify(v)); } catch {} };
+  const test = new URLSearchParams(location.search).get("try");
+  if (test !== null) write("try", test === "off" ? undefined : true);
+  else if (/token_hash=|access_token=/.test(location.search + location.hash)) write("try", true); // a link from our email, opened on another device
+  const open = /^https?:\/\//.test(A.url) && !!A.key && (A.open || read("try") === true);
   const list = k => { const v = read(k, []); return Array.isArray(v) ? v : []; };
   const notes = () => { const v = read("tracker", {}); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; };
   const forget = () => ["saved", "tracker", "owner", "dirty"].forEach(k => write(k));

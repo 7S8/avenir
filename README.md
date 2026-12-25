@@ -30,16 +30,17 @@ To use your own domain, enter it under **Custom domain** on the same page.
 
 ## Accounts (Supabase)
 
-While `accounts.url` and `accounts.key` in `js/content.js` are empty, accounts are closed: the site says "Accounts open soon" and sends nothing anywhere.
+The database is the Supabase project **AVENIR** (Frankfurt). While `accounts.open` in `js/content.js` is `false`, visitors see "Accounts open soon" and nothing is sent anywhere. The team can try accounts at `account.html?try`; `account.html?try=off` leaves the test.
 
-To open them:
+What has to be ready before accounts open (steps 1, 2 and 5 are done):
 
 1. Create a [Supabase](https://supabase.com) project in an **EU region** (the Privacy Policy says so).
-2. Run `supabase/migrations/20261225210000_accounts.sql` in the project (SQL Editor, or the Supabase connector).
+2. Run `supabase/migrations/20261225212635_accounts.sql` in the project (SQL Editor, or the Supabase connector).
 3. Under **Authentication**: keep email confirmation on, set the minimum password length to 8, set **Site URL** to `https://7s8.github.io/avenir/account.html` and add the same address to **Redirect URLs**.
 4. Connect an email service (custom SMTP). The built-in one sends only to the project's own team. Then paste `supabase/templates/confirm.html` and `reset.html` into the "Confirm signup" and "Reset password" templates.
 5. Put the project address and the **publishable** key into `accounts` in `js/content.js`. Never put a secret key there: the file is public.
 6. Fill in `contact.email`, and have the Privacy Policy and Terms checked before inviting people.
+7. Set `accounts.open` to `true` and raise the version numbers.
 
 Who may read or change what is decided by the rules in that SQL file. New profiles are private, every account follows the official AVENIR profile, and nobody can remove that follow. To hide a profile, set its `status` to `hidden` in the `profiles` table.
 

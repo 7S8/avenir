@@ -96,7 +96,7 @@
   const wrong = e => {
     const code = e.code || e.error_code || "", E = T.errors;
     if (e.status === 0 || e.name === "AuthRetryableFetchError" || /fetch|network|offline/i.test(e.message || "")) return E.offline;
-    if (code === "email_address_not_authorized" || code === "validation_failed") return E.email_address_invalid;
+    if (code === "validation_failed") return E.email_address_invalid;
     return E[code] || E[e.hint] || { 23505: E.taken, 23514: /username/.test(e.message) ? E.username : E.long, reauthenticate: E.invalid_credentials }[e.hint === "reauthenticate" ? e.hint : code] || E.other;
   };
   const say = (box, v, field) => {
