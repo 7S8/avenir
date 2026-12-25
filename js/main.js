@@ -1,6 +1,6 @@
 /* Fills every page from content.js, switches language, runs the interactive parts. The catalogue is in space.js. */
 {
-  const C = window.AVENIR, S = window.AVENIR_SHAPES;
+  const C = window.AVENIR, S = window.AVENIR_SHAPES, CLOUD = window.AVENIR_CLOUD;
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem("avenir-" + k)) ?? d; } catch { return d; } },
@@ -8,8 +8,9 @@
   };
 
   /* State */
-  const page = document.body.dataset.page, asked = new URLSearchParams(location.search).get("lang") || store.get("lang");
+  const page = document.body.dataset.page, linked = new URLSearchParams(location.search).get("lang"), asked = linked || store.get("lang");
   let lang = ["ru", "en"].includes(asked) ? asked : "en"; // English is the main language, the choice is remembered
+  if (linked === lang) store.set("lang", lang);
   const list = (k, d = []) => { const v = store.get(k, d); return Array.isArray(v) ? v : d; };
   const done = new Set(list("steps"));
   let plan = C.start.plans[0].id;
@@ -33,13 +34,17 @@
   const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
   let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // product steps that are already up
 
-  const paper = p => p.parts.map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}</p></section>`).join("");
+  const paper = p => p.parts.filter(s => !s.when || (s.when === "open") === CLOUD.open).map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}</p></section>`).join("");
 
   /* Lists built from content.js */
   const lists = {
     footnav: () => C.nav.map(n => link(n.href, t(n.label))).join(""),
-    // on a phone the menu also holds the two buttons that do not fit in the header
-    nav: () => lists.footnav() + `<button type="button" class="extra" data-soon="accountSoon">${t(C.ui.signin)}</button>` + link("#join", t(C.ui.join), ' class="extra"'),
+    // Sign in and Join, or My profile for a person who is signed in
+    doors: () => !CLOUD.open ? `<button type="button" class="signin" data-soon="accountSoon">${t(C.ui.signin)}</button>` + link("#join", t(C.ui.join), ' class="pill small"')
+      : CLOUD.signedIn() ? link("account.html", t(C.ui.me), ' class="pill small"')
+      : link("account.html#in", t(C.ui.signin), ' class="signin"') + link("account.html#join", t(C.ui.join), ' class="pill small"'),
+    // on a phone the menu also holds these buttons, because they do not fit in the header
+    nav: () => lists.footnav() + lists.doors().replace(/class="[^"]*"/g, 'class="extra"'),
     values: () => C.values.items.map((o, i) => link(o.href,
       `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join(""),
     products: () => C.products.items.map((e, i, all) => `<li style="--i:${i};--n:${Math.max(2, all.length)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,
@@ -50,7 +55,7 @@
       p.details ? `<details><summary>${t(C.ui.more)}</summary><p>${t(p.details)}</p></details>` : ""}${
       p.url ? `<a class="act" href="${esc(to(p.url))}"${ext(p.url)}>${t(p.action || C.ui.more)}</a>` : ""}</article>`).join(""),
     partners: () => C.partners.items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title)) : t(p.title)}</h3><p>${t(p.text)}</p></li>`).join(""),
-    social: () => social(true),
+    social: () => (CLOUD.open && !CLOUD.signedIn() ? link("account.html#join", t(C.account.join.go)) : "") + social(true),
     footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + link("#chapters", t({ ru: "Отделения", en: "Local Chapters" })) + link("#clubs", "AVENIR Clubs"),
     footsocial: () => social(false) + (C.contact.email ? link("mailto:" + C.contact.email, esc(C.contact.email)) : ""),
     privacy: () => paper(C.privacy),
@@ -138,6 +143,12 @@
     litWords.splice(0, litWords.length, ...$$(".lit span"));
     for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
     $(".burger").setAttribute("aria-label", raw(C.ui.menu));
+    for (const e of $$("[data-join]")) {
+      e.textContent = raw(CLOUD.signedIn() ? C.ui.me : C.ui.join);
+      e.setAttribute("href", !CLOUD.open ? to("#join") : CLOUD.signedIn() ? "account.html" : "account.html#join");
+    }
+    if (CLOUD.open) for (const e of $$('[data-t="join.text"]')) e.textContent = raw(C.join.open);
+    if (CLOUD.signedIn()) for (const e of $$('[data-t="catalog.privacy"]')) e.textContent = raw(C.account.synced);
     for (const e of $$("[data-write]")) e.setAttribute("href", C.contact.email ? "mailto:" + C.contact.email : to("#join"));
     steps(); cities();
     for (const f of parts) f();
@@ -167,6 +178,10 @@
   const toggle = (set, id, name) => { set.has(id) ? set.delete(id) : set.add(id); store.set(name, [...set]); };
   const refocus = q => $(q)?.focus({ preventScroll: true });
   let toastTimer;
+  const toast = v => {
+    const n = $(".toast"); n.textContent = raw(v); n.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("on"), 3200);
+  };
   document.addEventListener("click", e => {
     const b = e.target.closest("button, a"); if (!b) return;
     const d = b.dataset;
@@ -175,10 +190,7 @@
     if (d.step) { toggle(done, d.step, "steps"); steps(); refocus(`[data-step="${CSS.escape(d.step)}"]`); }
     if (d.city) { light(d.city); refocus(`[data-city="${CSS.escape(d.city)}"]`); }
     if (b.closest("#menu") || b.closest(".brand")) menu(false);
-    if ("soon" in d) {
-      const n = $(".toast"); n.textContent = raw(C.ui[d.soon || "linkSoon"]); n.classList.add("on");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("on"), 3200);
-    }
+    if ("soon" in d) toast(C.ui[d.soon || "linkSoon"]);
   });
   $(".burger").addEventListener("click", () => menu($(".burger").getAttribute("aria-expanded") !== "true"));
   addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
@@ -189,8 +201,8 @@
   for (const e of $$("[data-shape]")) e.innerHTML = shape(e.dataset.shape);
   $("#year").textContent = new Date().getFullYear();
   render();
-  // for space.js: helpers, and a way to redraw when the language changes
-  window.AVENIR_PAGE = { $, C, store, raw, t, esc, key, ext, list, toggle, refocus, onRender(f) { parts.push(f); f(); } };
+  // for space.js, account.js and profile.js: helpers, and a way to redraw when the language changes
+  window.AVENIR_PAGE = { $, $$, C, store, raw, t, esc, key, ext, list, toggle, toast, refocus, render, onRender(f) { parts.push(f); f(); } };
 
   /* The two globes. Without WebGL the page still works, only the picture is missing. */
   if (page === "home") try {

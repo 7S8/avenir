@@ -18,11 +18,15 @@
   - Cities on the globe: `lat` and `lon` place the light. Set `active: true`
     once a chapter really works there.
   - Links: put the full address in `url`. While it is empty, a click says "Link coming soon".
+  - `accounts`: the address and the public key of the Supabase project. While they are empty,
+    the site says "Accounts open soon". Never put a secret key here: this file is public.
   - `contact.email`: once it is filled in, it appears in the footer and under Partnerships.
   - A line break in a big title is written as \n. In `mission.lead` and
     `footer.tagline`, *stars* mark the pink words.
 */
 window.AVENIR = {
+  accounts: { url: "", key: "" },
+
   meta: {
     home: {
       title: { ru: "AVENIR: место, где возможности становятся ближе", en: "AVENIR: the place where opportunities get closer" },
@@ -38,6 +42,14 @@ window.AVENIR = {
         en: "Scholarships, competitions, olympiads and summer programs: search, filters, saved items and a personal application tracker.",
       },
     },
+    account: {
+      title: { ru: "Аккаунт — AVENIR", en: "Account — AVENIR" },
+      description: { ru: "Вход, регистрация и профиль AVENIR.", en: "Sign in, sign up and your AVENIR profile." },
+    },
+    profile: {
+      title: { ru: "Профиль — AVENIR", en: "Profile — AVENIR" },
+      description: { ru: "Профиль участника AVENIR.", en: "An AVENIR member's profile." },
+    },
     privacy: {
       title: { ru: "Приватность — AVENIR", en: "Privacy Policy — AVENIR" },
       description: { ru: "Какие данные использует сайт AVENIR.", en: "What data the AVENIR website uses." },
@@ -52,6 +64,7 @@ window.AVENIR = {
     skip: { ru: "К содержанию", en: "Skip to content" },
     join: { ru: "Присоединиться", en: "Join AVENIR" },
     signin: { ru: "Войти", en: "Sign in" },
+    me: { ru: "Мой профиль", en: "My profile" },
     accountSoon: { ru: "Аккаунты скоро откроются. SPACE уже работает без входа.", en: "Accounts open soon. SPACE already works without one." },
     menu: { ru: "Меню", en: "Menu" },
     linkSoon: { ru: "Ссылка скоро появится", en: "Link coming soon" },
@@ -598,13 +611,220 @@ window.AVENIR = {
       ru: "Мы готовим аккаунты: один профиль для SPACE, PULSE и VISION. Подписывайтесь, чтобы не пропустить запуск и новые возможности.",
       en: "We are building accounts: one profile for SPACE, PULSE and VISION. Follow us so you don't miss the launch and new opportunities.",
     },
+    open: {
+      ru: "Один аккаунт для SPACE, PULSE и VISION. Создайте профиль, а за новостями следите в соцсетях.",
+      en: "One account for SPACE, PULSE and VISION. Create your profile, and follow us for the news.",
+    },
+  },
+
+  /* Sign-up, sign-in and profile pages */
+  account: {
+    join: {
+      title: { ru: "Создать аккаунт", en: "Join AVENIR" },
+      text: { ru: "Один аккаунт для SPACE, PULSE и VISION. Нужны только почта и пароль.", en: "One account for SPACE, PULSE and VISION. All you need is an email and a password." },
+      go: { ru: "Создать аккаунт", en: "Create account" },
+      have: { ru: "Уже есть аккаунт? Войти", en: "Already have an account? Sign in" },
+    },
+    in: {
+      title: { ru: "С возвращением", en: "Welcome back" },
+      text: { ru: "Войдите, чтобы увидеть профиль и сохранённые возможности.", en: "Sign in to see your profile and saved opportunities." },
+      go: { ru: "Войти", en: "Sign in" },
+      forgot: { ru: "Забыли пароль?", en: "Forgot your password?" },
+      none: { ru: "Нет аккаунта? Создать", en: "No account yet? Create one" },
+    },
+    sent: {
+      title: { ru: "Проверьте почту", en: "Check your email" },
+      text: { ru: "Мы отправили письмо со ссылкой. Откройте её, чтобы завершить регистрацию.", en: "We sent you a link. Open it to finish signing up." },
+      hint: { ru: "Письма нет? Посмотрите в папке «Спам». Если аккаунт с этой почтой уже есть, просто войдите.", en: "No email? Look in the spam folder. If this email already has an account, just sign in." },
+      again: { ru: "Отправить ещё раз", en: "Send it again" },
+      done: { ru: "Письмо отправлено ещё раз", en: "Sent again" },
+    },
+    forgot: {
+      title: { ru: "Новый пароль", en: "Reset your password" },
+      text: { ru: "Введите почту, и мы пришлём ссылку для нового пароля.", en: "Enter your email and we will send a link to set a new password." },
+      go: { ru: "Прислать ссылку", en: "Send the link" },
+      done: { ru: "Если аккаунт с этой почтой есть, ссылка уже в пути.", en: "If this email has an account, the link is on its way." },
+    },
+    fresh: {
+      title: { ru: "Придумайте новый пароль", en: "Choose a new password" },
+      text: { ru: "После этого вы сразу окажетесь в своём аккаунте.", en: "After that you go straight to your account." },
+      go: { ru: "Сохранить пароль", en: "Save password" },
+      done: { ru: "Пароль изменён", en: "Password changed" },
+    },
+    start: {
+      title: { ru: "Расскажите о себе", en: "Set up your profile" },
+      text: { ru: "Обязательны только имя и username. Профиль видите только вы, пока сами его не откроете.", en: "Only your name and username are required. Nobody else sees your profile until you open it." },
+      go: { ru: "Готово", en: "Finish" },
+    },
+    home: {
+      title: { ru: "Привет", en: "Hello" },
+      text: { ru: "Ваш профиль и всё, что вы сохранили.", en: "Your profile and everything you saved." },
+      edit: { ru: "Изменить профиль", en: "Edit profile" },
+      preview: { ru: "Как видят другие", en: "Preview" },
+      settings: { ru: "Настройки", en: "Settings" },
+      out: { ru: "Выйти", en: "Sign out" },
+      saved: { ru: "Сохранённые возможности", en: "Saved opportunities" },
+      mine: { ru: "Мои заявки", en: "My applications" },
+      following: { ru: "Подписки", en: "Following" },
+      system: { ru: "Вы подписаны на AVENIR", en: "Following AVENIR" },
+      systemText: { ru: "Обновления платформы. Эта подписка есть у каждого аккаунта.", en: "Platform updates. Every account has this follow." },
+    },
+    edit: {
+      title: { ru: "Мой профиль", en: "Edit profile" },
+      text: { ru: "Заполняйте только то, чем хотите поделиться. Не указывайте домашний адрес, телефон и документы.", en: "Fill in only what you want to share. Leave out your home address, phone number and documents." },
+      go: { ru: "Сохранить", en: "Save profile" },
+      done: { ru: "Профиль сохранён", en: "Profile saved" },
+      back: { ru: "Назад", en: "Back" },
+      only: { ru: "Вижу только я", en: "Only me" },
+      comma: { ru: "Через запятую", en: "Separate with commas" },
+    },
+    settings: {
+      title: { ru: "Настройки", en: "Settings" },
+      text: { ru: "Пароль, ваши данные и удаление аккаунта.", en: "Your password, your data and deleting the account." },
+      password: { ru: "Изменить пароль", en: "Change password" },
+      data: { ru: "Мои данные", en: "My data" },
+      dataText: { ru: "Файл со всем, что AVENIR хранит о вас: профиль, подписки, сохранённое и заметки.", en: "A file with everything AVENIR stores about you: profile, follows, saved items and notes." },
+      download: { ru: "Скачать", en: "Download" },
+      remove: { ru: "Удалить аккаунт", en: "Delete account" },
+      removeText: { ru: "Профиль, сохранённое и заметки удалятся сразу и навсегда.", en: "Your profile, saved items and notes are deleted at once and for good." },
+    },
+    gone: {
+      title: { ru: "Аккаунт удалён", en: "Account deleted" },
+      text: { ru: "Все данные аккаунта удалены. SPACE по-прежнему работает без входа.", en: "All account data is gone. SPACE still works without signing in." },
+    },
+    closed: {
+      title: { ru: "Аккаунты скоро откроются", en: "Accounts open soon" },
+      text: { ru: "SPACE уже работает без входа: сохраняйте возможности и отмечайте заявки.", en: "SPACE already works without one: save opportunities and track your applications." },
+    },
+    space: { ru: "Открыть SPACE", en: "Open SPACE" },
+    fields: {
+      email: { ru: "Почта", en: "Email" },
+      password: { ru: "Пароль", en: "Password" },
+      passwordHint: { ru: "Не короче 8 символов", en: "At least 8 characters" },
+      current: { ru: "Текущий пароль", en: "Current password" },
+      fresh: { ru: "Новый пароль", en: "New password" },
+      show: { ru: "Показать", en: "Show" },
+      hide: { ru: "Скрыть", en: "Hide" },
+      age: { ru: "Мне 13 лет или больше", en: "I am 13 or older" },
+      agree: { ru: "Я принимаю *условия использования* и прочитал(а), *какие данные* собирает AVENIR", en: "I accept the *Terms of Use* and have read the *Privacy Policy*" },
+      follow: { ru: "Аккаунт автоматически подписывается на AVENIR Official, чтобы получать обновления платформы.", en: "Your account automatically follows AVENIR Official for platform updates." },
+      display_name: { ru: "Имя", en: "Name" },
+      nameHint: { ru: "Настоящее имя не обязательно", en: "It does not have to be your real name" },
+      username: { ru: "Username", en: "Username" },
+      usernameHint: { ru: "Латинские буквы, цифры и _, от 3 до 20 символов", en: "Letters a–z, digits and _, 3 to 20 characters" },
+      bio: { ru: "Коротко о себе", en: "Short bio" },
+      country: { ru: "Страна", en: "Country" },
+      city: { ru: "Город", en: "City" },
+      place: { ru: "Страна и город", en: "Country and city" },
+      about: { ru: "О себе", en: "About me" },
+      interests: { ru: "Интересы", en: "Interests" },
+      education: { ru: "Образование", en: "Education" },
+      skills: { ru: "Навыки", en: "Skills" },
+      languages: { ru: "Языки и уровень", en: "Languages and level" },
+      experience: { ru: "Опыт и волонтёрство", en: "Experience and volunteering" },
+      projects: { ru: "Проекты", en: "Projects" },
+      achievements: { ru: "Достижения", en: "Achievements" },
+      visibility: { ru: "Кто видит профиль", en: "Who can see my profile" },
+      optional: { ru: "необязательно", en: "optional" },
+    },
+    visibility: {
+      private: { ru: "Только я", en: "Only me" },
+      members: { ru: "Участники AVENIR", en: "AVENIR members" },
+      public: { ru: "Все, у кого есть ссылка", en: "Anyone with the link" },
+    },
+    interests: {
+      science: { ru: "Наука", en: "Science" },
+      technology: { ru: "Технологии", en: "Technology" },
+      maths: { ru: "Математика", en: "Maths" },
+      medicine: { ru: "Медицина", en: "Medicine" },
+      business: { ru: "Бизнес", en: "Business" },
+      design: { ru: "Дизайн", en: "Design" },
+      art: { ru: "Искусство", en: "Art" },
+      media: { ru: "Медиа", en: "Media" },
+      languages: { ru: "Языки", en: "Languages" },
+      ecology: { ru: "Экология", en: "Environment" },
+      sport: { ru: "Спорт", en: "Sport" },
+      social: { ru: "Социальные проекты", en: "Social projects" },
+      world: { ru: "Международные отношения", en: "International relations" },
+    },
+    profile: {
+      none: { ru: "Профиль не найден", en: "Profile not found" },
+      noneText: { ru: "Такого профиля нет, или владелец его не открыл.", en: "There is no such profile, or its owner keeps it private." },
+      own: { ru: "Так профиль увидят другие. Сейчас его видите только вы.", en: "This is what others would see. Right now only you can see it." },
+      ownOpen: { ru: "Так ваш профиль видят другие.", en: "This is how others see your profile." },
+      empty: { ru: "Здесь пока ничего нет.", en: "Nothing here yet." },
+      official: { ru: "Официальный аккаунт", en: "Official account" },
+    },
+    synced: {
+      ru: "Сохранённое, статусы и заметки хранятся в вашем аккаунте, их видите только вы. Статус — ваша личная отметка: AVENIR не подаёт заявки за вас.",
+      en: "Saved items, statuses and notes are kept in your account, and only you see them. A status is your own mark: AVENIR does not apply for you.",
+    },
+    errors: {
+      other: { ru: "Не получилось. Попробуйте ещё раз.", en: "That did not work. Please try again." },
+      offline: { ru: "Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.", en: "The server cannot be reached. Check your connection and try again." },
+      sync: { ru: "Пока не сохранено в аккаунте. Отправим при следующем открытии SPACE.", en: "Not saved to your account yet. It will be sent next time you open SPACE." },
+      invalid_credentials: { ru: "Почта или пароль не подходят.", en: "The email or password is wrong." },
+      weak_password: { ru: "Слишком простой пароль: нужно не меньше 8 символов.", en: "This password is too weak: use at least 8 characters." },
+      same_password: { ru: "Это ваш текущий пароль. Придумайте другой.", en: "This is your current password. Choose a different one." },
+      email_address_invalid: { ru: "Проверьте адрес почты.", en: "Check the email address." },
+      over_email_send_rate_limit: { ru: "Слишком много писем. Подождите немного и попробуйте снова.", en: "Too many emails. Wait a little and try again." },
+      over_request_rate_limit: { ru: "Слишком много попыток. Подождите немного и попробуйте снова.", en: "Too many attempts. Wait a little and try again." },
+      link: { ru: "Ссылка устарела или уже использована. Запросите новую.", en: "This link has expired or was already used. Ask for a new one." },
+      taken: { ru: "Этот username уже занят.", en: "This username is taken." },
+      reserved: { ru: "Это имя зарезервировано для команды AVENIR.", en: "This name is reserved for the AVENIR team." },
+      username: { ru: "Username: латинские буквы, цифры и _, от 3 до 20 символов.", en: "Username: letters a–z, digits and _, 3 to 20 characters." },
+      long: { ru: "Слишком длинный текст или список.", en: "A text or a list is too long." },
+      agree: { ru: "Отметьте оба пункта, чтобы продолжить.", en: "Tick both boxes to continue." },
+    },
   },
 
   privacy: {
     title: { ru: "Приватность", en: "Privacy Policy" },
     updated: { ru: "Обновлено 25 декабря 2026", en: "Updated December 25, 2026" },
+    // `when: "closed"` is shown while accounts are closed, `when: "open"` once they are open
     parts: [
       {
+        when: "open",
+        title: { ru: "Коротко", en: "In short" },
+        text: {
+          ru: "Каталогом можно пользоваться без аккаунта. Для аккаунта нужны только почта и пароль. Профиль закрыт, пока вы сами его не откроете. Мы не продаём данные, не ставим рекламные cookie и не ведём аналитику посещений.",
+          en: "You can use the catalogue without an account. An account needs only an email and a password. Your profile stays private until you open it. We do not sell data, set advertising cookies or run visitor analytics.",
+        },
+      },
+      {
+        when: "open",
+        title: { ru: "Что хранится в аккаунте", en: "What an account stores" },
+        text: {
+          ru: "Почта, пароль в виде хеша (прочитать его мы не можем), время регистрации и входа, время согласия с условиями, имя и username. Если вы добавите: поля профиля, сохранённые возможности, статусы и заметки. Дату рождения мы не спрашиваем: вы только подтверждаете, что вам 13 лет или больше.",
+          en: "Your email, a hashed password that we cannot read, when you signed up and signed in, when you accepted the terms, your name and username. If you add them: profile fields, saved opportunities, statuses and notes. We do not ask for a date of birth: you only confirm that you are 13 or older.",
+        },
+      },
+      {
+        when: "open",
+        title: { ru: "Кто это видит", en: "Who can see it" },
+        text: {
+          ru: "Почту, сохранённые возможности, статусы и заметки другие пользователи не видят. В профиле вы сами выбираете: только вы, участники AVENIR или все, у кого есть ссылка. Отдельные поля можно скрыть. Доступ к базе данных есть у администраторов AVENIR.",
+          en: "Other users never see your email, saved opportunities, statuses or notes. For your profile you choose: only you, AVENIR members, or anyone with the link. Single fields can be hidden. AVENIR administrators have access to the database.",
+        },
+      },
+      {
+        when: "open",
+        title: { ru: "Где хранятся данные", en: "Where the data is kept" },
+        text: {
+          ru: "Аккаунты и база данных работают на Supabase, на серверах в Европейском союзе. Сервис обрабатывает данные по нашему поручению и видит IP-адрес при входе.",
+          en: "Accounts and the database run on Supabase, on servers in the European Union. The service processes the data on our behalf and sees your IP address when you sign in.",
+        },
+      },
+      {
+        when: "open",
+        title: { ru: "Как получить или удалить данные", en: "How to get or delete your data" },
+        text: {
+          ru: "В настройках аккаунта можно скачать все свои данные или удалить аккаунт. Удаление сразу стирает профиль, сохранённое и заметки. В резервных копиях они могут оставаться ещё некоторое время.",
+          en: "In the account settings you can download all your data or delete the account. Deleting removes your profile, saved items and notes at once. They may stay in backups for a limited time.",
+        },
+      },
+      {
+        when: "closed",
         title: { ru: "Коротко", en: "In short" },
         text: {
           ru: "На сайте пока нет аккаунтов. Мы не просим имя, почту, возраст или школу, не ставим рекламные cookie и не ведём аналитику посещений.",
@@ -633,6 +853,7 @@ window.AVENIR = {
         },
       },
       {
+        when: "closed",
         title: { ru: "Что изменится с аккаунтами", en: "What will change with accounts" },
         text: {
           ru: "До открытия регистрации мы обновим эту страницу: какие данные нужны, кто их видит и как удалить аккаунт.",
@@ -646,6 +867,22 @@ window.AVENIR = {
     title: { ru: "Условия использования", en: "Terms of Use" },
     updated: { ru: "Обновлено 25 декабря 2026", en: "Updated December 25, 2026" },
     parts: [
+      {
+        when: "open",
+        title: { ru: "Аккаунт", en: "Your account" },
+        text: {
+          ru: "Аккаунт бесплатный, для людей от 13 лет. Если по законам вашей страны нужно согласие родителей, сначала получите его. Не передавайте пароль другим и не выдавайте себя за другого человека или команду AVENIR. Аккаунт автоматически подписан на AVENIR Official. Удалить аккаунт можно в любой момент в настройках.",
+          en: "An account is free and for people aged 13 or older. If the law in your country requires a parent's consent, get it first. Keep your password to yourself, and do not pose as another person or the AVENIR team. Every account automatically follows AVENIR Official. You can delete your account at any time in the settings.",
+        },
+      },
+      {
+        when: "open",
+        title: { ru: "Что вы пишете в профиле", en: "What you write in your profile" },
+        text: {
+          ru: "Текст принадлежит вам, и вы отвечаете за него. Нельзя публиковать оскорбления, угрозы, рекламу и чужие личные данные. Команда может скрыть профиль, который нарушает эти правила.",
+          en: "Your text belongs to you, and you are responsible for it. No insults, threats, advertising or other people's personal data. The team can hide a profile that breaks these rules.",
+        },
+      },
       {
         title: { ru: "Что это за сайт", en: "What this site is" },
         text: {

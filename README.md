@@ -14,10 +14,11 @@ All text and lists are in [`js/content.js`](js/content.js), in both languages. T
 - cities on the globe
 - social media links and the contact email
 - the Privacy Policy and Terms of Use
+- the address and public key of the accounts database (see below)
 
 Colours and layout are in `css/style.css`.
 
-After changing any file in `css` or `js`, raise the number after every `?v=` in all four `.html` files (all to the same new number). Browsers keep old files for a while, and the new number makes them load the fresh ones.
+After changing any file in `css` or `js`, raise the number after every `?v=` in all `.html` files (all to the same new number). Browsers keep old files for a while, and the new number makes them load the fresh ones.
 
 ## Put it online with GitHub Pages
 
@@ -27,16 +28,35 @@ After changing any file in `css` or `js`, raise the number after every `?v=` in 
 
 To use your own domain, enter it under **Custom domain** on the same page.
 
+## Accounts (Supabase)
+
+While `accounts.url` and `accounts.key` in `js/content.js` are empty, accounts are closed: the site says "Accounts open soon" and sends nothing anywhere.
+
+To open them:
+
+1. Create a [Supabase](https://supabase.com) project in an **EU region** (the Privacy Policy says so).
+2. Run `supabase/migrations/20261225210000_accounts.sql` in the project (SQL Editor, or the Supabase connector).
+3. Under **Authentication**: keep email confirmation on, set the minimum password length to 8, set **Site URL** to `https://7s8.github.io/avenir/account.html` and add the same address to **Redirect URLs**.
+4. Connect an email service (custom SMTP). The built-in one sends only to the project's own team. Then paste `supabase/templates/confirm.html` and `reset.html` into the "Confirm signup" and "Reset password" templates.
+5. Put the project address and the **publishable** key into `accounts` in `js/content.js`. Never put a secret key there: the file is public.
+6. Fill in `contact.email`, and have the Privacy Policy and Terms checked before inviting people.
+
+Who may read or change what is decided by the rules in that SQL file. New profiles are private, every account follows the official AVENIR profile, and nobody can remove that follow. To hide a profile, set its `status` to `hidden` in the `profiles` table.
+
 ## Files
 
 | File | What it does |
 | --- | --- |
 | `index.html` | Home page |
 | `space.html` | SPACE: opportunities, filters, saved items, application tracker |
+| `account.html`, `profile.html` | Sign-up, sign-in, own profile and settings; a profile as others see it |
 | `privacy.html`, `terms.html` | Legal pages |
 | `js/content.js` | All text, opportunities, projects and links |
 | `js/main.js` | Fills every page, language switch, checklists, cities |
-| `js/space.js` | Catalogue, filters, saved items and tracker (kept in the visitor's browser) |
+| `js/space.js` | Catalogue, filters, saved items and tracker (kept in the visitor's browser, and in the account of a person who is signed in) |
+| `js/cloud.js`, `js/account.js`, `js/profile.js` | Connection to the accounts database, account page, profile page |
+| `js/supabase.js` | Supabase's own library, unchanged (MIT license) |
+| `supabase/` | Database tables and access rules, email letters |
 | `js/globe.js`, `js/earth.js` | The night Earth and its light map |
 | `js/symbols.js` | Small "avenir" letters that light up under the cursor or a finger, in sections marked `data-symbols`, and the big AVENIR sign in the footer |
 | `js/scenes.js` | Moving dotted pictures on the product steps |

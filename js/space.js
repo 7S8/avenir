@@ -1,21 +1,28 @@
 /*
   SPACE page: search, filters, saved opportunities and the personal application tracker.
-  Everything a visitor saves stays in their own browser (localStorage).
+  Everything a visitor saves stays in their own browser (localStorage). For a person who is signed in
+  it also goes to their account (cloud.js), so the list is the same on every device.
 */
 {
-  const { $, C, store, raw, t, esc, key, ext, list, toggle, refocus, onRender } = window.AVENIR_PAGE;
+  const { $, C, store, raw, t, esc, key, ext, list, toggle, toast, refocus, onRender } = window.AVENIR_PAGE, CLOUD = window.AVENIR_CLOUD;
   const K = C.catalog, day = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
   const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return day(d); }, today = day(new Date());
 
   /* State */
   const EMPTY = { q: "", type: "", country: "", format: "", age: "", due: "", saved: false, mine: false };
-  let filter = { ...EMPTY };
+  let filter = { ...EMPTY, saved: location.hash === "#saved", mine: location.hash === "#mine" }; // links from the profile page
   const saved = new Set(list("saved")), opened = new Set();
   const track = (v => v && typeof v === "object" && !Array.isArray(v) ? v : {})(store.get("tracker", {}));
   const mark = (id, part) => {
     track[id] = { ...track[id], ...part };
     if (!track[id].status && !track[id].note) delete track[id];
     store.set("tracker", track);
+  };
+  const waiting = {};
+  const send = (id, wait = 0) => { // to the account, once a person stops typing
+    if (!CLOUD.signedIn()) return;
+    CLOUD.mark(id);
+    clearTimeout(waiting[id]); waiting[id] = setTimeout(() => CLOUD.push(id).catch(() => toast(C.account.errors.sync)), wait);
   };
 
   /* Dates: the nearest deadline comes first, items without a date go last */
@@ -125,13 +132,14 @@
   /* Events */
   $("#found").addEventListener("click", e => {
     const d = e.target.closest("button")?.dataset; if (!d) return;
-    if (d.save) { toggle(saved, d.save, "saved"); found(); refocus(`[data-save="${CSS.escape(d.save)}"]`); }
+    if (d.save) { toggle(saved, d.save, "saved"); send(d.save); found(); refocus(`[data-save="${CSS.escape(d.save)}"]`); }
     if (d.status) {
-      mark(d.id, { status: track[d.id]?.status === d.status ? "" : d.status });
+      mark(d.id, { status: track[d.id]?.status === d.status ? "" : d.status }); send(d.id);
       found(); refocus(`[data-id="${CSS.escape(d.id)}"][data-status="${d.status}"]`);
     }
   });
-  $("#found").addEventListener("input", e => { if (e.target.dataset.note) mark(e.target.dataset.note, { note: e.target.value }); });
+  $("#found").addEventListener("input", e => { const id = e.target.dataset.note; if (id) { mark(id, { note: e.target.value }); send(id, 700); } });
+  $("#found").addEventListener("change", e => { if (e.target.dataset.note) send(e.target.dataset.note); });
   $("#found").addEventListener("toggle", e => { const id = e.target.dataset.more; if (id) e.target.open ? opened.add(id) : opened.delete(id); }, true);
   $("#filters").addEventListener("submit", e => e.preventDefault());
   $("#f-q").addEventListener("input", e => { filter.q = e.target.value; found(); });
@@ -140,4 +148,13 @@
   $("#f-reset").addEventListener("click", () => { filter = { ...EMPTY }; filtersUI(); found(); });
 
   onRender(() => { filtersUI(); found(); });
+
+  /* The list from the account replaces the browser's copy, unless the visitor is already typing */
+  if (CLOUD.signedIn()) CLOUD.pull().then(ok => {
+    if (!ok || document.activeElement?.dataset.note) return;
+    saved.clear(); for (const id of list("saved")) saved.add(id);
+    for (const id in track) delete track[id];
+    Object.assign(track, store.get("tracker", {}));
+    found();
+  }).catch(() => toast(C.account.errors.offline));
 }

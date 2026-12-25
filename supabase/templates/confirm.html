@@ -1,0 +1,16 @@
+<div style="background:#ffc9e0;color:#08080a;font:17px/1.5 Arial,sans-serif;padding:40px 24px">
+<div style="max-width:480px;margin:0 auto">
+<p style="font-size:20px;font-weight:700;letter-spacing:2px;margin:0 0 28px">AVENIR</p>
+{{ if eq .Data.lang "ru" }}
+<h1 style="font-size:26px;line-height:1.2;margin:0 0 12px">Подтвердите почту</h1>
+<p style="margin:0 0 24px">Нажмите кнопку, чтобы завершить регистрацию в AVENIR.</p>
+<p style="margin:0 0 24px"><a href="{{ .SiteURL }}?token_hash={{ .TokenHash }}&lang={{ .Data.lang }}&type=email" style="display:inline-block;background:#08080a;color:#ffffff;text-decoration:none;padding:15px 30px;border-radius:99px;font-weight:600">Подтвердить почту</a></p>
+<p style="margin:0;font-size:14px;color:#4d3a44">Если вы не регистрировались, просто не отвечайте на это письмо.</p>
+{{ else }}
+<h1 style="font-size:26px;line-height:1.2;margin:0 0 12px">Confirm your email</h1>
+<p style="margin:0 0 24px">Press the button to finish signing up for AVENIR.</p>
+<p style="margin:0 0 24px"><a href="{{ .SiteURL }}?token_hash={{ .TokenHash }}&lang={{ .Data.lang }}&type=email" style="display:inline-block;background:#08080a;color:#ffffff;text-decoration:none;padding:15px 30px;border-radius:99px;font-weight:600">Confirm email</a></p>
+<p style="margin:0;font-size:14px;color:#4d3a44">If you did not sign up, ignore this email.</p>
+{{ end }}
+</div>
+</div>
