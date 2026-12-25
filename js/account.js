@@ -111,7 +111,7 @@
     user = session?.user || null; me = null; following = [];
     if (!user) return;
     const [p, f] = await Promise.all([CLOUD.ask(c.from("profiles").select("*").maybeSingle()), CLOUD.ask(c.rpc("my_following")), CLOUD.pull()]);
-    if (!p) { await c.auth.signOut({ scope: "local" }); user = null; return; } // the account was deleted on another device
+    if (!p) { await c.auth.signOut({ scope: "local" }); user = null; render(); return; } // the account was deleted on another device
     me = p; following = f;
   }
   const signIn = async (c, address, password) => CLOUD.ask(c.auth.signInWithPassword({ email: address, password }));
