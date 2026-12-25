@@ -309,6 +309,9 @@ footer{padding-top:clamp(56px,7vw,96px)}
 .foot{display:grid;grid-template-columns:minmax(0,4fr) repeat(4,minmax(0,2fr));gap:36px 16px}
 .tagline{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.035em;max-width:13em}
 .tagline .key{color:var(--hot)}
+.paper section a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.foot .mail{display:inline-block;padding-block:12px;margin-top:10px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:5px}
+.foot .mail:hover{text-decoration-color:currentColor}
 .foot h3{font-size:16px;font-weight:600;margin-bottom:8px}
 .foot div div>*{display:block;color:var(--mute);padding-block:8px;font-size:16px}
 .foot a:hover,.foot button:hover,.legal a:hover{color:var(--ink)}
@@ -358,7 +361,7 @@ footer canvas{width:min(1400px,100% - 2*var(--gut));margin:calc(min(1400px,100% 
   .work{grid-column:1/-1;min-height:260px;padding:24px}
   .join .peak{width:120%;right:-34%}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tagline{grid-column:1/-1}
+  .foot .lead{grid-column:1/-1}
 }
 @media(max-width:520px){
   .tools .pill{display:none}

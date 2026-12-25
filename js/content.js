@@ -21,7 +21,7 @@
   - `accounts`: the address and the public key of the Supabase project, and `open`. While `open` is
     false, the site says "Accounts open soon"; the team can still try accounts at account.html?try
     (account.html?try=off leaves the test). Never put a secret key here: this file is public.
-  - `contact.email`: once it is filled in, it appears in the footer and under Partnerships.
+  - `contact.email`: shown in the footer, in Privacy and Terms, and behind every "Write to the team".
   - A line break in a big title is written as \n. In `mission.lead` and
     `footer.tagline`, *stars* mark the pink words.
 */
@@ -68,6 +68,7 @@ window.AVENIR = {
     me: { ru: "Мой профиль", en: "My profile" },
     accountSoon: { ru: "Аккаунты скоро откроются. SPACE уже работает без входа.", en: "Accounts open soon. SPACE already works without one." },
     menu: { ru: "Меню", en: "Menu" },
+    mailCopied: { ru: "Адрес почты скопирован", en: "Email address copied" },
     linkSoon: { ru: "Ссылка скоро появится", en: "Link coming soon" },
     more: { ru: "Подробнее", en: "Details" },
     soon: { ru: "Скоро", en: "Soon" },
@@ -567,7 +568,7 @@ window.AVENIR = {
           ru: "Ищем Content Creators: идеи, съёмка и монтаж Reels и TikTok.",
           en: "Looking for Content Creators: ideas, filming and editing for Reels and TikTok.",
         },
-        url: "#join",
+        url: "mail",
         action: { ru: "Написать команде", en: "Write to the team" },
       },
     ],
@@ -862,6 +863,14 @@ window.AVENIR = {
           en: "Before sign-up opens, we will update this page: what data is needed, who can see it and how to delete an account.",
         },
       },
+      {
+        title: { ru: "Вопросы", en: "Questions" },
+        text: {
+          ru: "Напишите нам, если хотите узнать, какие данные о вас есть, исправить или удалить их.",
+          en: "Write to us if you want to know what data we have about you, correct it or delete it.",
+        },
+        mail: true,
+      },
     ],
   },
 
@@ -920,6 +929,14 @@ window.AVENIR = {
           en: "When accounts, PULSE and VISION open, we will extend these terms and change the date at the top of the page.",
         },
       },
+      {
+        title: { ru: "Вопросы", en: "Questions" },
+        text: {
+          ru: "Вопросы об условиях, ошибка на сайте или жалоба: напишите команде.",
+          en: "A question about these terms, a mistake on the site or a complaint: write to the team.",
+        },
+        mail: true,
+      },
     ],
   },
 
@@ -932,7 +949,7 @@ window.AVENIR = {
     top: { ru: "Наверх", en: "Back to top" },
   },
 
-  contact: { email: "" },
+  contact: { email: "aveniropportunity@gmail.com" },
 
   social: [
     { id: "telegram", name: "Telegram", url: "" },

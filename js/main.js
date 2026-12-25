@@ -34,7 +34,8 @@
   const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
   let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // product steps that are already up
 
-  const paper = p => p.parts.filter(s => !s.when || (s.when === "open") === CLOUD.open).map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}</p></section>`).join("");
+  const mail = C.contact.email ? "mailto:" + C.contact.email : "#join";
+  const paper = p => p.parts.filter(s => !s.when || (s.when === "open") === CLOUD.open).map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}${s.mail ? ` <a href="${mail}">${esc(C.contact.email)}</a>` : ""}</p></section>`).join("");
 
   /* Lists built from content.js */
   const lists = {
@@ -53,11 +54,12 @@
     stats: () => C.impact.stats.map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
     projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h4>${t(p.title)}</h4><p>${t(p.text)}</p>${
       p.details ? `<details><summary>${t(C.ui.more)}</summary><p>${t(p.details)}</p></details>` : ""}${
-      p.url ? `<a class="act" href="${esc(to(p.url))}"${ext(p.url)}>${t(p.action || C.ui.more)}</a>` : ""}</article>`).join(""),
+      p.url ? `<a class="act" href="${esc(p.url === "mail" ? to(mail) : to(p.url))}"${ext(p.url)}>${t(p.action || C.ui.more)}</a>` : ""}</article>`).join(""),
     partners: () => C.partners.items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title)) : t(p.title)}</h3><p>${t(p.text)}</p></li>`).join(""),
     social: () => (CLOUD.open && !CLOUD.signedIn() ? link("account.html#join", t(C.account.join.go)) : "") + social(true),
     footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + link("#chapters", t({ ru: "Отделения", en: "Local Chapters" })) + link("#clubs", "AVENIR Clubs"),
-    footsocial: () => social(false) + (C.contact.email ? link("mailto:" + C.contact.email, esc(C.contact.email)) : ""),
+    footsocial: () => social(false),
+    mail: () => C.contact.email ? link(mail, esc(C.contact.email), ' class="mail"') : "",
     privacy: () => paper(C.privacy),
     terms: () => paper(C.terms),
   };
@@ -149,7 +151,7 @@
     }
     if (CLOUD.open) for (const e of $$('[data-t="join.text"]')) e.textContent = raw(C.join.open);
     if (CLOUD.signedIn()) for (const e of $$('[data-t="catalog.privacy"]')) e.textContent = raw(C.account.synced);
-    for (const e of $$("[data-write]")) e.setAttribute("href", C.contact.email ? "mailto:" + C.contact.email : to("#join"));
+    for (const e of $$("[data-write]")) e.setAttribute("href", to(mail));
     steps(); cities();
     for (const f of parts) f();
     ART?.scan(); SCENES?.scan(); scrolled();
@@ -190,6 +192,8 @@
     if (d.step) { toggle(done, d.step, "steps"); steps(); refocus(`[data-step="${CSS.escape(d.step)}"]`); }
     if (d.city) { light(d.city); refocus(`[data-city="${CSS.escape(d.city)}"]`); }
     if (b.closest("#menu") || b.closest(".brand")) menu(false);
+    // the address is also copied: on many computers no mail app opens from such a link
+    if (b.protocol === "mailto:") navigator.clipboard?.writeText(C.contact.email).then(() => toast(C.ui.mailCopied), () => {});
     if ("soon" in d) toast(C.ui[d.soon || "linkSoon"]);
   });
   $(".burger").addEventListener("click", () => menu($(".burger").getAttribute("aria-expanded") !== "true"));
