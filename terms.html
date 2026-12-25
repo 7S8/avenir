@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terms of Use — AVENIR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The rules for using the AVENIR website.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Roboto+Flex:wdth,wght@151,900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=18">
+</head>
+<body data-page="terms">
+<a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="symbols" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
+  <nav id="menu" data-list="nav"></nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language / Язык">
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <button type="button" class="signin" data-soon="accountSoon" data-t="ui.signin">Sign in</button>
+    <a class="pill small" href="index.html#join" data-t="ui.join">Join AVENIR</a>
+    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap page-head paper">
+    <h1 class="plain" data-t="terms.title"></h1>
+    <p class="sub" data-t="terms.updated"></p>
+    <div data-list="terms"></div>
+  </article>
+</main>
+
+<footer data-symbols>
+  <div class="wrap foot">
+    <p class="tagline" data-lit="footer.tagline"></p>
+    <div><h3 data-t="footer.sections"></h3><div data-list="footnav"></div></div>
+    <div><h3 data-t="footer.products"></h3><div data-list="footproducts"></div></div>
+    <div><h3 data-t="footer.follow"></h3><div data-list="footsocial"></div></div>
+    <div><h3 data-t="footer.legal"></h3><div><a href="privacy.html" data-t="privacy.title"></a><a href="terms.html" data-t="terms.title"></a></div></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
+  <canvas data-word aria-hidden="true"></canvas>
+</footer>
+
+<div class="toast" role="status"></div>
+
+<script src="js/logo.js?v=18"></script>
+<script src="js/content.js?v=18"></script>
+<script src="js/main.js?v=18"></script>
+<script src="js/symbols.js?v=18"></script>
+</body>
+</html>
