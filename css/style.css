@@ -100,7 +100,9 @@ h1 span{background:linear-gradient(180deg,#fff 34%,#b4b6c0 88%);-webkit-backgrou
 .tile-copy{padding:30px 88px 0 32px}
 .tile h3{font-size:clamp(26px,2.7vw,36px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
 .tile p{margin-top:12px;max-width:32em}
-.tile canvas{flex:1;width:100%;height:0;min-height:250px;margin-top:20px}
+/* a fixed ratio: without it the picture grows with every resize of the window and never shrinks back */
+.tile canvas{flex:1;width:100%;height:0;min-height:250px;margin-top:20px;aspect-ratio:2}
+.tile:last-child:nth-child(odd) canvas{aspect-ratio:4}
 .go{position:absolute;right:24px;top:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:transform .3s}
 .go svg{width:18px;fill:none;stroke:currentColor;stroke-width:2}
 a:hover>.go{transform:rotate(45deg)}
@@ -216,6 +218,28 @@ fieldset{border:0;margin:0;padding:0}
 .paper section{max-width:44em;margin-top:40px}
 .paper h2{font-size:24px;line-height:1.2;letter-spacing:-.025em}
 .paper section p{margin-top:10px;color:#cfced6}
+
+/* About, PULSE, VISION, Chapters, Partnerships, Contact */
+section.next{padding-top:clamp(12px,2vw,28px)}
+.next>.why,#past>.why{margin-top:0}
+.why h3{font-size:clamp(26px,2.7vw,36px);font-weight:600;line-height:1.08;letter-spacing:-.035em;margin-bottom:14px}
+.white{background:#fff}
+.page-head .tag{display:inline-block;margin-bottom:22px;background:var(--soft);color:var(--black)}
+.lead-in{margin-top:26px}
+.lead-in+.sub{margin-top:14px}
+.scene{width:100%;height:clamp(220px,27vw,360px);margin-top:28px;color:var(--black);--accent:var(--hot)}
+.night .rows,.night .rows li{border-color:var(--line)}
+.night .rows{border-top-width:1px}
+.item h3 .tag{letter-spacing:0;font-size:14px;vertical-align:middle}
+.night .item p{color:#bcbbc4}
+.night>h2{margin:clamp(56px,7vw,96px) 0 28px}
+.person{grid-template-columns:88px minmax(0,1fr);column-gap:20px;align-items:center}
+.person img{grid-row:1/span 2;width:88px;height:88px;border-radius:50%;object-fit:cover}
+.person p{grid-column:2}
+.pill.below,.acts.below{margin-top:32px}
+.acts.below{justify-content:flex-start}
+.direct .mail{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:clamp(18px,1.6vw,22px);font-weight:600;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere}
+.form .opt{display:inline;margin:0;font-weight:400}
 
 /* Product staircase */
 .stairs{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;margin-top:clamp(20px,3vw,40px);height:600px;clip-path:inset(-40px 0 0)}
