@@ -100,7 +100,9 @@ h1 span{background:linear-gradient(180deg,#fff 34%,#b4b6c0 88%);-webkit-backgrou
 .tile-copy{padding:30px 88px 0 32px}
 .tile h3{font-size:clamp(26px,2.7vw,36px);font-weight:600;line-height:1.08;letter-spacing:-.035em}
 .tile p{margin-top:12px;max-width:32em}
-.tile canvas{flex:1;width:100%;height:0;min-height:250px;margin-top:20px}
+/* a fixed ratio: without it the picture grows with every resize of the window and never shrinks back */
+.tile canvas{flex:1;width:100%;height:0;min-height:250px;margin-top:20px;aspect-ratio:2}
+.tile:last-child:nth-child(odd) canvas{aspect-ratio:4}
 .go{position:absolute;right:24px;top:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:transform .3s}
 .go svg{width:18px;fill:none;stroke:currentColor;stroke-width:2}
 a:hover>.go{transform:rotate(45deg)}
