@@ -60,7 +60,7 @@ Who may read or change what is decided by the rules in that SQL file. New profil
 | `contact.html` | Contact form: prepares an email that the visitor sends (`?topic=club` opens it on a topic) |
 | `privacy.html`, `terms.html`, `guidelines.html` | Legal pages and Community Guidelines |
 | `js/content.js` | All text, opportunities, projects and links |
-| `js/main.js` | Fills every page, language switch, checklists, cities |
+| `js/main.js` | Fills every page, language switch, checklists, cities, line drawings (`ICONS`, `SIGNS`) |
 | `js/space.js` | Catalogue, filters, saved items and tracker (kept in the visitor's browser, and in the account of a person who is signed in) |
 | `js/contact.js` | The contact form |
 | `js/cloud.js`, `js/account.js`, `js/profile.js` | Connection to the accounts database, account page, profile page |
@@ -68,8 +68,7 @@ Who may read or change what is decided by the rules in that SQL file. New profil
 | `supabase/` | Database tables and access rules, email letters |
 | `js/globe.js`, `js/earth.js` | The night Earth and its light map |
 | `js/symbols.js` | Small "avenir" letters that light up under the cursor or a finger, in sections marked `data-symbols`, and the big AVENIR sign in the footer |
-| `js/scenes.js` | Moving dotted pictures on the product steps |
-| `js/art.js`, `js/land.js`, `js/logo.js` | Dotted pictures, map shape, logo and icons |
+| `js/logo.js` | Logo and icons of the social networks |
 | `assets/` | Logo files and favicon |
 
 ## Credits

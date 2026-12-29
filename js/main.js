@@ -32,26 +32,35 @@
   const networks = C.social.filter(s => /^https?:/.test(s.url));
   const social = () => networks.map(s => link(s.url, esc(s.name))).join("");
   const write = topic => "contact.html" + (topic ? "?topic=" + topic : "");
-  const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
-  let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // product steps that are already up
 
   const mail = "mailto:" + C.contact.email;
   const paper = p => p.parts.filter(s => !s.when || (s.when === "open") === CLOUD.open).map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}${s.mail ? ` <a href="${mail}">${esc(C.contact.email)}</a>` : ""}</p></section>`).join("");
 
   /* Pieces that several pages share */
-  const tiles = items => items.map((o, i) => link(o.href,
-    `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join("");
+  const icon = n => `<svg class="icon" viewBox="0 0 56 40" aria-hidden="true">${ICONS[n] || ICONS.discover}</svg>`;
+  const sign = n => `<svg class="sign" viewBox="0 0 110 104" aria-hidden="true">${SIGNS[n] || SIGNS.access}</svg>`;
+  const tiles = items => items.map(o => link(o.href, `${icon(o.icon)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p>${o.href ? arrow : ""}`, ' class="tile"')).join("");
   const state = (status, cls = "tag") => `<span class="${cls}${status === "soon" ? "" : " live"}">${t(status === "soon" ? C.ui.soon : C.ui.live)}</span>`;
   const tag = status => status ? " " + state(status) : "";
-  const cards = items => items.map((o, i) => `<article class="value"><i aria-hidden="true">0${i + 1}</i><canvas data-art="${esc(o.art)}" aria-hidden="true"></canvas><h3>${t(o.title)}</h3><p>${t(o.text)}</p></article>`).join("");
+  const cards = items => items.map((o, i) => `<article class="value"><i aria-hidden="true">0${i + 1}</i>${sign(o.sign)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p></article>`).join("");
   // line icons, all drawn from the peak of the logo
   const ICONS = {
     discover: '<path d="M0 39 15 12M29 12 44 39H56"/><circle class="hot" cx="22" cy="8" r="7"/>',
     learn: '<path d="M2 9 28 19 54 9V31L28 40 2 31Z"/><path class="hot" d="M28 19V40"/>',
-    connect: '<path d="M0 39 18 7 28 25 38 7 56 39"/><path class="hot" d="M20 39 28 25 36 39"/>',
+    connect: '<path d="M0 39 14 14 28 39 42 14 56 39"/><path class="hot" d="M14 14H42"/>',
     create: '<path d="M0 39 19 5 38 39Z"/><path class="hot" d="M47 4V20M39 12H55"/>',
     showcase: '<path d="M2 2H54V39H2Z"/><path class="hot" d="M9 32 22 12 31 26 36 19 45 32"/>',
-    grow: '<path d="M0 39 7 27 14 39 25 19 36 39"/><path class="hot" d="M24 39 40 5 56 39"/>',
+    grow: '<path d="M0 39 12 21M34 21 46 39"/><path class="hot" d="M12 21 23 4 34 21 28 17 23 22 18 17Z"/>',
+    place: '<path d="M12 21 23 39 34 21"/><circle class="hot" cx="23" cy="13" r="5"/><path d="M12 21A13.5 13.5 0 1 1 34 21"/>',
+  };
+  // One silver line runs through a row of cards and draws a different sign in each. It rests at y = 60.
+  const SIGNS = {
+    space: '<path d="M-3000 60H0L28.6 11.6M39.4 11.6 68 60H3000"/><circle class="hot" cx="34" cy="2.5" r="10.5"/><circle class="dot" cx="34" cy="2.5" r="3"/>',
+    pulse: '<path d="M-3000 60H8L15 48 22 60H33M71 60H82L88 51 94 60H3000"/><path class="hot" d="M33 60 47 0 62 92 71 60"/>',
+    vision: '<path d="M-3000 60H0L52 22 104 60 52 98 0 60M104 60H3000"/><circle class="hot" cx="52" cy="60" r="14"/><circle class="dot" cx="52" cy="60" r="4"/>',
+    access: '<path d="M-3000 60H0L34 0 68 60H3000"/><path class="hot" d="M21 60 34 37 47 60"/>',
+    connection: '<path d="M-3000 60H0L29 8 45 37 61 8 90 60H3000"/><path class="hot" d="M32 60 45 37 58 60"/>',
+    impact: '<path d="M-3000 60H0L8 46 16 60 30 35 44 60H3000"/><path class="hot" d="M44 60 71 12 98 60"/>',
   };
   const day = s => { const [y, m, d] = s.split("-"); return new Date(y, m - 1, d); };
   const dated = x => /^\d{4}-\d\d-\d\d$/.test(x.deadline); // a deadline can also be a text, such as "All year"
@@ -68,14 +77,15 @@
     // on a phone the menu also holds these buttons, because they do not fit in the header
     nav: () => C.nav.map(n => link(n.href, t(n.label), ` data-nav="${esc(n.id)}"`)).join("") + lists.doors().replace(/class="[^"]*"/g, 'class="extra"'),
     values: () => cards(C.about.values.items),
-    gains: () => C.gains.items.map(o => link(o.href, `<svg viewBox="0 0 56 40" aria-hidden="true">${ICONS[o.icon]}</svg><h3>${t(o.title)}</h3><p>${t(o.text)}</p><span class="state${o.status === "soon" ? "" : " live"}">${esc(raw(o.where))}: ${t(o.status === "soon" ? C.ui.soon : C.ui.live).toLowerCase()}</span>`, ' class="gain"')).join(""),
+    gains: () => C.gains.items.map(o => link(o.href, `${icon(o.icon)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p><span class="state${o.status === "soon" ? "" : " live"}">${esc(raw(o.where))}: ${t(o.status === "soon" ? C.ui.soon : C.ui.live).toLowerCase()}</span>`, ' class="gain"')).join(""),
     soonest: () => {
       const f = new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "long" });
       return openNow().filter(dated).sort((a, b) => day(a.deadline) - day(b.deadline)).slice(0, 4).map(x => `<li><time datetime="${esc(x.deadline)}">${esc(f.format(day(x.deadline)))}</time><b>${t(x.title)}</b><span>${t(x.type)}, ${t(x.country)}</span></li>`).join("");
     },
     duo: () => C.chaptersPage.items.map(o => `<li><b>${t(o.title)}</b><p>${t(o.text)}</p></li>`).join(""),
-    products: () => C.products.items.map((e, i, all) => `<li style="--i:${i};--n:${Math.max(2, all.length)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,
-      `<h3>${t(e.name)}</h3><b>${t(e.lead)}</b><p>${t(e.text)}</p><canvas data-scene="${esc(e.art || SCENES.names[i % SCENES.names.length])}" aria-hidden="true"></canvas>${state(e.status)}`)}</li>`).join(""),
+    products: () => C.products.items.map(e => `<article class="product">${state(e.status)}${sign(e.sign)}<h3>AVENIR ${t(e.name)}</h3><b>${t(e.lead)}</b><p>${t(e.text)}</p>
+      <div><ul>${(e.features || []).map(f => `<li>${t(f)}</li>`).join("")}</ul>${e.later ? `<p class="later">${t(C.ui.soon)}: ${t(e.later)}</p>` : ""}</div>
+      ${link(e.href, t(e.cta || C.ui.more), ` class="pill${e.status === "soon" ? " ghost" : ""}"`)}</article>`).join(""),
     mission: () => C.mission.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
     stats: () => [...C.impact.stats, ...(openNow().length ? [{ value: openNow().length, label: C.impact.open }] : [])].map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
     projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h3>${t(p.title)}</h3><p>${t(p.text)}</p>${
@@ -197,6 +207,7 @@
       }).join("");
     }
     litWords.splice(0, litWords.length, ...$$(".lit span"));
+    for (const e of $$("[data-sign]")) e.innerHTML = sign(e.dataset.sign);
     for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
     $(".burger").setAttribute("aria-label", raw(C.ui.menu));
     for (const e of $$("[data-join]")) {
@@ -209,10 +220,10 @@
     for (const e of $$("[data-write]")) e.setAttribute("href", write(e.dataset.write));
     steps(); cities();
     for (const f of parts) f();
-    ART?.scan(); SCENES?.scan(); scrolled();
+    scrolled();
   }
 
-  /* Scroll: header, progress, current section, lit words, product steps */
+  /* Scroll: header, progress, current section, lit words */
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   function scrolled() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
@@ -226,9 +237,6 @@
     if (!litWords.length) return;
     const box = $(".lit").getBoundingClientRect(), k = still.matches ? 1 : (innerHeight * .86 - box.top) / (innerHeight * .34 + box.height * .5);
     litWords.forEach((w, i) => w.classList.toggle("on", k >= (i + 1) / litWords.length));
-    // the product steps rise together on a wide screen; on a phone each name lights up in its turn
-    const names = innerWidth <= 980;
-    for (const li of $$(".stairs .wait")) if ((names ? li : $(".stairs")).getBoundingClientRect().top < innerHeight * (names ? .8 : .62)) { li.classList.replace("wait", "rise"); risen++; }
   }
 
   /* Events */
