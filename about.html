@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About — AVENIR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The story, mission, vision, values and team of AVENIR.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Roboto+Flex:wdth,wght@151,900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=23">
+</head>
+<body data-page="about">
+<a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="symbols" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
+  <nav id="menu" data-list="nav"></nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language / Язык">
+      <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+    </div>
+    <div class="doors" data-list="doors"></div>
+    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-head">
+    <h1 class="plain" data-t="about.title"></h1>
+    <p class="sub" data-t="about.text"></p>
+  </section>
+
+  <section class="wrap next" id="story">
+    <div class="split why">
+      <h2 data-t="about.story.title"></h2>
+      <div data-list="story"></div>
+    </div>
+  </section>
+
+  <section class="band soft" id="mission">
+    <div class="wrap split">
+      <h2 data-t="about.goals.title"></h2>
+      <ul class="rows" data-list="goals"></ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 data-t="about.values.title"></h2>
+    <div class="offers" data-list="aboutvalues"></div>
+  </section>
+
+  <section class="band chrome" id="approach">
+    <div class="wrap split">
+      <div>
+        <h2 data-t="about.approach.title"></h2>
+        <p class="sub" data-t="about.approach.text"></p>
+      </div>
+      <ul class="rows" data-list="approach"></ul>
+    </div>
+  </section>
+
+  <section class="wrap night" id="team">
+    <div class="split">
+      <div>
+        <h2 data-t="about.team.title"></h2>
+        <p class="sub" data-t="about.team.text"></p>
+        <a class="pill below" data-write="team" href="contact.html?topic=team" data-t="about.team.cta"></a>
+      </div>
+      <ul class="rows" data-list="team"></ul>
+    </div>
+  </section>
+</main>
+
+<footer data-symbols>
+  <div class="wrap foot">
+    <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
+    <div><h3 data-t="footer.sections"></h3><div data-list="footnav"></div></div>
+    <div><h3 data-t="footer.products"></h3><div data-list="footproducts"></div></div>
+    <div data-list="follow"></div>
+    <div><h3 data-t="footer.legal"></h3><div data-list="papers"></div></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
+  <canvas data-word aria-hidden="true"></canvas>
+</footer>
+
+<div class="toast" role="status"></div>
+
+<script src="js/logo.js?v=23"></script>
+<script src="js/content.js?v=23"></script>
+<script src="js/cloud.js?v=23"></script>
+<script src="js/land.js?v=23"></script>
+<script src="js/art.js?v=23"></script>
+<script src="js/main.js?v=23"></script>
+<script src="js/symbols.js?v=23"></script>
+</body>
+</html>

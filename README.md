@@ -12,8 +12,10 @@ All text and lists are in [`js/content.js`](js/content.js), in both languages. T
 - opportunities in SPACE (sorted by deadline; an item disappears the day after its deadline, so add new ones from time to time)
 - projects
 - cities on the globe
-- social media links and the contact email
-- the Privacy Policy and Terms of Use
+- social media links and the contact email (a network without an address is not shown on the site)
+- the pages About, PULSE, VISION, Chapters, Partnerships and Contact
+- people for the Team section, only with their permission
+- the Privacy Policy, Terms of Use and Community Guidelines
 - the address and public key of the accounts database (see below)
 
 Colours and layout are in `css/style.css`.
@@ -51,10 +53,15 @@ Who may read or change what is decided by the rules in that SQL file. New profil
 | `index.html` | Home page |
 | `space.html` | SPACE: opportunities, filters, saved items, application tracker |
 | `account.html`, `profile.html` | Sign-up, sign-in, own profile and settings; a profile as others see it |
-| `privacy.html`, `terms.html` | Legal pages |
+| `about.html` | Story, mission, vision, values and team |
+| `pulse.html`, `vision.html` | What is planned for the two products that are still being built |
+| `chapters.html`, `partners.html` | Chapters and Clubs; partnerships |
+| `contact.html` | Contact form: prepares an email that the visitor sends (`?topic=club` opens it on a topic) |
+| `privacy.html`, `terms.html`, `guidelines.html` | Legal pages and Community Guidelines |
 | `js/content.js` | All text, opportunities, projects and links |
 | `js/main.js` | Fills every page, language switch, checklists, cities |
 | `js/space.js` | Catalogue, filters, saved items and tracker (kept in the visitor's browser, and in the account of a person who is signed in) |
+| `js/contact.js` | The contact form |
 | `js/cloud.js`, `js/account.js`, `js/profile.js` | Connection to the accounts database, account page, profile page |
 | `js/supabase.js` | Supabase's own library, unchanged (MIT license) |
 | `supabase/` | Database tables and access rules, email letters |

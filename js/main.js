@@ -16,6 +16,8 @@
   let plan = C.start.plans[0].id;
   const lit = [C.chapters.cities[0].id];
 
+  const G = C.chapters;
+
   /* Text helpers */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const raw = v => v == null ? "" : typeof v === "object" ? v[lang] ?? v.en ?? v.ru ?? "" : v;
@@ -27,41 +29,72 @@
   const to = u => u?.startsWith("#") && !document.getElementById(u.slice(1)) ? "index.html" + u : u;
   const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
   const link = (u, inner, attr = "") => u ? `<a${attr} href="${esc(to(u))}"${ext(u)}>${inner}</a>` : `<div${attr}>${inner}</div>`;
-  const social = icon => C.social.map(s => {
-    const inner = (icon ? shape(s.id) : "") + esc(s.name);
-    return s.url ? `<a href="${esc(s.url)}"${ext(s.url)}>${inner}</a>` : `<button type="button" data-soon>${inner}</button>`;
-  }).join("");
+  // only networks that have an address are shown
+  const networks = C.social.filter(s => /^https?:/.test(s.url));
+  const social = icon => networks.map(s => link(s.url, (icon ? shape(s.id) : "") + esc(s.name))).join("");
+  const write = topic => "contact.html" + (topic ? "?topic=" + topic : "");
   const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
   let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // product steps that are already up
 
-  const mail = C.contact.email ? "mailto:" + C.contact.email : "#join";
+  const mail = "mailto:" + C.contact.email;
   const paper = p => p.parts.filter(s => !s.when || (s.when === "open") === CLOUD.open).map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}${s.mail ? ` <a href="${mail}">${esc(C.contact.email)}</a>` : ""}</p></section>`).join("");
+
+  /* Pieces that several pages share */
+  const tiles = items => items.map((o, i) => link(o.href,
+    `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join("");
+  const tag = status => status ? ` <span class="tag">${t(status === "soon" ? C.ui.soon : C.ui.live)}</span>` : "";
+  const rows = items => items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title || p.name)) : t(p.title || p.name)}${tag(p.status)}</h3><p>${t(p.text)}</p></li>`).join("");
 
   /* Lists built from content.js */
   const lists = {
-    footnav: () => C.nav.map(n => link(n.href, t(n.label))).join(""),
+    footnav: () => C.nav.map(n => link(n.href, t(n.label))).join("") + link(write(), t(C.footer.contact)),
     // Sign in and Join, or My profile for a person who is signed in
     doors: () => !CLOUD.open ? `<button type="button" class="signin" data-soon="accountSoon">${t(C.ui.signin)}</button>` + link("#join", t(C.ui.join), ' class="pill small"')
       : CLOUD.signedIn() ? link("account.html", t(C.ui.me), ' class="pill small"')
       : link("account.html#in", t(C.ui.signin), ' class="signin"') + link("account.html#join", t(C.ui.join), ' class="pill small"'),
     // on a phone the menu also holds these buttons, because they do not fit in the header
-    nav: () => lists.footnav() + lists.doors().replace(/class="[^"]*"/g, 'class="extra"'),
-    values: () => C.values.items.map((o, i) => link(o.href,
-      `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join(""),
+    nav: () => C.nav.map(n => link(n.href, t(n.label), ` data-nav="${esc(n.id)}"`)).join("") + lists.doors().replace(/class="[^"]*"/g, 'class="extra"'),
+    values: () => tiles(C.values.items),
     products: () => C.products.items.map((e, i, all) => `<li style="--i:${i};--n:${Math.max(2, all.length)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,
       `<h3>${t(e.name)}</h3><p>${t(e.text)}</p><canvas data-scene="${esc(e.art || SCENES.names[i % SCENES.names.length])}" aria-hidden="true"></canvas><span class="tag">${t(e.status === "soon" ? C.ui.soon : C.ui.live)}</span>`)}</li>`).join(""),
     mission: () => C.mission.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
     stats: () => C.impact.stats.map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
     projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h4>${t(p.title)}</h4><p>${t(p.text)}</p>${
       p.details ? `<details><summary>${t(C.ui.more)}</summary><p>${t(p.details)}</p></details>` : ""}${
-      p.url ? `<a class="act" href="${esc(p.url === "mail" ? to(mail) : to(p.url))}"${ext(p.url)}>${t(p.action || C.ui.more)}</a>` : ""}</article>`).join(""),
-    partners: () => C.partners.items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title)) : t(p.title)}</h3><p>${t(p.text)}</p></li>`).join(""),
-    social: () => (CLOUD.open && !CLOUD.signedIn() ? link("account.html#join", t(C.account.join.go)) : "") + social(true),
-    footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + link("#chapters", t({ ru: "Отделения", en: "Local Chapters" })) + link("#clubs", "AVENIR Clubs"),
-    footsocial: () => social(false),
+      p.url ? `<a class="act" href="${esc(to(p.url))}"${ext(p.url)}>${t(p.action || C.ui.more)}</a>` : ""}</article>`).join(""),
+    partners: () => rows(C.partners.items),
+    social: () => (CLOUD.open && !CLOUD.signedIn() ? link("account.html#join", t(C.account.join.go)) : "")
+      + (social(true) || link(write(), t(C.ui.write)) + link("space.html", t(C.ui.openSpace))),
+    footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + link("chapters.html", t(C.chaptersPage.items[0].title)) + link("chapters.html#clubs", "AVENIR Clubs"),
+    follow: () => `<h3>${t(networks.length ? C.footer.follow : C.footer.contact)}</h3><div>${
+      social(false) || link(write(), t(C.ui.write)) + link(write("partner"), t(C.partnersPage.cta)) + link(write("chapter"), t(C.chaptersPage.leader))}</div>`,
+    papers: () => ["privacy", "terms", "guidelines"].map(k => link(k + ".html", t(C[k].title))).join(""),
     mail: () => C.contact.email ? link(mail, esc(C.contact.email), ' class="mail"') : "",
     privacy: () => paper(C.privacy),
     terms: () => paper(C.terms),
+    guidelines: () => paper(C.guidelines),
+
+    /* About */
+    story: () => C.about.story.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
+    goals: () => rows(C.about.goals.items),
+    aboutvalues: () => tiles(C.about.values.items),
+    approach: () => rows([...C.products.items.map(p => ({ ...p, status: p.status || "live" })), ...C.about.approach.more]),
+    team: () => C.about.people.length
+      ? C.about.people.map(p => `<li class="item person">${p.photo ? `<img src="${esc(p.photo)}" alt="" width="88" height="88" loading="lazy">` : ""}<h3>${t(p.name)}</h3><p>${t(p.role)}</p></li>`).join("")
+      : rows(C.about.team.roles),
+
+    /* PULSE and VISION */
+    plan: () => rows(C[page].items),
+    now: () => tiles(C[page].tiles),
+
+    /* Chapters and partners */
+    kinds: () => tiles(C.chaptersPage.items),
+    active: () => { // only cities where a chapter really works
+      const works = G.cities.filter(c => c.active);
+      return works.length ? `<h2>${t(C.chaptersPage.active)}</h2><ul class="rows">${works.map(c => `<li class="item"><h3>${t(c.name)}</h3></li>`).join("")}</ul>` : "";
+    },
+    ways: () => rows(C.partnersPage.items),
+    past: () => { const p = C.projects.items[0]; return `<h3>${t(p.title)}</h3><p>${t(p.details)}</p>`; },
   };
 
   /* Steps for a club or a chapter */
@@ -70,11 +103,11 @@
     const P = C.start.plans.find(p => p.id === plan) || C.start.plans[0];
     $("#plans").innerHTML = C.start.plans.map(p => `<button type="button" data-plan="${esc(p.id)}" aria-pressed="${p.id === P.id}">${t(p.name)}</button>`).join("");
     $("#steps").innerHTML = P.steps.map((s, i) => `<li><button type="button" data-step="${esc(P.id)}-${i}" aria-pressed="${done.has(P.id + "-" + i)}"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8.5 3.5 3.5L13 5"/></svg></i>${t(s)}</button></li>`).join("");
+    $("[data-write=plan]").href = write(P.id);
     $("#done").textContent = `${raw(C.start.done)} ${P.steps.filter((_, i) => done.has(P.id + "-" + i)).length} ${raw(C.start.of)} ${P.steps.length}.`;
   }
 
   /* Cities on the globe */
-  const G = C.chapters;
   let map = null;
   function cities() {
     if (!$("#cities")) return;
@@ -149,9 +182,10 @@
       e.textContent = raw(CLOUD.signedIn() ? C.ui.me : C.ui.join);
       e.setAttribute("href", !CLOUD.open ? to("#join") : CLOUD.signedIn() ? "account.html" : "account.html#join");
     }
-    if (CLOUD.open) for (const e of $$('[data-t="join.text"]')) e.textContent = raw(C.join.open);
+    const invite = CLOUD.open ? networks.length ? C.join.open : C.account.join.text : networks.length ? C.join.text : C.join.quiet;
+    for (const e of $$('[data-t="join.text"]')) e.textContent = raw(invite);
     if (CLOUD.signedIn()) for (const e of $$('[data-t="catalog.privacy"]')) e.textContent = raw(C.account.synced);
-    for (const e of $$("[data-write]")) e.setAttribute("href", to(mail));
+    for (const e of $$("[data-write]")) e.setAttribute("href", write(e.dataset.write));
     steps(); cities();
     for (const f of parts) f();
     ART?.scan(); SCENES?.scan(); scrolled();
@@ -163,10 +197,11 @@
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     $(".progress").style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     $(".nav").classList.toggle("on", y > 12);
-    let now = page === "space" ? "products" : "";
+    let now = { space: "products", pulse: "products", vision: "products", about: "about", chapters: "chapters", partners: "partnerships" }[page] || "";
+    if (page === "home")
     for (const id of ["top", "products", "about", "values", "projects", "chapters", "clubs", "impact", "partnerships", "join"]) if (document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .4) now = id;
-    now = { values: "about", chapters: "projects", clubs: "projects" }[now] || now;
-    for (const a of $$("#menu a")) a.hash === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    now = { values: "about", clubs: "chapters" }[now] ?? now;
+    for (const a of $$("#menu a")) a.dataset.nav === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     if (!litWords.length) return;
     const box = $(".lit").getBoundingClientRect(), k = still.matches ? 1 : (innerHeight * .86 - box.top) / (innerHeight * .34 + box.height * .5);
     litWords.forEach((w, i) => w.classList.toggle("on", k >= (i + 1) / litWords.length));
@@ -194,7 +229,7 @@
     if (b.closest("#menu") || b.closest(".brand")) menu(false);
     // the address is also copied: on many computers no mail app opens from such a link
     if (b.protocol === "mailto:") navigator.clipboard?.writeText(C.contact.email).then(() => toast(C.ui.mailCopied), () => {});
-    if ("soon" in d) toast(C.ui[d.soon || "linkSoon"]);
+    if (d.soon) toast(C.ui[d.soon]);
   });
   $(".burger").addEventListener("click", () => menu($(".burger").getAttribute("aria-expanded") !== "true"));
   addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
@@ -206,7 +241,7 @@
   $("#year").textContent = new Date().getFullYear();
   render();
   // for space.js, account.js and profile.js: helpers, and a way to redraw when the language changes
-  window.AVENIR_PAGE = { $, $$, C, store, raw, t, esc, key, ext, list, toggle, toast, refocus, render, onRender(f) { parts.push(f); f(); } };
+  window.AVENIR_PAGE = { $, $$, C, mail, store, raw, t, esc, key, ext, list, toggle, toast, refocus, render, onRender(f) { parts.push(f); f(); } };
 
   /* The two globes. Without WebGL the page still works, only the picture is missing. */
   if (page === "home") try {

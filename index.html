@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Roboto+Flex:wdth,wght@151,900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body data-page="home">
 <a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
@@ -23,8 +23,8 @@
   <nav id="menu" data-list="nav"></nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
     </div>
     <div class="doors" data-list="doors"></div>
     <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
@@ -74,7 +74,7 @@
         <p class="sub" data-t="chapters.text"></p>
         <div class="cities" id="cities"></div>
         <p class="city" id="city" role="status"></p>
-        <a class="pill" href="#join" data-t="chapters.cta"></a>
+        <a class="pill" href="contact.html?topic=chapter" data-write="chapter" data-t="chapters.cta"></a>
       </div>
       <div class="globe"><canvas id="map" role="img"></canvas><canvas id="map-top" aria-hidden="true"></canvas></div>
     </div>
@@ -89,7 +89,7 @@
       </div>
       <div>
         <ol class="rows steps" id="steps"></ol>
-        <p class="count"><span id="done" role="status"></span> <a data-write href="#join" data-t="start.write"></a></p>
+        <p class="count"><span id="done" role="status"></span> <a data-write="plan" href="contact.html" data-t="start.write"></a></p>
       </div>
     </div>
   </section>
@@ -106,7 +106,7 @@
       <div>
         <h2 data-t="partners.title"></h2>
         <p class="sub" data-t="partners.text"></p>
-        <a class="pill dark" data-write href="#join" data-t="partners.cta"></a>
+        <a class="pill dark" data-write="partner" href="contact.html?topic=partner" data-t="partners.cta"></a>
       </div>
       <ul class="rows" data-list="partners"></ul>
     </div>
@@ -127,8 +127,8 @@
     <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
     <div><h3 data-t="footer.sections"></h3><div data-list="footnav"></div></div>
     <div><h3 data-t="footer.products"></h3><div data-list="footproducts"></div></div>
-    <div><h3 data-t="footer.follow"></h3><div data-list="footsocial"></div></div>
-    <div><h3 data-t="footer.legal"></h3><div><a href="privacy.html" data-t="privacy.title"></a><a href="terms.html" data-t="terms.title"></a></div></div>
+    <div data-list="follow"></div>
+    <div><h3 data-t="footer.legal"></h3><div data-list="papers"></div></div>
   </div>
   <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
   <canvas data-word aria-hidden="true"></canvas>
@@ -136,15 +136,15 @@
 
 <div class="toast" role="status"></div>
 
-<script src="js/logo.js?v=22"></script>
-<script src="js/land.js?v=22"></script>
-<script src="js/content.js?v=22"></script>
-<script src="js/cloud.js?v=22"></script>
-<script src="js/art.js?v=22"></script>
-<script src="js/scenes.js?v=22"></script>
-<script src="js/earth.js?v=22"></script>
-<script src="js/globe.js?v=22"></script>
-<script src="js/main.js?v=22"></script>
-<script src="js/symbols.js?v=22"></script>
+<script src="js/logo.js?v=23"></script>
+<script src="js/land.js?v=23"></script>
+<script src="js/content.js?v=23"></script>
+<script src="js/cloud.js?v=23"></script>
+<script src="js/art.js?v=23"></script>
+<script src="js/scenes.js?v=23"></script>
+<script src="js/earth.js?v=23"></script>
+<script src="js/globe.js?v=23"></script>
+<script src="js/main.js?v=23"></script>
+<script src="js/symbols.js?v=23"></script>
 </body>
 </html>
