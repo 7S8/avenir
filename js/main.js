@@ -54,7 +54,8 @@
     grow: '<path d="M0 39 7 27 14 39 25 19 36 39"/><path class="hot" d="M24 39 40 5 56 39"/>',
   };
   const day = s => { const [y, m, d] = s.split("-"); return new Date(y, m - 1, d); };
-  const openNow = () => { const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return C.catalog.items.filter(x => day(x.deadline) >= today).sort((a, b) => day(a.deadline) - day(b.deadline)); };
+  const dated = x => /^\d{4}-\d\d-\d\d$/.test(x.deadline); // a deadline can also be a text, such as "All year"
+  const openNow = () => { const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return C.catalog.items.filter(x => !dated(x) || day(x.deadline) >= today); };
   const rows = items => items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title || p.name)) : t(p.title || p.name)}${tag(p.status)}</h3><p>${t(p.text)}</p></li>`).join("");
 
   /* Lists built from content.js */
@@ -70,7 +71,7 @@
     gains: () => C.gains.items.map(o => link(o.href, `<svg viewBox="0 0 56 40" aria-hidden="true">${ICONS[o.icon]}</svg><h3>${t(o.title)}</h3><p>${t(o.text)}</p><span class="state${o.status === "soon" ? "" : " live"}">${esc(raw(o.where))}: ${t(o.status === "soon" ? C.ui.soon : C.ui.live).toLowerCase()}</span>`, ' class="gain"')).join(""),
     soonest: () => {
       const f = new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "long" });
-      return openNow().slice(0, 4).map(x => `<li><time datetime="${esc(x.deadline)}">${esc(f.format(day(x.deadline)))}</time><b>${t(x.title)}</b><span>${t(x.type)}, ${t(x.country)}</span></li>`).join("");
+      return openNow().filter(dated).sort((a, b) => day(a.deadline) - day(b.deadline)).slice(0, 4).map(x => `<li><time datetime="${esc(x.deadline)}">${esc(f.format(day(x.deadline)))}</time><b>${t(x.title)}</b><span>${t(x.type)}, ${t(x.country)}</span></li>`).join("");
     },
     duo: () => C.chaptersPage.items.map(o => `<li><b>${t(o.title)}</b><p>${t(o.text)}</p></li>`).join(""),
     products: () => C.products.items.map((e, i, all) => `<li style="--i:${i};--n:${Math.max(2, all.length)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,

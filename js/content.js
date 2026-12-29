@@ -3,11 +3,12 @@
   Edit it, save, reload the page. No other file needs to change.
 
   - Every text has two versions: { ru: "...", en: "..." }.
-  - Products (the steps on the home page): `status: "soon"` shows a "Soon" label,
+  - Products (the steps on the home page): `status: "soon"` shows "In development",
     `status: "live"` shows "Open now". `href` is the page it opens. `art` is the moving
     picture: "planet", "pulse", "eye", "signal" or "crowd".
-  - Cards under the mission: copy a block in `values.items`. `art` is the picture:
-    "world", "people", "pins", "ripple" or "peak".
+  - What a visitor can do: `gains.items`. `status` says honestly what already works. `icon` is
+    "discover", "learn", "connect", "create", "showcase" or "grow".
+  - Our values: `about.values.items`. `art` is the picture: "world", "people", "pins", "ripple" or "peak".
   - Opportunities in SPACE: copy a block in `catalog.items`. `id` must be unique and must
     not change later: people's saved items and notes are tied to it.
     `deadline` is written as "2027-01-31": the list sorts itself by it and hides the item the
@@ -15,8 +16,8 @@
     `format` is "online", "onsite" or "mixed". `age` is [youngest, oldest]; leave it out when
     there is no age limit. `checked` is the day you last looked at the official page.
   - Projects: copy a block in `projects.items`.
-  - Cities on the globe: `lat` and `lon` place the light. Set `active: true`
-    once a chapter really works there.
+  - Cities on the globe: `lat` and `lon` place the light. A city is shown only after
+    `active: true` is added to it, once a chapter really works there.
   - Social links: put the full address in `social`, `url`. A network without an address is not shown;
     while none has one, the "Follow" places offer "Write to the team" instead.
   - Pages About, PULSE, VISION, Chapters, Partnerships and Contact: `about`, `pulse`, `vision`,
