@@ -107,7 +107,7 @@
   const card = i => {
     const my = track[i.id] || {}, status = K.statuses[my.status], id = esc(i.id);
     const fact = (name, value) => value ? `<p><span>${t(name)}</span> ${value}</p>` : "";
-    return `<li class="item"><h3>${i.url ? `<a href="${esc(i.url)}"${ext(i.url)}>${t(i.title)}</a>` : t(i.title)}</h3><p>${t(i.type)}, ${t(i.country)}</p>
+    return `<li class="item"><h2>${i.url ? `<a href="${esc(i.url)}"${ext(i.url)}>${t(i.title)}</a>` : t(i.title)}</h2><p>${t(i.type)}, ${t(i.country)}</p>
       ${i.deadline ? `<p class="until">${until(i)}${status ? ` <span class="tag">${t(status)}</span>` : ""}</p>` : ""}<p>${t(i.info)}</p>
       <button type="button" class="save" data-save="${id}" aria-pressed="${saved.has(i.id)}">${t(saved.has(i.id) ? K.saved : K.save)}</button>
       <details data-more="${id}"${opened.has(i.id) ? " open" : ""}><summary>${t(K.details)}</summary>

@@ -14,9 +14,8 @@
   const list = (k, d = []) => { const v = store.get(k, d); return Array.isArray(v) ? v : d; };
   const done = new Set(list("steps"));
   let plan = C.start.plans[0].id;
-  const lit = [C.chapters.cities[0].id];
-
-  const G = C.chapters;
+  const G = C.chapters, CITIES = G.cities.filter(c => c.active); // only cities where a chapter really works
+  const lit = CITIES.map(c => c.id);
 
   /* Text helpers */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -31,18 +30,41 @@
   const link = (u, inner, attr = "") => u ? `<a${attr} href="${esc(to(u))}"${ext(u)}>${inner}</a>` : `<div${attr}>${inner}</div>`;
   // only networks that have an address are shown
   const networks = C.social.filter(s => /^https?:/.test(s.url));
-  const social = icon => networks.map(s => link(s.url, (icon ? shape(s.id) : "") + esc(s.name))).join("");
+  const social = () => networks.map(s => link(s.url, esc(s.name))).join("");
   const write = topic => "contact.html" + (topic ? "?topic=" + topic : "");
-  const ART = window.AVENIR_ART, SCENES = window.AVENIR_SCENES;
-  let risen = matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0; // product steps that are already up
 
   const mail = "mailto:" + C.contact.email;
   const paper = p => p.parts.filter(s => !s.when || (s.when === "open") === CLOUD.open).map(s => `<section><h2>${t(s.title)}</h2><p>${t(s.text)}${s.mail ? ` <a href="${mail}">${esc(C.contact.email)}</a>` : ""}</p></section>`).join("");
 
   /* Pieces that several pages share */
-  const tiles = items => items.map((o, i) => link(o.href,
-    `<div class="tile-copy"><h3>${t(o.title)}</h3><p>${t(o.text)}</p></div>${o.href ? arrow : ""}<canvas data-art="${esc(o.art || ART.names[i % ART.names.length])}" aria-hidden="true"></canvas>`, ' class="tile"')).join("");
-  const tag = status => status ? ` <span class="tag">${t(status === "soon" ? C.ui.soon : C.ui.live)}</span>` : "";
+  const icon = n => `<svg class="icon" viewBox="0 0 56 40" aria-hidden="true">${ICONS[n] || ICONS.discover}</svg>`;
+  const sign = n => `<svg class="sign" viewBox="0 0 110 104" aria-hidden="true">${SIGNS[n] || SIGNS.access}</svg>`;
+  const tiles = items => items.map(o => link(o.href, `${icon(o.icon)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p>${o.href ? arrow : ""}`, ' class="tile"')).join("");
+  const state = (status, cls = "tag") => `<span class="${cls}${status === "soon" ? "" : " live"}">${t(status === "soon" ? C.ui.soon : C.ui.live)}</span>`;
+  const tag = status => status ? " " + state(status) : "";
+  const cards = items => items.map((o, i) => `<article class="value"><i aria-hidden="true">0${i + 1}</i>${sign(o.sign)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p></article>`).join("");
+  // line icons, all drawn from the peak of the logo
+  const ICONS = {
+    discover: '<path d="M0 39 15 12M29 12 44 39H56"/><circle class="hot" cx="22" cy="8" r="7"/>',
+    learn: '<path d="M2 9 28 19 54 9V31L28 40 2 31Z"/><path class="hot" d="M28 19V40"/>',
+    connect: '<path d="M0 39 14 14 28 39 42 14 56 39"/><path class="hot" d="M14 14H42"/>',
+    create: '<path d="M0 39 19 5 38 39Z"/><path class="hot" d="M47 4V20M39 12H55"/>',
+    showcase: '<path d="M2 2H54V39H2Z"/><path class="hot" d="M9 32 22 12 31 26 36 19 45 32"/>',
+    grow: '<path d="M0 39 12 21M34 21 46 39"/><path class="hot" d="M12 21 23 4 34 21 28 17 23 22 18 17Z"/>',
+    place: '<path d="M12 21 23 39 34 21"/><circle class="hot" cx="23" cy="13" r="5"/><path d="M12 21A13.5 13.5 0 1 1 34 21"/>',
+  };
+  // One silver line runs through a row of cards and draws a different sign in each. It rests at y = 60.
+  const SIGNS = {
+    space: '<path d="M-3000 60H0L28.6 11.6M39.4 11.6 68 60H3000"/><circle class="hot" cx="34" cy="2.5" r="10.5"/><circle class="dot" cx="34" cy="2.5" r="3"/>',
+    pulse: '<path d="M-3000 60H8L15 48 22 60H33M71 60H82L88 51 94 60H3000"/><path class="hot" d="M33 60 47 0 62 92 71 60"/>',
+    vision: '<path d="M-3000 60H0L52 22 104 60 52 98 0 60M104 60H3000"/><circle class="hot" cx="52" cy="60" r="14"/><circle class="dot" cx="52" cy="60" r="4"/>',
+    access: '<path d="M-3000 60H0L34 0 68 60H3000"/><path class="hot" d="M21 60 34 37 47 60"/>',
+    connection: '<path d="M-3000 60H0L29 8 45 37 61 8 90 60H3000"/><path class="hot" d="M32 60 45 37 58 60"/>',
+    impact: '<path d="M-3000 60H0L8 46 16 60 30 35 44 60H3000"/><path class="hot" d="M44 60 71 12 98 60"/>',
+  };
+  const day = s => { const [y, m, d] = s.split("-"); return new Date(y, m - 1, d); };
+  const dated = x => /^\d{4}-\d\d-\d\d$/.test(x.deadline); // a deadline can also be a text, such as "All year"
+  const openNow = () => { const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return C.catalog.items.filter(x => !dated(x) || day(x.deadline) >= today); };
   const rows = items => items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title || p.name)) : t(p.title || p.name)}${tag(p.status)}</h3><p>${t(p.text)}</p></li>`).join("");
 
   /* Lists built from content.js */
@@ -54,20 +76,30 @@
       : link("account.html#in", t(C.ui.signin), ' class="signin"') + link("account.html#join", t(C.ui.join), ' class="pill small"'),
     // on a phone the menu also holds these buttons, because they do not fit in the header
     nav: () => C.nav.map(n => link(n.href, t(n.label), ` data-nav="${esc(n.id)}"`)).join("") + lists.doors().replace(/class="[^"]*"/g, 'class="extra"'),
-    values: () => tiles(C.values.items),
-    products: () => C.products.items.map((e, i, all) => `<li style="--i:${i};--n:${Math.max(2, all.length)}"${i < risen ? "" : ' class="wait"'}>${link(e.href,
-      `<h3>${t(e.name)}</h3><p>${t(e.text)}</p><canvas data-scene="${esc(e.art || SCENES.names[i % SCENES.names.length])}" aria-hidden="true"></canvas><span class="tag">${t(e.status === "soon" ? C.ui.soon : C.ui.live)}</span>`)}</li>`).join(""),
+    values: () => cards(C.about.values.items),
+    gains: () => C.gains.items.map(o => link(o.href, `${icon(o.icon)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p><span class="state${o.status === "soon" ? "" : " live"}">${esc(raw(o.where))}: ${t(o.status === "soon" ? C.ui.soon : C.ui.live).toLowerCase()}</span>`, ' class="gain"')).join(""),
+    soonest: () => {
+      const f = new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "long" });
+      return openNow().filter(dated).sort((a, b) => day(a.deadline) - day(b.deadline)).slice(0, 4).map(x => `<li><time datetime="${esc(x.deadline)}">${esc(f.format(day(x.deadline)))}</time><b>${t(x.title)}</b><span>${t(x.type)}, ${t(x.country)}</span></li>`).join("");
+    },
+    duo: () => C.chaptersPage.items.map(o => `<li><b>${t(o.title)}</b><p>${t(o.text)}</p></li>`).join(""),
+    products: () => C.products.items.map(e => `<article class="product">${state(e.status)}${sign(e.sign)}<h3>AVENIR ${t(e.name)}</h3><b>${t(e.lead)}</b><p>${t(e.text)}</p>
+      <div><ul>${(e.features || []).map(f => `<li>${t(f)}</li>`).join("")}</ul>${e.later ? `<p class="later">${t(C.ui.soon)}: ${t(e.later)}</p>` : ""}</div>
+      ${link(e.href, t(e.cta || C.ui.more), ` class="pill${e.status === "soon" ? " ghost" : ""}"`)}</article>`).join(""),
     mission: () => C.mission.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
-    stats: () => C.impact.stats.map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
-    projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h4>${t(p.title)}</h4><p>${t(p.text)}</p>${
+    stats: () => [...C.impact.stats, ...(openNow().length ? [{ value: openNow().length, label: C.impact.open }] : [])].map(s => `<div><dt>${t(s.label)}</dt><dd>${t(s.value)}</dd></div>`).join(""),
+    projects: () => C.projects.items.map(p => `<article class="work"><span class="kind">${t(p.kind)}</span><h3>${t(p.title)}</h3><p>${t(p.text)}</p>${
       p.details ? `<details><summary>${t(C.ui.more)}</summary><p>${t(p.details)}</p></details>` : ""}${
       p.url ? `<a class="act" href="${esc(to(p.url))}"${ext(p.url)}>${t(p.action || C.ui.more)}</a>` : ""}</article>`).join(""),
     partners: () => rows(C.partners.items),
-    social: () => (CLOUD.open && !CLOUD.signedIn() ? link("account.html#join", t(C.account.join.go)) : "")
-      + (social(true) || link(write(), t(C.ui.write)) + link("space.html", t(C.ui.openSpace))),
+    social: () => {
+      const pill = (u, inner, more = "") => link(u, inner, ` class="pill${more}"`);
+      return pill(!CLOUD.open ? write() : CLOUD.signedIn() ? "account.html" : "account.html#join", t(CLOUD.signedIn() ? C.ui.me : C.ui.join)) + pill("space.html", t(C.join.platform), " ghost")
+        + networks.map(s => pill(s.url, shape(s.id) + esc(s.name), " ghost")).join("");
+    },
     footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + link("chapters.html", t(C.chaptersPage.items[0].title)) + link("chapters.html#clubs", "AVENIR Clubs"),
-    follow: () => `<h3>${t(networks.length ? C.footer.follow : C.footer.contact)}</h3><div>${
-      social(false) || link(write(), t(C.ui.write)) + link(write("partner"), t(C.partnersPage.cta)) + link(write("chapter"), t(C.chaptersPage.leader))}</div>`,
+    follow: () => `<h2>${t(networks.length ? C.footer.follow : C.footer.contact)}</h2><div>${
+      social() || link(write(), t(C.ui.write)) + link(write("partner"), t(C.partnersPage.cta)) + link(write("chapter"), t(C.chaptersPage.leader))}</div>`,
     papers: () => ["privacy", "terms", "guidelines"].map(k => link(k + ".html", t(C[k].title))).join(""),
     mail: () => C.contact.email ? link(mail, esc(C.contact.email), ' class="mail"') : "",
     privacy: () => paper(C.privacy),
@@ -77,7 +109,7 @@
     /* About */
     story: () => C.about.story.paragraphs.map(p => `<p>${t(p)}</p>`).join(""),
     goals: () => rows(C.about.goals.items),
-    aboutvalues: () => tiles(C.about.values.items),
+    aboutvalues: () => cards(C.about.values.items),
     approach: () => rows([...C.products.items.map(p => ({ ...p, status: p.status || "live" })), ...C.about.approach.more]),
     team: () => C.about.people.length
       ? C.about.people.map(p => `<li class="item person">${p.photo ? `<img src="${esc(p.photo)}" alt="" width="88" height="88" loading="lazy">` : ""}<h3>${t(p.name)}</h3><p>${t(p.role)}</p></li>`).join("")
@@ -90,8 +122,7 @@
     /* Chapters and partners */
     kinds: () => tiles(C.chaptersPage.items),
     active: () => { // only cities where a chapter really works
-      const works = G.cities.filter(c => c.active);
-      return works.length ? `<h2>${t(C.chaptersPage.active)}</h2><ul class="rows">${works.map(c => `<li class="item"><h3>${t(c.name)}</h3></li>`).join("")}</ul>` : "";
+      return CITIES.length ? `<h2>${t(C.chaptersPage.active)}</h2><ul class="rows">${CITIES.map(c => `<li class="item"><h3>${t(c.name)}</h3></li>`).join("")}</ul>` : "";
     },
     ways: () => rows(C.partnersPage.items),
     past: () => { const p = C.projects.items[0]; return `<h3>${t(p.title)}</h3><p>${t(p.details)}</p>`; },
@@ -111,14 +142,14 @@
   let map = null;
   function cities() {
     if (!$("#cities")) return;
-    $("#cities").innerHTML = G.cities.map(c => `<button type="button" data-city="${esc(c.id)}" aria-pressed="${lit.includes(c.id)}">${t(c.name)}</button>`).join("");
-    const c = G.cities.find(x => x.id === lit.at(-1));
-    $("#city").innerHTML = c ? `<b>${t(c.name)}:</b> ${t(c.active ? G.active : G.open)} ${t(G.count)}: ${lit.length} ${t(G.of)} ${G.cities.length}. ${t(G.idle)}` : t(G.idle);
+    $("#cities").innerHTML = CITIES.map(c => `<button type="button" data-city="${esc(c.id)}" aria-pressed="${lit.includes(c.id)}">${t(c.name)}</button>`).join("");
+    const c = CITIES.find(x => x.id === lit.at(-1));
+    $("#city").innerHTML = c ? `<b>${t(c.name)}:</b> ${t(G.active)}` : "";
     $("#map").setAttribute("aria-label", raw(G.globe));
     map?.wake();
   }
   function light(id, off = true) {
-    const c = G.cities.find(x => x.id === id), i = lit.indexOf(id); if (!c) return;
+    const c = CITIES.find(x => x.id === id), i = lit.indexOf(id); if (!c) return;
     if (i >= 0) lit.splice(i, 1);
     if (i < 0 || !off) { lit.push(id); map?.goTo(c.lat - 8, c.lon); }
     cities();
@@ -127,9 +158,9 @@
     const cv = $("#map-top"), { W, H, r } = map.size, d = Math.min(2, devicePixelRatio || 1), x = cv.getContext("2d");
     if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
-    const of = id => G.cities.find(c => c.id === id), rad = Math.PI / 180;
+    const of = id => CITIES.find(c => c.id === id), rad = Math.PI / 180;
     const vec = c => [Math.cos(c.lat * rad) * Math.cos(c.lon * rad), Math.cos(c.lat * rad) * Math.sin(c.lon * rad), Math.sin(c.lat * rad)];
-    x.lineWidth = 2; x.lineCap = "round"; x.strokeStyle = "#ff2e93";
+    x.lineWidth = 2; x.lineCap = "round"; x.strokeStyle = "#F42D83";
     for (let i = 1; i < lit.length; i++) {
       const a = vec(of(lit[i - 1])), b = vec(of(lit[i])), w = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), n = 48;
       if (w < .01) continue;
@@ -142,12 +173,12 @@
       }
       x.stroke();
     }
-    x.font = "600 15px Geist, system-ui, sans-serif"; x.textBaseline = "middle";
+    x.font = "600 15px Inter, system-ui, sans-serif"; x.textBaseline = "middle";
     // the latest city goes last, so its name is never covered by another dot
-    for (const c of [...G.cities].sort((a, b) => (a.id === lit.at(-1)) - (b.id === lit.at(-1)))) {
+    for (const c of [...CITIES].sort((a, b) => (a.id === lit.at(-1)) - (b.id === lit.at(-1)))) {
       const s = map.project(c.lat, c.lon); if (s.z < .04) continue;
       const on = lit.includes(c.id), top = c.id === lit.at(-1);
-      x.fillStyle = on ? "#ff2e93" : "#fff"; x.beginPath(); x.arc(s.x, s.y, on ? 6.5 : 4, 0, 7); x.fill();
+      x.fillStyle = on ? "#F42D83" : "#fff"; x.beginPath(); x.arc(s.x, s.y, on ? 6.5 : 4, 0, 7); x.fill();
       if (on) {
         const k = still.matches ? .5 : (now / 1800) % 1;
         x.globalAlpha = top ? 1 - k : .5; x.beginPath(); x.arc(s.x, s.y, top ? 8 + k * 26 : 12, 0, 7); x.stroke(); x.globalAlpha = 1;
@@ -176,6 +207,7 @@
       }).join("");
     }
     litWords.splice(0, litWords.length, ...$$(".lit span"));
+    for (const e of $$("[data-sign]")) e.innerHTML = sign(e.dataset.sign);
     for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
     $(".burger").setAttribute("aria-label", raw(C.ui.menu));
     for (const e of $$("[data-join]")) {
@@ -188,10 +220,10 @@
     for (const e of $$("[data-write]")) e.setAttribute("href", write(e.dataset.write));
     steps(); cities();
     for (const f of parts) f();
-    ART?.scan(); SCENES?.scan(); scrolled();
+    scrolled();
   }
 
-  /* Scroll: header, progress, current section, lit words, product steps */
+  /* Scroll: header, progress, current section, lit words */
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   function scrolled() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
@@ -199,15 +231,12 @@
     $(".nav").classList.toggle("on", y > 12);
     let now = { space: "products", pulse: "products", vision: "products", about: "about", chapters: "chapters", partners: "partnerships" }[page] || "";
     if (page === "home")
-    for (const id of ["top", "products", "about", "values", "projects", "chapters", "clubs", "impact", "partnerships", "join"]) if (document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .4) now = id;
-    now = { values: "about", clubs: "chapters" }[now] ?? now;
+    for (const id of ["top", "products", "about", "values", "gains", "projects", "chapters", "clubs", "impact", "partnerships", "join"]) if (document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .4) now = id;
+    now = { values: "about", gains: "about", clubs: "chapters" }[now] ?? now;
     for (const a of $$("#menu a")) a.dataset.nav === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     if (!litWords.length) return;
     const box = $(".lit").getBoundingClientRect(), k = still.matches ? 1 : (innerHeight * .86 - box.top) / (innerHeight * .34 + box.height * .5);
     litWords.forEach((w, i) => w.classList.toggle("on", k >= (i + 1) / litWords.length));
-    // the product steps rise together on a wide screen; on a phone each name lights up in its turn
-    const names = innerWidth <= 980;
-    for (const li of $$(".stairs .wait")) if ((names ? li : $(".stairs")).getBoundingClientRect().top < innerHeight * (names ? .8 : .62)) { li.classList.replace("wait", "rise"); risen++; }
   }
 
   /* Events */
@@ -247,7 +276,10 @@
   if (page === "home") try {
     window.AVENIR_GLOBE($("#earth"), {
       lat: 14, lon: 42, spin: 1.6, flare: 1,
-      place(W, H) { const c = $(".hero-copy"), r = Math.min(960, W * .42 + 210); return { x: W / 2, y: c.offsetTop + c.offsetHeight + Math.min(70, W * .05 + 34) + r, r }; },
+      place(W, H) { // on a wide screen beside the headline, on a narrow one below the buttons
+        if (W > 1080) { const r = Math.min(W * .35, H * .64); return { x: W / 2 + Math.min(1240, W * .9) * .33, y: H * .25 + r, r }; }
+        const c = $(".hero-copy"), r = Math.min(960, W * .42 + 210); return { x: W / 2, y: c.offsetTop + c.offsetHeight + Math.min(70, W * .05 + 34) + r, r };
+      },
     });
     map = window.AVENIR_GLOBE($("#map"), {
       lat: 24, lon: 34, spin: 2.4, flare: .4, gain: 1.35, drag: true, grip: $(".globe"),
@@ -255,7 +287,7 @@
       after: now => map && drawCities(now),
       tap(px, py) {
         let best = null, near = 30;
-        for (const c of G.cities) { const s = map.project(c.lat, c.lon), d = Math.hypot(s.x - px, s.y - py); if (s.z > 0 && d < near) { near = d; best = c.id; } }
+        for (const c of CITIES) { const s = map.project(c.lat, c.lon), d = Math.hypot(s.x - px, s.y - py); if (s.z > 0 && d < near) { near = d; best = c.id; } }
         if (best) light(best);
       },
     });
@@ -268,7 +300,7 @@
   const restore = s => {
     if (!s) return;
     if (C.start.plans.some(p => p.id === s.plan)) plan = s.plan;
-    if (Array.isArray(s.lit)) lit.splice(0, lit.length, ...s.lit.filter(id => G.cities.some(c => c.id === id)));
+    if (Array.isArray(s.lit)) lit.splice(0, lit.length, ...s.lit.filter(id => CITIES.some(c => c.id === id)));
     steps(); cities();
   };
   hot?.ready ? hot.ready(restore) : restore(hot?.data);
