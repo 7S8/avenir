@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>AVENIR</title>
-<meta name="claude:search" content="Website of AVENIR, a digital ecosystem for young people, in English and Russian. The home page explains three products (SPACE, PULSE, VISION), the mission, projects, a rotating night Earth where cities light up, steps to start a club, and partnerships. The SPACE page lists scholarships, competitions and summer programs with filters, saved items and a personal application tracker. Black pages with a glowing globe, hot pink, soft pink and chrome silver, and a big AVENIR sign made of plus signs.">
+<meta name="claude:search" content="Website of AVENIR, a digital ecosystem for young people, in English and Russian. The home page has a night Earth, three products (SPACE, PULSE, VISION) as a staircase with dotted pictures, the nearest deadlines, values, projects, chapters and clubs, and partnerships. The SPACE page lists scholarships, competitions and summer programs with filters, saved items and a personal application tracker. Black background, white Inter type, thin silver lines, pink accents.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A connected digital ecosystem for the next generation: opportunities, people and projects in one place.">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#08080A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Roboto+Flex:wdth,wght@151,900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body data-page="home">
 <a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
@@ -35,11 +33,11 @@
   <section class="hero" id="top">
     <canvas id="earth" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <h1 data-lines="hero.title"><span>Opportunities</span><span>get closer</span></h1>
-      <p data-t="hero.text">AVENIR is a connected digital ecosystem for the next generation: opportunities, people and projects in one place.</p>
+      <h1 data-lines="hero.title"><span>Build your future.</span><span>Create your impact.</span></h1>
+      <p data-t="hero.text">AVENIR is a global ecosystem connecting ambitious young people with opportunities, communities and the resources to turn their ideas into impact.</p>
       <div class="acts">
-        <a class="pill" href="#products" data-t="hero.cta">Explore the platform</a>
-        <a class="pill ghost" href="#join" data-join>Join AVENIR</a>
+        <a class="pill" href="#products" data-t="hero.cta">Explore AVENIR</a>
+        <a class="pill ghost" href="about.html" data-t="hero.about">About us</a>
       </div>
     </div>
   </section>
@@ -47,6 +45,10 @@
   <section class="wrap" id="products">
     <div class="split head"><h2 data-t="products.title"></h2><p class="sub" data-t="products.text"></p></div>
     <ol class="stairs" data-list="products"></ol>
+    <div class="soonest">
+      <div><h3 data-t="catalog.next"></h3><a class="more-link" href="space.html" data-t="catalog.allItems"></a></div>
+      <ol data-list="soonest"></ol>
+    </div>
   </section>
 
   <section class="wrap" id="about" data-symbols>
@@ -58,8 +60,13 @@
   </section>
 
   <section class="wrap" id="values">
-    <h2 data-t="values.title"></h2>
-    <div class="offers" data-list="values"></div>
+    <h2 data-t="about.values.title"></h2>
+    <div class="values" data-list="values"></div>
+  </section>
+
+  <section class="wrap" id="gains">
+    <h2 data-t="gains.title"></h2>
+    <div class="gains" data-list="gains"></div>
   </section>
 
   <section class="wrap" id="projects">
@@ -74,7 +81,11 @@
         <p class="sub" data-t="chapters.text"></p>
         <div class="cities" id="cities"></div>
         <p class="city" id="city" role="status"></p>
-        <a class="pill" href="contact.html?topic=chapter" data-write="chapter" data-t="chapters.cta"></a>
+        <ul class="duo" data-list="duo"></ul>
+        <div class="acts">
+          <a class="pill" href="contact.html?topic=chapter" data-write="chapter" data-t="chaptersPage.leader"></a>
+          <a class="pill ghost" href="contact.html?topic=club" data-write="club" data-t="chaptersPage.club"></a>
+        </div>
       </div>
       <div class="globe"><canvas id="map" role="img"></canvas><canvas id="map-top" aria-hidden="true"></canvas></div>
     </div>
@@ -113,22 +124,23 @@
   </section>
 
   <section class="join" id="join">
-    <span class="peak" data-shape="mark" aria-hidden="true"></span>
     <div class="wrap">
-      <h2 data-lines="join.title"></h2>
-      <p data-t="join.text"></p>
+      <h2 data-t="join.title"></h2>
+      <p data-t="join.lead"></p>
       <div class="follow" data-list="social"></div>
+      <p class="fine" data-t="join.text"></p>
     </div>
+    <div class="ridge" aria-hidden="true"><div class="wrap"><svg viewBox="0 0 211.5 192.5"><path d="M-4000 192.5H0L106.5 0L132 57L139.5 45.5L211.5 192.5H4000"/><circle cx="106.5" cy="0" r="4.5"/></svg></div></div>
   </section>
 </main>
 
 <footer data-symbols>
   <div class="wrap foot">
     <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
-    <div><h3 data-t="footer.sections"></h3><div data-list="footnav"></div></div>
-    <div><h3 data-t="footer.products"></h3><div data-list="footproducts"></div></div>
+    <div><h2 data-t="footer.sections"></h2><div data-list="footnav"></div></div>
+    <div><h2 data-t="footer.products"></h2><div data-list="footproducts"></div></div>
     <div data-list="follow"></div>
-    <div><h3 data-t="footer.legal"></h3><div data-list="papers"></div></div>
+    <div><h2 data-t="footer.legal"></h2><div data-list="papers"></div></div>
   </div>
   <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
   <canvas data-word aria-hidden="true"></canvas>
@@ -136,15 +148,15 @@
 
 <div class="toast" role="status"></div>
 
-<script src="js/logo.js?v=24"></script>
-<script src="js/land.js?v=24"></script>
-<script src="js/content.js?v=24"></script>
-<script src="js/cloud.js?v=24"></script>
-<script src="js/art.js?v=24"></script>
-<script src="js/scenes.js?v=24"></script>
-<script src="js/earth.js?v=24"></script>
-<script src="js/globe.js?v=24"></script>
-<script src="js/main.js?v=24"></script>
-<script src="js/symbols.js?v=24"></script>
+<script src="js/logo.js?v=25"></script>
+<script src="js/land.js?v=25"></script>
+<script src="js/content.js?v=25"></script>
+<script src="js/cloud.js?v=25"></script>
+<script src="js/art.js?v=25"></script>
+<script src="js/scenes.js?v=25"></script>
+<script src="js/earth.js?v=25"></script>
+<script src="js/globe.js?v=25"></script>
+<script src="js/main.js?v=25"></script>
+<script src="js/symbols.js?v=25"></script>
 </body>
 </html>

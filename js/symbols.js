@@ -13,7 +13,7 @@
   of plus signs, and where the trail touches them they turn pink and thicker.
 */
 {
-  const COLOR = "#ff4fa3", CELL = 12, BRUSH = 28;    // symbol colour, cell and trail size in px
+  const COLOR = "#F42D83", CELL = 12, BRUSH = 28;    // symbol colour, cell and trail size in px
   const FADE = .958, DRAG = .885, PUSH = .22;         // ink and speed kept per step, how hard the pointer pushes
   const WORD = "avenir";                             // what the letters say
 

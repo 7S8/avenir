@@ -3,6 +3,8 @@
   const LAND = window.AVENIR_LAND, S = window.AVENIR_SHAPES;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
+  const fine = (W, step) => W < 200 ? 3.9 : step; // smaller dots in a small picture on a phone
+
   // f(x, y) gives dot size 0..1 for a point in CSS pixels
   const half = (x, W, H, step, f) => {
     x.beginPath();
@@ -28,7 +30,7 @@
       x.fill();
     },
     people(x, W, H) {
-      const u = Math.min(H * .56, W * .3), step = Math.max(7, u / 21);
+      const u = Math.min(H * .56, W * .3), step = Math.max(fine(W, 7), u / 21);
       const P = [[0, .2, 1], [-1.42, .34, .86], [1.42, .34, .86], [-2.7, .47, .76], [2.7, .47, .76]].map(([a, b, k]) => [W / 2 + a * u, H * b, u * k]);
       half(x, W, H, step, (px, y) => {
         for (const [cx, cy, r] of P) {
@@ -58,7 +60,7 @@
       });
     },
     ripple(x, W, H) {
-      const step = Math.max(9, Math.min(W, H) / 32), cx = W * .5, cy = H * .6, k = Math.min(W * .3, H * .62);
+      const step = Math.max(fine(W, 9), Math.min(W, H) / 32), cx = W * .5, cy = H * .6, k = Math.min(W * .3, H * .62);
       half(x, W, H, step, (px, y) => {
         const d = Math.hypot((px - cx) / k, (y - cy) / (k * .46)), w = .5 + .5 * Math.cos(d * 8.4);
         return d < .13 ? 1 : clamp(w * 1.15 * Math.exp(-d * .34) - .05);
@@ -67,7 +69,7 @@
     peak(x, W, H) {
       const [bx, by, bw, bh] = S.mark.box.split(" ").map(Number), k = Math.min(W * .8 / bw, H * .92 / bh), p = new Path2D(S.mark.d), ox = (W - bw * k) / 2, oy = H - bh * k;
       const c = document.createElement("canvas").getContext("2d");
-      half(x, W, H, Math.max(7, k * 5.2), (px, y) => c.isPointInPath(p, (px - ox) / k + bx, (y - oy) / k + by, "evenodd") ? .95 : .14);
+      half(x, W, H, Math.max(fine(W, 7), k * 5.2), (px, y) => c.isPointInPath(p, (px - ox) / k + bx, (y - oy) / k + by, "evenodd") ? .95 : .14);
     },
   };
 
