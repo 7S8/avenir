@@ -57,6 +57,7 @@
   const SIGNS = {
     space: '<path d="M-3000 60H0L28.6 11.6M39.4 11.6 68 60H3000"/><circle class="hot" cx="34" cy="2.5" r="10.5"/><circle class="dot" cx="34" cy="2.5" r="3"/>',
     pulse: '<path d="M-3000 60H8L15 48 22 60H33M71 60H82L88 51 94 60H3000"/><path class="hot" d="M33 60 47 0 62 92 71 60"/>',
+    place: '<path d="M-3000 60H34L14 24A23 23 0 1 1 54 24L34 60H3000"/><circle class="hot" cx="34" cy="12.6" r="8"/><circle class="dot" cx="34" cy="12.6" r="3"/>',
     vision: '<path d="M-3000 60H0L52 22 104 60 52 98 0 60M104 60H3000"/><circle class="hot" cx="52" cy="60" r="14"/><circle class="dot" cx="52" cy="60" r="4"/>',
     access: '<path d="M-3000 60H0L34 0 68 60H3000"/><path class="hot" d="M21 60 34 37 47 60"/>',
     connection: '<path d="M-3000 60H0L29 8 45 37 61 8 90 60H3000"/><path class="hot" d="M32 60 45 37 58 60"/>',
@@ -77,7 +78,7 @@
     // on a phone the menu also holds these buttons, because they do not fit in the header
     nav: () => C.nav.map(n => link(n.href, t(n.label), ` data-nav="${esc(n.id)}"`)).join("") + lists.doors().replace(/class="[^"]*"/g, 'class="extra"'),
     values: () => cards(C.about.values.items),
-    gains: () => C.gains.items.map(o => link(o.href, `${icon(o.icon)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p><span class="state${o.status === "soon" ? "" : " live"}">${esc(raw(o.where))}: ${t(o.status === "soon" ? C.ui.soon : C.ui.live).toLowerCase()}</span>`, ' class="gain"')).join(""),
+    gains: () => C.gains.items.map(o => link(o.href, `${icon(o.icon)}<h3>${t(o.title)}</h3><p>${t(o.text)}</p><span class="state${o.status === "soon" ? "" : " live"}">${esc(raw(o.where))}: ${t(o.state || (o.status === "soon" ? C.ui.soon : C.ui.live)).toLowerCase()}</span>`, ' class="gain"')).join(""),
     soonest: () => {
       const f = new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-US", { day: "numeric", month: "long" });
       return openNow().filter(dated).sort((a, b) => day(a.deadline) - day(b.deadline)).slice(0, 4).map(x => `<li><time datetime="${esc(x.deadline)}">${esc(f.format(day(x.deadline)))}</time><b>${t(x.title)}</b><span>${t(x.type)}, ${t(x.country)}</span></li>`).join("");
@@ -97,7 +98,7 @@
       return pill(!CLOUD.open ? write() : CLOUD.signedIn() ? "account.html" : "account.html#join", t(CLOUD.signedIn() ? C.ui.me : C.ui.join)) + pill("space.html", t(C.join.platform), " ghost")
         + networks.map(s => pill(s.url, shape(s.id) + esc(s.name), " ghost")).join("");
     },
-    footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + link("chapters.html", t(C.chaptersPage.items[0].title)) + link("chapters.html#clubs", "AVENIR Clubs"),
+    footproducts: () => C.products.items.map(e => link(e.href || "#products", t(e.name))).join("") + C.chaptersPage.items.map(o => link("chapters.html#" + o.id, t(o.title))).join(""),
     follow: () => `<h2>${t(networks.length ? C.footer.follow : C.footer.contact)}</h2><div>${
       social() || link(write(), t(C.ui.write)) + link(write("partner"), t(C.partnersPage.cta)) + link(write("chapter"), t(C.chaptersPage.leader))}</div>`,
     papers: () => ["privacy", "terms", "guidelines"].map(k => link(k + ".html", t(C[k].title))).join(""),
@@ -120,7 +121,10 @@
     now: () => tiles(C[page].tiles),
 
     /* Chapters and partners */
-    kinds: () => tiles(C.chaptersPage.items),
+    kinds: () => C.chaptersPage.items.map(o => `<article class="product" id="${esc(o.id)}">${sign(o.sign)}<h3>${t(o.title)}</h3><b>${t(o.where)}</b><p>${t(o.goal)}</p>
+      <div><h4>${t(C.chaptersPage.can)}</h4><ul>${o.list.map(x => `<li>${t(x)}</li>`).join("")}</ul></div><p class="later">${t(o.note)}</p></article>`).join(""),
+    perks: () => rows(C.chaptersPage.gain.items),
+    asks: () => rows(C.write.apply.asks.map(a => ({ title: a.name, text: a.hint }))),
     active: () => { // only cities where a chapter really works
       return CITIES.length ? `<h2>${t(C.chaptersPage.active)}</h2><ul class="rows">${CITIES.map(c => `<li class="item"><h3>${t(c.name)}</h3></li>`).join("")}</ul>` : "";
     },
@@ -262,7 +266,7 @@
   });
   $(".burger").addEventListener("click", () => menu($(".burger").getAttribute("aria-expanded") !== "true"));
   addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
-  matchMedia("(min-width: 981px)").addEventListener("change", () => menu(false));
+  matchMedia("(min-width: 1121px)").addEventListener("change", () => menu(false));
   addEventListener("scroll", scrolled, { passive: true });
   addEventListener("resize", scrolled);
 

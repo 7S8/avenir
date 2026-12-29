@@ -23,6 +23,7 @@
     while none has one, the "Follow" places offer "Write to the team" instead.
   - Pages About, PULSE, VISION, Chapters, Partnerships and Contact: `about`, `pulse`, `vision`,
     `chaptersPage`, `partnersPage`, `write`. Community Guidelines: `guidelines`.
+  - Clubs and Chapters: `chaptersPage.items`. The application questions: `write.apply.asks`.
   - Team: add people to `about.people` as { name, role, photo: "assets/..." }, only with their permission.
     While the list is empty, the page shows the roles without names.
   - `accounts`: the address and the public key of the Supabase project, and `open`. While `open` is
@@ -63,8 +64,8 @@ window.AVENIR = {
       description: { ru: "VISION — витрина проектов AVENIR, которая сейчас в разработке: проекты, истории основателей и портфолио.", en: "VISION is the AVENIR project showcase, now in development: projects, founder stories and portfolios." },
     },
     chapters: {
-      title: { ru: "Отделения и клубы — AVENIR", en: "Chapters and Clubs — AVENIR" },
-      description: { ru: "Что такое локальные отделения и клубы AVENIR и как открыть свой.", en: "What AVENIR Local Chapters and Clubs are, and how to start one." },
+      title: { ru: "Clubs и Chapters — AVENIR", en: "Clubs and Chapters — AVENIR" },
+      description: { ru: "Чем AVENIR Club отличается от Chapter, чем можно заниматься внутри и как создать своё сообщество.", en: "How an AVENIR Club differs from a Chapter, what you can do inside and how to start your own community." },
     },
     partners: {
       title: { ru: "Партнёрам — AVENIR", en: "Partnerships — AVENIR" },
@@ -72,7 +73,7 @@ window.AVENIR = {
     },
     contact: {
       title: { ru: "Написать команде — AVENIR", en: "Contact — AVENIR" },
-      description: { ru: "Напишите команде AVENIR о партнёрстве, клубе, отделении, возможности или проекте.", en: "Write to the AVENIR team about a partnership, a club, a chapter, an opportunity or a project." },
+      description: { ru: "Напишите команде AVENIR о партнёрстве, клубе, Chapter, возможности или проекте.", en: "Write to the AVENIR team about a partnership, a club, a chapter, an opportunity or a project." },
     },
     guidelines: {
       title: { ru: "Правила сообщества — AVENIR", en: "Community Guidelines — AVENIR" },
@@ -115,7 +116,7 @@ window.AVENIR = {
     { id: "products", href: "#products", label: { ru: "Продукты", en: "Products" } },
     { id: "about", href: "about.html", label: { ru: "О нас", en: "About" } },
     { id: "projects", href: "#projects", label: { ru: "Проекты", en: "Projects" } },
-    { id: "chapters", href: "chapters.html", label: { ru: "Отделения", en: "Chapters" } },
+    { id: "chapters", href: "chapters.html", label: { ru: "Clubs и Chapters", en: "Clubs & Chapters" } },
     { id: "partnerships", href: "partners.html", label: { ru: "Партнёрам", en: "Partnerships" } },
   ],
 
@@ -192,7 +193,7 @@ window.AVENIR = {
       { icon: "discover", where: "SPACE", status: "live", href: "space.html", title: { ru: "Находите", en: "Discover" }, text: { ru: "Международные программы, стипендии и конкурсы.", en: "Find international programs, scholarships and opportunities." } },
       { icon: "learn", where: "SPACE", status: "soon", title: { ru: "Учитесь", en: "Learn" }, text: { ru: "Учебные материалы и новые навыки.", en: "Access educational resources and develop new skills." } },
       { icon: "connect", where: "PULSE", status: "soon", href: "pulse.html", title: { ru: "Знакомьтесь", en: "Connect" }, text: { ru: "Амбициозные люди из разных стран.", en: "Meet ambitious people from different countries." } },
-      { icon: "create", where: "AVENIR Clubs", status: "live", href: "#clubs", title: { ru: "Создавайте", en: "Create" }, text: { ru: "Свои проекты и инициативы.", en: "Develop your own projects and initiatives." } },
+      { icon: "create", where: "AVENIR Clubs", status: "live", state: { ru: "можно подать заявку", en: "applications open" }, href: "#clubs", title: { ru: "Создавайте", en: "Create" }, text: { ru: "Свои проекты и инициативы.", en: "Develop your own projects and initiatives." } },
       { icon: "showcase", where: "VISION", status: "soon", href: "vision.html", title: { ru: "Показывайте", en: "Showcase" }, text: { ru: "Портфолио и ваши достижения.", en: "Build your portfolio and share your achievements." } },
       { icon: "grow", where: "SPACE", status: "live", href: "space.html", title: { ru: "Растите", en: "Grow" }, text: { ru: "В учёбе и в профессии.", en: "Develop academically and professionally." } },
     ],
@@ -478,10 +479,10 @@ window.AVENIR = {
   chapters: {
     title: { ru: "Глобальное сообщество. Локальный результат.", en: "A global community. Local impact." },
     text: {
-      ru: "AVENIR растёт через отделения в городах и клубы в школах и вузах.",
-      en: "AVENIR grows through chapters in cities and clubs in schools and universities.",
+      ru: "Создайте своё сообщество AVENIR в школе, университете, городе или стране.",
+      en: "Start your own AVENIR community at a school or university, in a city or a country.",
     },
-    active: { ru: "отделение уже работает.", en: "the chapter is already active." },
+    active: { ru: "Chapter уже работает.", en: "the Chapter is already active." },
     globe: { ru: "Вращаемый глобус с огнями городов", en: "Rotatable globe with city lights" },
     // The globe and the lists show a city only after `active: true` is added to it, when its chapter really works.
     cities: [
@@ -499,32 +500,32 @@ window.AVENIR = {
   },
 
   start: {
-    title: { ru: "Запустите клуб или отделение", en: "Start a club or a chapter" },
+    title: { ru: "Как запустить Club или Chapter", en: "How to start a Club or a Chapter" },
     text: {
-      ru: "AVENIR Clubs работают в школах и вузах, отделения — в городах. Отмечайте шаги по мере готовности.",
-      en: "AVENIR Clubs live in schools and universities, chapters in cities. Tick off the steps as you go.",
+      ru: "Club — для школы или университета, Chapter — для города или страны. Отмечайте шаги по мере готовности.",
+      en: "A Club is for a school or university, a Chapter is for a city or a country. Tick off the steps as you go.",
     },
     done: { ru: "Готово", en: "Done" },
     of: { ru: "из", en: "of" },
-    write: { ru: "Написать команде", en: "Write to the team" },
+    write: { ru: "Заполнить заявку", en: "Fill in the application" },
     plans: [
       {
         id: "club",
-        name: { ru: "Клуб", en: "Club" },
+        name: "Club",
         steps: [
           { ru: "Соберите 3–5 человек в школе или вузе", en: "Gather 3–5 people at your school or university" },
-          { ru: "Выберите тему и куратора", en: "Choose a topic and a mentor" },
-          { ru: "Напишите команде AVENIR: где вы и что хотите делать", en: "Write to the AVENIR team: where you are and what you want to do" },
+          { ru: "Выберите направление и куратора", en: "Choose a focus and a mentor" },
+          { ru: "Отправьте заявку: о себе, мотивация и идея", en: "Send the application: about you, motivation and idea" },
           { ru: "Проведите первую встречу", en: "Hold your first meeting" },
         ],
       },
       {
         id: "chapter",
-        name: { ru: "Отделение", en: "Chapter" },
+        name: "Chapter",
         steps: [
-          { ru: "Соберите инициативную команду в своём городе", en: "Gather a core team in your city" },
+          { ru: "Соберите инициативную команду в своём городе или стране", en: "Gather a core team in your city or country" },
           { ru: "Опишите, что нужно молодым людям рядом с вами", en: "Describe what young people around you need" },
-          { ru: "Напишите команде AVENIR: город, команда, план", en: "Write to the AVENIR team: city, team, plan" },
+          { ru: "Отправьте заявку: о себе, мотивация и идея", en: "Send the application: about you, motivation and idea" },
           { ru: "Проведите первую открытую встречу", en: "Hold your first open meeting" },
         ],
       },
@@ -725,8 +726,8 @@ window.AVENIR = {
           text: { ru: "Один аккаунт для SPACE, PULSE и VISION.", en: "One account for SPACE, PULSE and VISION." },
         },
         {
-          title: { ru: "Отделения и клубы", en: "Chapters and Clubs" }, href: "chapters.html",
-          text: { ru: "Их открывают сами участники: в своём городе, школе или вузе.", en: "People start them where they are: in their city, school or university." },
+          title: "AVENIR Clubs & Chapters", href: "chapters.html",
+          text: { ru: "Их запускают сами участники: в своей школе, университете, городе или стране.", en: "Members start them where they are: at their school or university, in their city or country." },
         },
         {
           title: { ru: "Наши принципы", en: "Our principles" }, href: "privacy.html",
@@ -745,7 +746,7 @@ window.AVENIR = {
       roles: [
         { title: { ru: "Основатель", en: "Founder" }, text: { ru: "Задаёт направление AVENIR.", en: "Sets the direction of AVENIR." } },
         { title: { ru: "Основная команда", en: "Core team" }, text: { ru: "Платформа, контент, события и партнёрства.", en: "The platform, content, events and partnerships." } },
-        { title: { ru: "Локальные лидеры", en: "Local leaders" }, text: { ru: "Открывают отделения и клубы и ведут их.", en: "Start chapters and clubs and run them." } },
+        { title: { ru: "Локальные лидеры", en: "Local leaders" }, text: { ru: "Запускают Clubs и Chapters и ведут их.", en: "Start Clubs and Chapters and run them." } },
         { title: { ru: "Участники проектов", en: "Contributors" }, text: { ru: "Помогают с отдельными задачами: идеи, съёмка, монтаж, тексты.", en: "Help with single tasks: ideas, filming, editing, writing." } },
       ],
     },
@@ -795,30 +796,78 @@ window.AVENIR = {
   },
 
   chaptersPage: {
-    title: { ru: "Отделения и клубы", en: "Chapters and Clubs" },
+    title: { ru: "AVENIR Clubs и Chapters", en: "AVENIR Clubs and Chapters" },
     text: {
-      ru: "Глобальное сообщество. Локальный результат. Отделения создают в городах, клубы — в школах и вузах.",
-      en: "A global community. Local impact. Chapters are for cities, clubs are for schools and universities.",
+      ru: "AVENIR — не только платформа с возможностями и полезными материалами, но и сообщество, где участники сами создают новое. Начните своё.",
+      en: "AVENIR is more than a platform with opportunities and useful materials. It is a community where members create new things themselves. Start your own.",
     },
     what: { ru: "В чём разница", en: "What is the difference" },
+    can: { ru: "Чем можно заниматься", en: "What you can do" },
+    // `text` is the short version for the home page
     items: [
       {
-        icon: "place", href: "contact.html?topic=chapter",
-        title: { ru: "Локальные отделения", en: "Local Chapters" },
-        text: { ru: "Городские сообщества, которые проводят встречи, запускают инициативы и местные проекты.", en: "City-based communities that organise activities, initiatives, meetings and local projects." },
+        id: "club", sign: "connection", title: "AVENIR Clubs",
+        text: { ru: "Сообщества внутри школы, университета или другой образовательной организации.", en: "Communities inside a school, a university or another educational organisation." },
+        where: { ru: "Внутри одной школы, университета или другой образовательной организации", en: "Inside one school, university or other educational organisation" },
+        goal: {
+          ru: "Club объединяет заинтересованных участников. Здесь обмениваются идеями, работают над проектами и вместе изучают новые направления.",
+          en: "A Club brings interested people together to exchange ideas, work on projects and explore new fields.",
+        },
+        list: [
+          { ru: "Встречи и образовательные воркшопы", en: "Meetings and educational workshops" },
+          { ru: "Собственные бизнес- и социальные проекты", en: "Your own business and social projects" },
+          { ru: "Обсуждение исследований и актуальных тем", en: "Discussions of research and current topics" },
+          { ru: "Обмен международными возможностями и помощь друг другу с заявками", en: "Sharing international opportunities and helping each other apply" },
+          { ru: "Мероприятия для других учеников", en: "Events for other students" },
+          { ru: "Статьи, подборки и образовательные материалы", en: "Articles, roundups and educational materials" },
+        ],
+        note: {
+          ru: "Направления каждый клуб выбирает сам: один — предпринимательство, другой — исследования, технологии или международное образование.",
+          en: "Every club chooses its own focus: one may prefer entrepreneurship, another research, technology or international education.",
+        },
       },
       {
-        icon: "connect", href: "contact.html?topic=club",
-        title: "AVENIR Clubs",
-        text: { ru: "Сообщества в школах и вузах, где вместе учатся и развивают идеи.", en: "School and university communities where members learn, collaborate and develop ideas." },
+        id: "chapter", sign: "place", title: "AVENIR Chapters",
+        text: { ru: "Представительства AVENIR в городе или стране для участников из разных школ и университетов.", en: "AVENIR in a city or a country, for members from different schools and universities." },
+        where: { ru: "В городе или стране, для участников из разных школ и университетов", en: "In a city or a country, for members from different schools and universities" },
+        goal: {
+          ru: "Chapter — это представительство AVENIR. Он развивает локальное сообщество и не ограничивается одной школой или университетом.",
+          en: "A Chapter represents AVENIR locally. It grows the local community and is not limited to one school or university.",
+        },
+        list: [
+          { ru: "Локальные встречи участников AVENIR", en: "Local meetings of AVENIR members" },
+          { ru: "Образовательные мероприятия и воркшопы", en: "Educational events and workshops" },
+          { ru: "Встречи с представителями университетов и разных индустрий", en: "Meetings with people from universities and different industries" },
+          { ru: "Совместные социальные и образовательные инициативы", en: "Joint social and educational initiatives" },
+          { ru: "Сотрудничество с другими молодёжными организациями", en: "Work with other youth organisations" },
+          { ru: "Локальные подборки возможностей и программ", en: "Local roundups of opportunities and programs" },
+        ],
+        note: {
+          ru: "Например, Chapter в Берлине сможет объединять школьников и студентов из разных учебных заведений города, проводить встречи и развивать свои инициативы.",
+          en: "For example, a Chapter in Berlin could bring together school and university students from across the city, hold meetings and develop its own initiatives.",
+        },
       },
     ],
-    active: { ru: "Где уже есть отделения", en: "Where chapters already work" },
-    lead: { ru: "Начните у себя", en: "Start where you are" },
-    leadText: {
-      ru: "Мы добавляем город на эту страницу, только когда отделение действительно работает.",
-      en: "We add a city to this page only when its chapter really works.",
+    active: { ru: "Где уже есть Chapters", en: "Where Chapters already work" },
+    gain: {
+      title: { ru: "Что получают участники", en: "What members get" },
+      items: [
+        { title: { ru: "Международное сообщество", en: "An international community" }, text: { ru: "Вы становитесь его частью вместе с участниками из других школ, городов и стран.", en: "You become part of it, together with members from other schools, cities and countries." } },
+        { title: { ru: "Реальный опыт", en: "Real experience" }, text: { ru: "Организация мероприятий, управление командой, собственные проекты и работа с другими организациями.", en: "Organising events, leading a team, running your own projects and working with other organisations." } },
+        { title: { ru: "Материалы и поддержка", en: "Materials and support" }, text: { ru: "AVENIR будет предоставлять методические материалы и поддержку центральной команды.", en: "AVENIR will provide guides and support from the central team." } },
+        { title: { ru: "Видимость", en: "Visibility" }, text: { ru: "О том, что делают локальные сообщества, можно будет рассказывать на платформах AVENIR.", en: "Local communities will be able to share what they do on AVENIR's platforms." } },
+      ],
     },
+    lead: { ru: "Кто может запустить Club или Chapter", en: "Who can start a Club or a Chapter" },
+    leadText: {
+      ru: "Инициативные участники, которые хотят развивать AVENIR в своей школе, университете, городе или стране. Для этого нужно заполнить заявку.",
+      en: "Proactive members who want to grow AVENIR at their school or university, in their city or country. To start, fill in an application.",
+    },
+    why: {
+      ru: "Нам важно не только желание получить новую позицию, но и понимание того, что вы хотите создать.",
+      en: "We look for more than the wish to get a new position. We want to see that you know what you want to create.",
+    },
+    tell: { ru: "В заявке расскажите", en: "In the application, tell us" },
     leader: { ru: "Стать локальным лидером", en: "Become a Local Leader" },
     club: { ru: "Открыть AVENIR Club", en: "Start an AVENIR Club" },
   },
@@ -835,7 +884,7 @@ window.AVENIR = {
       { title: { ru: "Образовательные партнёрства", en: "Educational partnerships" }, text: { ru: "Школы, вузы и курсы: материалы, выступления и программы для учащихся.", en: "Schools, universities and courses: materials, talks and programs for students." } },
       { title: { ru: "Совместные события", en: "Event collaborations" }, text: { ru: "Вебинар, конкурс или фестиваль, который мы проводим вместе.", en: "A webinar, a competition or a festival we hold together." } },
       { title: { ru: "Продвижение программ", en: "Program promotion" }, text: { ru: "Пришлите официальную страницу программы, стипендии или стажировки, и мы рассмотрим её для SPACE.", en: "Send the official page of a program, scholarship or internship, and we will consider it for SPACE." } },
-      { title: { ru: "Инициативы сообщества", en: "Community initiatives" }, text: { ru: "Поддержка проектов, клубов и отделений.", en: "Support for projects, clubs and chapters." } },
+      { title: { ru: "Инициативы сообщества", en: "Community initiatives" }, text: { ru: "Поддержка проектов, Clubs и Chapters.", en: "Support for projects, Clubs and Chapters." } },
       { title: { ru: "Вовлечение молодёжи", en: "Youth engagement" }, text: { ru: "Разговор с подростками и студентами, которые ищут свой следующий шаг.", en: "A conversation with teenagers and students who are looking for their next step." } },
       { title: { ru: "Спонсорство", en: "Sponsorships" }, text: { ru: "Помощь событию, призовому фонду или проекту.", en: "Support for an event, a prize or a project." } },
     ],
@@ -849,13 +898,24 @@ window.AVENIR = {
     topic: { ru: "Тема", en: "Topic" },
     topics: [
       { id: "partner", name: { ru: "Партнёрство", en: "Partnership" }, hint: { ru: "Расскажите, кто вы, что хотите сделать вместе и когда.", en: "Say who you are, what you would like to do together and when." } },
-      { id: "chapter", name: { ru: "Отделение", en: "Local Chapter" }, hint: { ru: "Город, кто в команде и что вы хотите сделать первым.", en: "Your city, who is on the team and what you want to do first." } },
-      { id: "club", name: { ru: "AVENIR Club", en: "AVENIR Club" }, hint: { ru: "Школа или вуз, сколько вас и какая тема у клуба.", en: "Your school or university, how many of you there are and the club's topic." } },
+      { id: "club", apply: true, name: "AVENIR Club", place: { ru: "Школа, университет или организация", en: "School, university or organisation" } },
+      { id: "chapter", apply: true, name: "AVENIR Chapter", place: { ru: "Город или страна", en: "City or country" } },
       { id: "opportunity", name: { ru: "Возможность для SPACE", en: "Opportunity for SPACE" }, hint: { ru: "Название, дедлайн и ссылка на официальную страницу.", en: "The name, the deadline and a link to the official page." } },
       { id: "team", name: { ru: "Хочу в команду", en: "Join the team" }, hint: { ru: "Что вы умеете и сколько времени готовы уделять. Можно приложить ссылку на работы.", en: "What you can do and how much time you have. A link to your work helps." } },
       { id: "project", name: { ru: "Мой проект", en: "My project" }, hint: { ru: "Что вы делаете, для кого и на каком вы этапе.", en: "What you are making, who it is for and how far you are." } },
       { id: "other", name: { ru: "Другое", en: "Something else" }, hint: { ru: "Вопрос, идея или ошибка на сайте.", en: "A question, an idea or a mistake on the site." } },
     ],
+    // Topics with `apply: true` are an application: these questions replace the message field.
+    apply: {
+      title: { ru: "Заявка", en: "Application" },
+      note: { ru: "Хватит 2–4 предложений на каждый вопрос.", en: "Two to four sentences for each question are enough." },
+      empty: { ru: "Ответьте на все вопросы, чтобы продолжить.", en: "Answer every question to continue." },
+      asks: [
+        { id: "about", name: { ru: "О себе", en: "About you" }, hint: { ru: "Кто вы, чем увлекаетесь и какой у вас опыт.", en: "Who you are, what you are into and what you have done before." } },
+        { id: "motive", name: { ru: "Мотивация", en: "Motivation" }, hint: { ru: "Почему вы хотите развивать AVENIR у себя.", en: "Why you want to grow AVENIR where you are." } },
+        { id: "idea", name: { ru: "Идея сообщества", en: "Your idea" }, hint: { ru: "Что вы хотите создать, для кого и с чего начнёте.", en: "What you want to create, who it is for and where you will start." } },
+      ],
+    },
     name: { ru: "Как к вам обращаться", en: "Your name" },
     place: { ru: "Город, школа или организация", en: "City, school or organisation" },
     message: { ru: "Сообщение", en: "Message" },
@@ -1207,7 +1267,7 @@ window.AVENIR = {
       {
         title: { ru: "Где действуют правила", en: "Where these rules apply" },
         text: {
-          ru: "Во всём, что проводит AVENIR: на событиях, в клубах, отделениях и каналах, а после открытия — в PULSE и VISION.",
+          ru: "Во всём, что проводит AVENIR: на событиях, в Clubs, Chapters и каналах, а после открытия — в PULSE и VISION.",
           en: "In everything AVENIR runs: events, clubs, chapters and channels, and in PULSE and VISION once they open.",
         },
       },
@@ -1249,7 +1309,7 @@ window.AVENIR = {
       {
         title: { ru: "Если правила нарушены", en: "If someone breaks the rules" },
         text: {
-          ru: "Команда может удалить публикацию или прекратить участие человека в событии, клубе или отделении. Решение зависит от того, насколько серьёзно нарушение.",
+          ru: "Команда может удалить публикацию или прекратить участие человека в событии, Club или Chapter. Решение зависит от того, насколько серьёзно нарушение.",
           en: "The team can remove a post or end a person's part in an event, a club or a chapter. The decision depends on how serious it is.",
         },
       },

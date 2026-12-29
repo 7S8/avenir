@@ -57,7 +57,7 @@ Who may read or change what is decided by the rules in that SQL file. New profil
 | `about.html` | Story, mission, vision, values and team |
 | `pulse.html`, `vision.html` | What is planned for the two products that are still being built |
 | `chapters.html`, `partners.html` | Chapters and Clubs; partnerships |
-| `contact.html` | Contact form: prepares an email that the visitor sends (`?topic=club` opens it on a topic) |
+| `contact.html` | Contact form and the application for a Club or a Chapter: prepares an email that the visitor sends (`?topic=club` opens it on a topic) |
 | `privacy.html`, `terms.html`, `guidelines.html` | Legal pages and Community Guidelines |
 | `js/content.js` | All text, opportunities, projects and links |
 | `js/main.js` | Fills every page, language switch, checklists, cities, line drawings (`ICONS`, `SIGNS`) |
