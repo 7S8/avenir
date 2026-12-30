@@ -1,47 +1,56 @@
 /*
   Contact page. The form prepares an email and the visitor sends it from their own mailbox:
   nothing is stored or sent by the site. Texts and topics are in content.js, `write`.
+  A topic with `apply` is an application: a few questions instead of one message.
 */
 {
-  const { $, C, mail, raw, t, esc, toast, onRender } = window.AVENIR_PAGE, T = C.write;
+  const { $, $$, C, mail, raw, t, esc, toast, onRender } = window.AVENIR_PAGE, T = C.write;
   const asked = new URLSearchParams(location.search).get("topic");
-  const v = { topic: T.topics.some(x => x.id === asked) ? asked : "other", name: "", place: "", message: "" };
+  const v = { topic: T.topics.some(x => x.id === asked) ? asked : "other", name: "", place: "", message: "" }, ASKS = T.apply.asks;
+  for (const a of ASKS) v[a.id] = "";
   const topic = () => T.topics.find(x => x.id === v.topic);
 
-  const field = (name, auto) => `<div class="field"><label for="i-${name}">${t(T[name])} <small class="opt">(${t(C.account.fields.optional)})</small></label><input id="i-${name}" name="${name}" value="${esc(v[name])}" maxlength="100" autocomplete="${auto}"></div>`;
+  const field = (name, auto, label, must) => `<div class="field"><label for="i-${name}">${t(label || T[name])}${must ? "" : ` <small class="opt">(${t(C.account.fields.optional)})</small>`}</label><input id="i-${name}" name="${name}" value="${esc(v[name])}" maxlength="100" autocomplete="${auto}"${must ? " required" : ""}></div>`;
+  const area = (name, label, hint, rows, max) => `<div class="field"><label for="i-${name}">${t(label)}</label>
+        <textarea id="i-${name}" name="${name}" rows="${rows}" maxlength="${max}" required aria-describedby="h-${name} h-safe">${esc(v[name])}</textarea>
+        <small id="h-${name}">${t(hint)}</small></div>`;
   function draw() {
     $("#write").innerHTML = `
       <fieldset class="field"><legend>${t(T.topic)}</legend><div class="choice">${T.topics.map(x =>
         `<label><input type="radio" name="topic" value="${x.id}"${x.id === v.topic ? " checked" : ""}><span>${t(x.name)}</span></label>`).join("")}</div></fieldset>
-      ${field("name", "name")}${field("place", "off")}
-      <div class="field"><label for="i-message">${t(T.message)}</label>
-        <textarea id="i-message" name="message" rows="7" maxlength="1500" required aria-describedby="h-message h-safe">${esc(v.message)}</textarea>
-        <small id="h-message"></small><small id="h-safe">${t(T.safe)}</small></div>
+      <div class="form" id="ask"></div>
+      <p class="fine" id="h-safe">${t(T.safe)}</p>
       <p class="err" role="alert"></p>
       <button class="pill dark">${t(T.go)}</button>
       <div class="more"><button type="button" data-do="gmail">${t(T.gmail)}</button><button type="button" data-do="copy">${t(T.copy)}</button></div>
       <p class="fine">${t(T.note)}</p>`;
-    hint();
+    ask();
   }
-  const hint = () => { $("#h-message").textContent = raw(topic().hint); };
+  function ask() {
+    const x = topic();
+    $("#ask").innerHTML = (x.apply ? `<div><h2 class="mid">${t(T.apply.title)}: ${t(x.name)}</h2><p class="fine">${t(T.apply.note)}</p></div>` : "") + field("name", "name") + field("place", "off", x.place, x.apply)
+      + (x.apply ? ASKS.map(a => area(a.id, a.name, a.hint, 4, 500)).join("") : area("message", T.message, x.hint, 7, 1500));
+  }
 
   /* The letter */
   const subject = () => `AVENIR: ${raw(topic().name)}`;
-  const body = () => [v.message.trim(), [v.name, v.place].map(x => x.trim()).filter(Boolean).join(", ")].filter(Boolean).join("\n\n");
+  const body = () => [...(topic().apply ? ASKS.map(a => `${raw(a.name)}:\n${v[a.id].trim()}`) : [v.message.trim()]), [v.name, v.place].map(x => x.trim()).filter(Boolean).join(", ")].filter(Boolean).join("\n\n");
   const query = () => `subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`;
   function ready() {
-    const ok = !!v.message.trim(), box = $("#i-message");
-    $("#write .err").textContent = ok ? "" : raw(T.empty);
-    box.toggleAttribute("aria-invalid", !ok); if (!ok) { box.setAttribute("aria-invalid", "true"); box.focus(); }
-    return ok;
+    const left = $$("#ask [required]").filter(e => !e.value.trim());
+    for (const e of $$("#ask [required]")) left.includes(e) ? e.setAttribute("aria-invalid", "true") : e.removeAttribute("aria-invalid");
+    $("#write .err").textContent = left.length ? raw(topic().apply ? T.apply.empty : T.empty) : "";
+    left[0]?.focus();
+    return !left.length;
   }
   const copy = async (text, done, failed) => { try { await navigator.clipboard.writeText(text); toast(done); } catch { if (failed) toast(failed); } };
 
   $("#write").addEventListener("input", e => {
     if (!(e.target.name in v)) return;
     v[e.target.name] = e.target.value;
-    if (e.target.name === "topic") hint();
-    if (e.target.name === "message" && v.message.trim()) { $("#write .err").textContent = ""; e.target.removeAttribute("aria-invalid"); }
+    if (e.target.name === "topic") { $("#write .err").textContent = ""; return ask(); }
+    if (e.target.value.trim()) e.target.removeAttribute("aria-invalid");
+    if (!$("#ask [aria-invalid]")) $("#write .err").textContent = "";
   });
   $("#write").addEventListener("submit", e => {
     e.preventDefault(); if (!ready()) return;
