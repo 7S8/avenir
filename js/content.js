@@ -1166,8 +1166,8 @@ window.AVENIR = {
         when: "open",
         title: { ru: "Где хранятся данные", en: "Where the data is kept" },
         text: {
-          ru: "Аккаунты и база данных работают на Supabase, на серверах в Европейском союзе. Сервис обрабатывает данные по нашему поручению и видит IP-адрес при входе.",
-          en: "Accounts and the database run on Supabase, on servers in the European Union. The service processes the data on our behalf and sees your IP address when you sign in.",
+          ru: "Аккаунты и база данных работают на Supabase, на серверах в Европейском союзе. Сервис обрабатывает данные по нашему поручению и видит IP-адрес при входе. Письма для подтверждения почты и смены пароля доставляет почтовый сервис: он видит ваш адрес почты.",
+          en: "Accounts and the database run on Supabase, on servers in the European Union. The service processes the data on our behalf and sees your IP address when you sign in. Emails that confirm your address or reset your password are delivered by an email service, which sees your email address.",
         },
       },
       {
