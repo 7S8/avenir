@@ -12,7 +12,7 @@ in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 precision highp float;
 uniform vec2 uRes,uC,uView;uniform float uR,uPx,uT,uFlare,uReady,uGain;uniform sampler2D uL,uG;out vec4 o;
 const float PI=3.14159265;
-const vec3 BG=vec3(.0314,.0314,.0392),HOT=vec3(.957,.176,.514),SOFT=vec3(1.,.77,.87),SILVER=vec3(.83,.84,.89);
+const vec3 BG=vec3(.0392,.0392,.0392),HOT=vec3(.957,.176,.514),SOFT=vec3(1.,.77,.87),SILVER=vec3(.83,.84,.89);
 float h1(vec2 p){uvec2 q=floatBitsToUint(p)*uvec2(1597334673U,3812015801U);uint n=(q.x^q.y)*1597334673U;n^=n>>15;n*=2654435769U;n^=n>>16;return float(n)/4294967295.;}
 void main(){
   vec2 p=(gl_FragCoord.xy-uC)/uR;float d=length(p);vec3 c=BG;

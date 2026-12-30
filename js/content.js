@@ -3,14 +3,12 @@
   Edit it, save, reload the page. No other file needs to change.
 
   - Every text has two versions: { ru: "...", en: "..." }.
-  - Products (the panel on the home page): `status: "soon"` shows "In development",
-    `status: "live"` shows "Open now". `href` is the page it opens, `cta` the button. `features` are
-    the listed points; `later` names what a live product does not have yet. `sign` is the line
-    drawing: "space", "pulse" or "vision".
-  - What a visitor can do: `gains.items`. `status` says honestly what already works. `icon` is
-    "discover", "learn", "connect", "create", "showcase", "grow" or "place".
-  - Our values: `about.values.items`. `sign` is "access", "connection" or "impact".
-  - Opportunities in SPACE: copy a block in `catalog.items`. `id` must be unique and must
+  - Ecosystem cards on the home page: `products.items`. `status: "soon"` shows "In development",
+    `status: "live"` shows "Open now". `href` is the page the card opens.
+  - The three steps in the first card on the home page: `framework.items`.
+  - What a member can do (About page): `gains.items`. `status` says honestly what already works.
+  - `icon` is always a name from js/icons.js.
+  - Opportunities (page Discover): copy a block in `catalog.items`. `id` must be unique and must
     not change later: people's saved items and notes are tied to it.
     `deadline` is written as "2027-01-31": the list sorts itself by it and hides the item the
     day after. Any other text, such as { ru: "Круглый год", en: "All year" }, is shown as is.
@@ -21,7 +19,7 @@
     `active: true` is added to it, once a chapter really works there.
   - Social links: put the full address in `social`, `url`. A network without an address is not shown;
     while none has one, the "Follow" places offer "Write to the team" instead.
-  - Pages About, PULSE, VISION, Chapters, Partnerships and Contact: `about`, `pulse`, `vision`,
+  - Pages About, Pulse, Vision, Chapters, Partnerships and Contact: `about`, `pulse`, `vision`,
     `chaptersPage`, `partnersPage`, `write`. Community Guidelines: `guidelines`.
   - Clubs and Chapters: `chaptersPage.items`. The application questions: `write.apply.asks`.
   - Team: add people to `about.people` as { name, role, photo: "assets/..." }, only with their permission.
@@ -30,11 +28,10 @@
     false, the site says "Accounts open soon"; the team can still try accounts at account.html?try
     (account.html?try=off leaves the test). Never put a secret key here: this file is public.
   - `contact.email`: shown in the footer and in the legal pages; the contact form writes to it.
-  - A line break in a big title is written as \n. In `mission.lead` and
-    `footer.tagline`, *stars* mark the pink words.
+  - A line break in a title is written as \n. In a title, *stars* mark the soft pink words.
 */
 window.AVENIR = {
-  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: false },
+  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: true },
 
   meta: {
     home: {
@@ -45,7 +42,11 @@ window.AVENIR = {
       },
     },
     space: {
-      title: { ru: "AVENIR SPACE: возможности и дедлайны", en: "AVENIR SPACE: opportunities and deadlines" },
+      title: { ru: "AVENIR Space: сохранённое и мои заявки", en: "AVENIR Space: saved items and my applications" },
+      description: { ru: "Личное пространство AVENIR: сохранённые возможности, статусы заявок и профиль.", en: "Your personal AVENIR workspace: saved opportunities, application statuses and your profile." },
+    },
+    discover: {
+      title: { ru: "Возможности и дедлайны — AVENIR", en: "Opportunities and deadlines — AVENIR" },
       description: {
         ru: "Стипендии, конкурсы, олимпиады и летние программы: поиск, фильтры, сохранённое и личный трекер заявок.",
         en: "Scholarships, competitions, olympiads and summer programs: search, filters, saved items and a personal application tracker.",
@@ -56,12 +57,12 @@ window.AVENIR = {
       description: { ru: "История, миссия, видение, ценности и команда AVENIR.", en: "The story, mission, vision, values and team of AVENIR." },
     },
     pulse: {
-      title: { ru: "AVENIR PULSE: идеи, люди и разговоры", en: "AVENIR PULSE: ideas, people and conversations" },
-      description: { ru: "PULSE — сообщество AVENIR, которое сейчас в разработке: лента, обсуждения и группы по интересам.", en: "PULSE is the AVENIR community space, now in development: a feed, discussions and groups by interest." },
+      title: { ru: "AVENIR Pulse: идеи, люди и разговоры", en: "AVENIR Pulse: ideas, people and conversations" },
+      description: { ru: "Pulse — сообщество AVENIR, которое сейчас в разработке: лента, обсуждения и группы по интересам.", en: "Pulse is the AVENIR community space, now in development: a feed, discussions and groups by interest." },
     },
     vision: {
-      title: { ru: "AVENIR VISION: идеи, которые видно", en: "AVENIR VISION: turn ideas into visible impact" },
-      description: { ru: "VISION — витрина проектов AVENIR, которая сейчас в разработке: проекты, истории основателей и портфолио.", en: "VISION is the AVENIR project showcase, now in development: projects, founder stories and portfolios." },
+      title: { ru: "AVENIR Vision: идеи, которые видно", en: "AVENIR Vision: turn ideas into visible impact" },
+      description: { ru: "Vision — витрина проектов AVENIR, которая сейчас в разработке: проекты, истории основателей и портфолио.", en: "Vision is the AVENIR project showcase, now in development: projects, founder stories and portfolios." },
     },
     chapters: {
       title: { ru: "Clubs и Chapters — AVENIR", en: "Clubs and Chapters — AVENIR" },
@@ -81,7 +82,7 @@ window.AVENIR = {
     },
     account: {
       title: { ru: "Аккаунт — AVENIR", en: "Account — AVENIR" },
-      description: { ru: "Вход, регистрация и профиль AVENIR.", en: "Sign in, sign up and your AVENIR profile." },
+      description: { ru: "Вход, регистрация и профиль AVENIR.", en: "Log in, sign up and your AVENIR profile." },
     },
     profile: {
       title: { ru: "Профиль — AVENIR", en: "Profile — AVENIR" },
@@ -99,122 +100,139 @@ window.AVENIR = {
 
   ui: {
     skip: { ru: "К содержанию", en: "Skip to content" },
-    join: { ru: "Присоединиться", en: "Join AVENIR" },
-    signin: { ru: "Войти", en: "Sign in" },
+    join: { ru: "Вступить", en: "Join AVENIR" },
+    signin: { ru: "Войти", en: "Log in" },
+    both: { ru: "Войти или создать аккаунт", en: "Log in / Sign up" },
     me: { ru: "Мой профиль", en: "My profile" },
-    accountSoon: { ru: "Аккаунты скоро откроются. SPACE уже работает без входа.", en: "Accounts open soon. SPACE already works without one." },
+    accountSoon: { ru: "Аккаунты скоро откроются. Каталог уже работает без входа.", en: "Accounts open soon. The catalogue already works without one." },
     menu: { ru: "Меню", en: "Menu" },
     mailCopied: { ru: "Адрес почты скопирован", en: "Email address copied" },
     write: { ru: "Написать команде", en: "Write to the team" },
-    openSpace: { ru: "Открыть SPACE", en: "Open SPACE" },
+    openSpace: { ru: "Открыть Space", en: "Open Space" },
     more: { ru: "Подробнее", en: "Details" },
     soon: { ru: "В разработке", en: "In development" },
-    live: { ru: "Уже открыт", en: "Open now" },
+    live: { ru: "Уже работает", en: "Open now" },
+    apply: { ru: "Можно подать заявку", en: "Applications open" },
   },
 
+  // `more: true` = only in the phone menu and in the footer
   nav: [
-    { id: "products", href: "#products", label: { ru: "Продукты", en: "Products" } },
-    { id: "about", href: "about.html", label: { ru: "О нас", en: "About" } },
-    { id: "projects", href: "#projects", label: { ru: "Проекты", en: "Projects" } },
+    { id: "home", href: "index.html", more: true, label: { ru: "Главная", en: "Home" } },
+    { id: "discover", href: "discover.html", label: { ru: "Возможности", en: "Discover" } },
+    { id: "space", href: "space.html", label: "Space" },
+    { id: "pulse", href: "pulse.html", label: "Pulse" },
+    { id: "vision", href: "vision.html", label: "Vision" },
     { id: "chapters", href: "chapters.html", label: { ru: "Clubs и Chapters", en: "Clubs & Chapters" } },
-    { id: "partnerships", href: "partners.html", label: { ru: "Партнёрам", en: "Partnerships" } },
+    { id: "about", href: "about.html", label: { ru: "О нас", en: "About" } },
+    { id: "partners", href: "partners.html", more: true, label: { ru: "Партнёрам", en: "Partnerships" } },
   ],
 
+  // *Words between stars* are soft pink, \n starts a new line
   hero: {
-    title: { ru: "Стройте своё будущее.\nОставьте свой след.", en: "Build your future.\nCreate your impact." },
+    eyebrow: { ru: "Следующее поколение начинается здесь", en: "The next generation starts here" },
+    title: { ru: "Создавайте то, что будет *дальше*.", en: "Build what comes *next*." },
     text: {
-      ru: "AVENIR — глобальная экосистема, которая соединяет целеустремлённых молодых людей с возможностями, сообществами и ресурсами, чтобы их идеи приносили реальный результат.",
-      en: "AVENIR is a global ecosystem connecting ambitious young people with opportunities, communities and the resources to turn their ideas into impact.",
+      ru: "Глобальная экосистема для амбициозных молодых людей: находите возможности, развивайте идеи, создавайте проекты и приносите реальную пользу.",
+      en: "A global ecosystem for ambitious young people to discover opportunities, develop ideas, build projects and create meaningful impact.",
     },
     cta: { ru: "Открыть AVENIR", en: "Explore AVENIR" },
-    about: { ru: "О нас", en: "About us" },
+    about: { ru: "Об экосистеме", en: "Discover the ecosystem" },
+    line: { ru: "Для тех, кто думает. Создаёт. Меняет.", en: "For the thinkers. The creators. The changemakers." },
+    under: { ru: "Инфраструктура для нового поколения.", en: "Infrastructure for the next generation of impact." },
+    scroll: { ru: "Листайте дальше", en: "Scroll to explore" },
+    words: [
+      { ru: "Возможности", en: "Opportunity" }, { ru: "Связи", en: "Connection" },
+      { ru: "Идеи", en: "Creation" }, { ru: "Реальный результат", en: "Meaningful impact" },
+    ],
+  },
+
+  framework: {
+    title: { ru: "Путь AVENIR", en: "The AVENIR framework" },
+    items: [
+      { icon: "compass", href: "discover.html", title: { ru: "Находить", en: "Discover" } },
+      { icon: "space", href: "space.html", title: { ru: "Развивать", en: "Develop" } },
+      { icon: "vision", href: "chapters.html", title: { ru: "Создавать", en: "Create" } },
+    ],
+    end: { ru: "Потенциал — это начало.\nДальше будет то, что вы создадите.", en: "Potential is a beginning.\nWhat you build is what comes next." },
   },
 
   products: {
-    title: { ru: "Экосистема AVENIR", en: "The AVENIR ecosystem" },
+    eyebrow: { ru: "Одна экосистема. Много возможностей.", en: "One ecosystem. Many possibilities." },
+    title: { ru: "Больше, чем возможности.\nЭкосистема.", en: "More than opportunities.\nAn ecosystem." },
     text: {
-      ru: "Три связанных продукта. SPACE уже открыт, PULSE и VISION в разработке. Для всех трёх будет один профиль.",
-      en: "Three connected products. SPACE is open now, PULSE and VISION are in development. One profile will work in all three.",
+      ru: "Четыре связанных пространства и одна цель: помогать вам двигаться вперёд.",
+      en: "Four connected spaces. One shared ambition: helping you move forward.",
     },
+    cta: { ru: "Познакомиться с AVENIR", en: "Meet AVENIR" },
+    explore: { ru: "Открыть", en: "Explore" },
     items: [
       {
-        name: "SPACE", sign: "space", status: "live", href: "space.html",
-        cta: { ru: "Открыть SPACE", en: "Open SPACE" },
-        features: [
-          { ru: "Стипендии и летние программы", en: "Scholarships and summer programs" },
-          { ru: "Конкурсы и олимпиады", en: "Competitions and olympiads" },
-          { ru: "Фильтры и сохранённое", en: "Filters and saved items" },
-          { ru: "Личный трекер заявок", en: "Personal application tracker" },
-        ],
-        later: { ru: "стажировки, fellowship, учебные материалы, портфолио", en: "internships, fellowships, educational resources, portfolios" },
-        lead: { ru: "Находите возможности. Стройте своё будущее.", en: "Discover opportunities. Build your future." },
-        text: {
-          ru: "Каталог международных возможностей с дедлайнами. Работает без регистрации.",
-          en: "A catalogue of international opportunities with deadlines. Works without an account.",
-        },
+        name: "Space", icon: "space", status: "live", href: "space.html",
+        label: { ru: "Ваше личное пространство", en: "Your personal workspace" },
+        text: { ru: "Сохраняйте возможности, ведите заявки и заполняйте профиль.", en: "Save opportunities, track applications and build your profile." },
       },
       {
-        name: "PULSE", sign: "pulse", status: "soon", href: "pulse.html",
-        cta: { ru: "Что мы строим", en: "What we are building" },
-        features: [
-          { ru: "Лента сообщества", en: "Community feed" },
-          { ru: "Посты и обсуждения", en: "Posts and discussions" },
-          { ru: "Сообщества по интересам", en: "Communities by interest" },
-          { ru: "Знакомства и подписки", en: "Networking and following" },
-        ],
-        lead: { ru: "Идеи, люди и разговоры.", en: "Ideas, people and conversations." },
-        text: {
-          ru: "Пространство сообщества, где целеустремлённые люди находят друг друга.",
-          en: "A community-driven space connecting ambitious individuals.",
-        },
+        name: "Pulse", icon: "pulse", status: "soon", href: "pulse.html",
+        label: { ru: "Идеи в движении", en: "Ideas in motion" },
+        text: { ru: "Место, где делятся взглядами, находят своих и продолжают разговор.", en: "A place to share perspectives, find your people and keep the conversation moving." },
       },
       {
-        name: "VISION", sign: "vision", status: "soon", href: "vision.html",
-        cta: { ru: "Что мы строим", en: "What we are building" },
-        features: [
-          { ru: "Витрина проектов", en: "Project showcases" },
-          { ru: "Истории основателей", en: "Founder stories" },
-          { ru: "Продвижение инициатив", en: "Initiative promotion" },
-          { ru: "Творческие портфолио", en: "Creative portfolios" },
-        ],
-        lead: { ru: "Идеи, которые видно.", en: "Turn ideas into visible impact." },
-        text: {
-          ru: "Видеовитрина проектов. Команда, идея и её история; каждую заявку перед публикацией смотрит команда AVENIR.",
-          en: "A video showcase for projects. The team, the idea and its story; the AVENIR team reviews every project before it goes live.",
-        },
+        name: "Vision", icon: "vision", status: "soon", href: "vision.html",
+        label: { ru: "Сцена для ваших проектов", en: "A stage for what you build" },
+        text: { ru: "Проекты, исследования и творческие работы, которым есть что сказать.", en: "Projects, research and creative work with something to say." },
       },
     ],
   },
 
-  /* What a visitor can do. `where` says honestly what already works: status "live" or "soon". */
+  /* What a member can do. `where` says honestly what already works: status "live" or "soon". */
   gains: {
-    title: { ru: "Ваша следующая возможность начинается здесь.", en: "Your next opportunity starts here." },
+    title: { ru: "Что здесь можно делать", en: "What you can do here" },
     items: [
-      { icon: "discover", where: "SPACE", status: "live", href: "space.html", title: { ru: "Находите", en: "Discover" }, text: { ru: "Международные программы, стипендии и конкурсы.", en: "Find international programs, scholarships and opportunities." } },
-      { icon: "learn", where: "SPACE", status: "soon", title: { ru: "Учитесь", en: "Learn" }, text: { ru: "Учебные материалы и новые навыки.", en: "Access educational resources and develop new skills." } },
-      { icon: "connect", where: "PULSE", status: "soon", href: "pulse.html", title: { ru: "Знакомьтесь", en: "Connect" }, text: { ru: "Амбициозные люди из разных стран.", en: "Meet ambitious people from different countries." } },
-      { icon: "create", where: "AVENIR Clubs", status: "live", state: { ru: "можно подать заявку", en: "applications open" }, href: "#clubs", title: { ru: "Создавайте", en: "Create" }, text: { ru: "Свои проекты и инициативы.", en: "Develop your own projects and initiatives." } },
-      { icon: "showcase", where: "VISION", status: "soon", href: "vision.html", title: { ru: "Показывайте", en: "Showcase" }, text: { ru: "Портфолио и ваши достижения.", en: "Build your portfolio and share your achievements." } },
-      { icon: "grow", where: "SPACE", status: "live", href: "space.html", title: { ru: "Растите", en: "Grow" }, text: { ru: "В учёбе и в профессии.", en: "Develop academically and professionally." } },
+      { icon: "compass", where: { ru: "Возможности", en: "Discover" }, status: "live", href: "discover.html", title: { ru: "Находите", en: "Discover" }, text: { ru: "Международные программы, стипендии и конкурсы.", en: "Find international programs, scholarships and opportunities." } },
+      { icon: "book", where: "Space", status: "soon", title: { ru: "Учитесь", en: "Learn" }, text: { ru: "Учебные материалы и новые навыки.", en: "Access educational resources and develop new skills." } },
+      { icon: "users", where: "Pulse", status: "soon", href: "pulse.html", title: { ru: "Знакомьтесь", en: "Connect" }, text: { ru: "Амбициозные люди из разных стран.", en: "Meet ambitious people from different countries." } },
+      { icon: "rocket", where: "AVENIR Clubs", status: "live", state: { ru: "можно подать заявку", en: "applications open" }, href: "chapters.html", title: { ru: "Создавайте", en: "Create" }, text: { ru: "Свои проекты и инициативы.", en: "Develop your own projects and initiatives." } },
+      { icon: "image", where: "Vision", status: "soon", href: "vision.html", title: { ru: "Показывайте", en: "Showcase" }, text: { ru: "Портфолио и ваши достижения.", en: "Build your portfolio and share your achievements." } },
+      { icon: "trending", where: "Space", status: "live", href: "space.html", title: { ru: "Растите", en: "Grow" }, text: { ru: "В учёбе и в профессии.", en: "Develop academically and professionally." } },
     ],
+  },
+
+  discover: {
+    eyebrow: { ru: "Возможности", en: "Discover" },
+    title: { ru: "Ваша следующая возможность начинается здесь.", en: "Your next opportunity starts here." },
+    text: { ru: "Стипендии, конкурсы, олимпиады и летние программы. Начните с того, что вам интересно.", en: "Scholarships, competitions, olympiads and summer programs. Start with what makes you curious." },
+    home: { ru: "Ближайшие дедлайны", en: "The nearest deadlines" },
   },
 
   space: {
-    title: "SPACE",
+    eyebrow: "AVENIR Space",
+    title: { ru: "Ваше пространство. Ваши возможности.", en: "Your space. Your possibilities." },
     text: {
-      ru: "Стипендии, конкурсы, олимпиады и летние программы. Находите, сохраняйте и отмечайте, на каком вы шаге.",
-      en: "Scholarships, competitions, olympiads and summer programs. Find them, save them and mark how far you are.",
+      ru: "Личная основа для всего, что вы хотите найти, развить и создать.",
+      en: "A personal foundation for the things you want to discover, develop and create.",
     },
+    out: {
+      title: { ru: "Место для вашей следующей главы.", en: "Make room for your next chapter." },
+      text: { ru: "Создайте аккаунт, чтобы сохранённое, заявки и профиль были с вами на любом устройстве.", en: "Create an account to keep saved opportunities, applications and your profile with you on every device." },
+      go: { ru: "Создать аккаунт", en: "Create your account" },
+      have: { ru: "Уже с нами? Войти", en: "Already a member? Log in" },
+    },
+    saved: { ru: "Сохранённое", en: "Saved" },
+    mine: { ru: "Мои заявки", en: "My applications" },
+    none: { ru: "Здесь пока пусто.", en: "Nothing here yet." },
+    savedText: { ru: "Нажмите на закладку рядом с возможностью, и она появится здесь.", en: "Tap the bookmark on an opportunity and it will appear here." },
+    mineText: { ru: "Откройте возможность и отметьте свой статус: она появится здесь.", en: "Open an opportunity and mark your status, and it will appear here." },
+    find: { ru: "Найти возможность", en: "Find an opportunity" },
   },
 
   catalog: {
     text: {
-      ru: "Сначала те, где срок ближе. Даты взяты с сайтов организаторов в декабре 2026: перед подачей проверьте их ещё раз.",
-      en: "The nearest deadlines come first. Dates were taken from the organisers' websites in December 2026, so check them again before you apply.",
+      ru: "Даты взяты с официальных сайтов в декабре 2026. Перед подачей проверьте их ещё раз.",
+      en: "Dates come from the official websites and were checked in December 2026. Check them again before you apply.",
     },
-    search: { ru: "Поиск по названию и словам", en: "Search by name or keyword" },
+    search: { ru: "Поиск возможностей…", en: "Search opportunities…" },
     type: { ru: "Тип", en: "Type" },
-    allTypes: { ru: "Все типы", en: "All types" },
+    allTypes: { ru: "Все возможности", en: "All opportunities" },
     country: { ru: "Страна", en: "Country" },
     allCountries: { ru: "Все страны", en: "All countries" },
     format: { ru: "Формат", en: "Format" },
@@ -239,8 +257,12 @@ window.AVENIR = {
       { id: "30", days: 30, name: { ru: "В ближайшие 30 дней", en: "In the next 30 days" } },
       { id: "60", days: 60, name: { ru: "В ближайшие 60 дней", en: "In the next 60 days" } },
     ],
-    mine: { ru: "Мои заявки", en: "My applications" },
-    details: { ru: "Подробнее и мой статус", en: "Details and my status" },
+    filters: { ru: "Фильтры", en: "Filters" },
+    sort: { ru: "Сначала ближайшие", en: "Nearest first" },
+    learn: { ru: "Подробнее", en: "Learn more" },
+    close: { ru: "Закрыть", en: "Close" },
+    // the picture on a card for each type
+    icons: { "Summer program": "sun", Competition: "trophy", Scholarship: "cap", Olympiad: "award" },
     organizer: { ru: "Организатор", en: "Organiser" },
     who: { ru: "Кому подходит", en: "Who can apply" },
     checked: { ru: "Проверено", en: "Checked" },
@@ -258,14 +280,13 @@ window.AVENIR = {
       ru: "Сохранённое, статусы и заметки хранятся только в этом браузере. Статус — ваша личная отметка: AVENIR не подаёт заявки за вас.",
       en: "Saved items, statuses and notes stay only in this browser. A status is your own mark: AVENIR does not apply for you.",
     },
-    savedOnly: { ru: "Сохранённые", en: "Saved only" },
-    save: { ru: "Сохранить", en: "Save" },
-    saved: { ru: "Сохранено", en: "Saved" },
+    save: { ru: "Сохранить в Space", en: "Save to my Space" },
+    saved: { ru: "Сохранено в Space", en: "Saved to my Space" },
     reset: { ru: "Сбросить", en: "Reset" },
-    shown: { ru: "Показано", en: "Showing" },
-    next: { ru: "Ближайшие дедлайны в SPACE", en: "Next deadlines in SPACE" },
+    shown: { ru: ["возможность", "возможности", "возможностей"], en: ["opportunity", "opportunities"] },
     allItems: { ru: "Все возможности", en: "All opportunities" },
     until: { ru: "Подать до", en: "Apply by" },
+    by: { ru: "До", en: "By" }, // the short form on a card
     closed: { ru: "Приём закрыт", en: "Closed on" },
     empty: { ru: "Ничего не нашлось. Попробуйте изменить фильтры.", en: "Nothing found. Try changing the filters." },
     over: { ru: "Сейчас открытых возможностей нет.", en: "There are no open opportunities right now." },
@@ -500,7 +521,8 @@ window.AVENIR = {
   },
 
   start: {
-    title: { ru: "Как запустить Club или Chapter", en: "How to start a Club or a Chapter" },
+    eyebrow: { ru: "Начните свою следующую главу", en: "Create your next chapter" },
+    title: { ru: "Откройте AVENIR\nу себя.", en: "Build AVENIR\nwhere you are." },
     text: {
       ru: "Club — для школы или университета, Chapter — для города или страны. Отмечайте шаги по мере готовности.",
       en: "A Club is for a school or university, a Chapter is for a city or a country. Tick off the steps as you go.",
@@ -560,7 +582,7 @@ window.AVENIR = {
 
   impact: {
     title: { ru: "Маленькие шаги. Глобальный результат.", en: "Small steps. Global impact." },
-    open: { ru: "возможностей с открытым приёмом в SPACE сегодня", en: "opportunities open in SPACE today" },
+    open: { ru: "возможностей с открытым приёмом сегодня", en: "opportunities open today" },
     stats: [
       { value: { ru: "1 275", en: "1,275" }, label: { ru: "подписчиков в Telegram, декабрь 2026", en: "Telegram followers, December 2026" } },
       { value: { ru: "7 дней", en: "7 days" }, label: { ru: "длился осенний фестиваль, октябрь 2026", en: "of the autumn festival, October 2026" } },
@@ -623,8 +645,8 @@ window.AVENIR = {
       {
         title: { ru: "Расскажите о возможности", en: "Share an opportunity" },
         text: {
-          ru: "Стипендия, конкурс, программа или стажировка: пришлите официальную страницу, и мы рассмотрим её для SPACE.",
-          en: "A scholarship, competition, program or internship: send the official page, and we will consider it for SPACE.",
+          ru: "Стипендия, конкурс, программа или стажировка: пришлите официальную страницу, и мы рассмотрим её для каталога.",
+          en: "A scholarship, competition, program or internship: send the official page, and we will consider it for the catalogue.",
         },
       },
       {
@@ -636,7 +658,7 @@ window.AVENIR = {
       },
       {
         title: { ru: "Откройте клуб у себя", en: "Open a club" },
-        href: "#clubs",
+        href: "chapters.html",
         text: {
           ru: "AVENIR Club в школе или вузе начинается с четырёх шагов.",
           en: "An AVENIR Club at your school or university starts with four steps.",
@@ -646,40 +668,32 @@ window.AVENIR = {
   },
 
   join: {
-    title: { ru: "Ваша следующая глава начинается здесь.", en: "Your next chapter starts here." },
+    eyebrow: { ru: "Ваш AVENIR начинается здесь", en: "Your AVENIR starts here" },
+    title: { ru: "Начните свою следующую главу.", en: "Build your next chapter." },
     lead: {
-      ru: "Находите возможности, знакомьтесь с людьми и начинайте создавать то, что для вас важно.",
-      en: "Discover opportunities, connect with people and start building something meaningful.",
+      ru: "Один аккаунт для всей экосистемы: сохраняйте возможности, ведите заявки и расскажите о себе в профиле.",
+      en: "One account for the whole ecosystem: save opportunities, track applications and tell your story in a profile.",
     },
-    platform: { ru: "Открыть платформу", en: "Explore the Platform" },
-    text: {
-      ru: "Мы готовим аккаунты: один профиль для SPACE, PULSE и VISION. Подписывайтесь, чтобы не пропустить запуск и новые возможности.",
-      en: "We are building accounts: one profile for SPACE, PULSE and VISION. Follow us so you don't miss the launch and new opportunities.",
-    },
-    // shown while no social network has an address
-    quiet: {
-      ru: "Аккаунты ещё в разработке. SPACE уже работает без входа, а команде можно написать прямо сейчас.",
-      en: "Accounts are still in development. SPACE already works without one, and you can write to the team right now.",
-    },
-    open: {
-      ru: "Один аккаунт для SPACE, PULSE и VISION. Создайте профиль, а за новостями следите в соцсетях.",
-      en: "One account for SPACE, PULSE and VISION. Create your profile, and follow us for the news.",
-    },
+    go: { ru: "Создать аккаунт", en: "Create account" },
+    platform: { ru: "Смотреть возможности", en: "See opportunities" },
   },
 
   about: {
-    title: { ru: "Об AVENIR", en: "About AVENIR" },
-    text: {
-      ru: "AVENIR — глобальная экосистема, которая соединяет целеустремлённых молодых людей с возможностями, сообществами и ресурсами, чтобы их идеи приносили реальный результат.",
-      en: "AVENIR is a global ecosystem connecting ambitious young people with opportunities, communities and the resources to turn their ideas into impact.",
+    eyebrow: { ru: "Об AVENIR", en: "About AVENIR" },
+    title: { ru: "Потенциал не знает границ.", en: "Potential has no borders." },
+    text: { ru: "Инфраструктура для нового поколения.", en: "Infrastructure for the next generation of impact." },
+    end: {
+      title: { ru: "Связаны амбициями.\nСтроим надолго.", en: "Connected by ambition.\nBuilt for the long term." },
+      text: {
+        ru: "Space — ваша личная основа. Pulse соединит ваши идеи с другими людьми, Vision даст проектам сцену, а Clubs и Chapters приведут экосистему в вашу школу и ваш город.",
+        en: "Space gives you a personal foundation. Pulse will connect your ideas with others, Vision will give your work a stage, and Clubs and Chapters bring the ecosystem to your school and your city.",
+      },
+      go: { ru: "Найти своё начало", en: "Find your beginning" },
     },
     story: {
-      title: { ru: "Наша история", en: "Our story" },
+      title: { ru: "Зачем мы это делаем", en: "Our reason for being" },
+      lead: { ru: "Маленькие шаги сегодня создают глобальные возможности завтра.", en: "Small steps today create global opportunities tomorrow." },
       paragraphs: [
-        {
-          ru: "Мы верим, что потенциал не должен зависеть от географии, происхождения или доступа к ресурсам.",
-          en: "We believe that potential should not be limited by geography, background or access to resources.",
-        },
         {
           ru: "Мы знаем, как трудно самостоятельно искать информацию, разбираться в дедлайнах и верить в себя. Мы создали AVENIR, чтобы доказать: большие международные возможности открыты каждому.",
           en: "We know how hard it can be to look for information on your own, figure out deadlines and believe in yourself. We created AVENIR to prove that big international opportunities are open to everyone.",
@@ -694,17 +708,24 @@ window.AVENIR = {
       title: { ru: "Миссия и видение", en: "Mission and vision" },
       items: [
         {
-          title: { ru: "Миссия", en: "Mission" },
+          title: { ru: "Наша миссия", en: "Our mission" },
           text: {
             ru: "Делать возможности доступнее, соединять целеустремлённых молодых людей и помогать новому поколению менять мир к лучшему.",
             en: "To make opportunities more accessible, connect ambitious young people and empower the next generation to create meaningful impact.",
           },
         },
         {
-          title: { ru: "Видение", en: "Vision" },
+          title: { ru: "Наше видение", en: "Our vision" },
           text: {
             ru: "Мир, в котором у каждого молодого человека есть ресурсы, связи и возможности, чтобы раскрыть свой потенциал.",
             en: "A world where every young person has the resources, connections and opportunities to realize their potential.",
+          },
+        },
+        {
+          title: { ru: "Наша философия", en: "Our philosophy" },
+          text: {
+            ru: "Мы верим, что потенциал не должен зависеть от географии, происхождения или доступа к ресурсам.",
+            en: "We believe that potential should not be limited by geography, background or access to resources.",
           },
         },
       ],
@@ -712,9 +733,9 @@ window.AVENIR = {
     values: {
       title: { ru: "Наши ценности", en: "Our values" },
       items: [
-        { sign: "access", title: { ru: "Доступность", en: "Access" }, text: { ru: "Делаем возможности доступнее.", en: "Making opportunities more accessible." } },
-        { sign: "connection", title: { ru: "Связи", en: "Connection" }, text: { ru: "Объединяем целеустремлённых людей.", en: "Bringing ambitious people together." } },
-        { sign: "impact", title: { ru: "Результат", en: "Impact" }, text: { ru: "Помогаем идеям становиться настоящими проектами.", en: "Helping ideas become real projects." } },
+        { title: { ru: "Доступность", en: "Access" }, text: { ru: "Делаем возможности доступнее.", en: "Making opportunities more accessible." } },
+        { title: { ru: "Связи", en: "Connection" }, text: { ru: "Объединяем целеустремлённых людей.", en: "Bringing ambitious people together." } },
+        { title: { ru: "Результат", en: "Impact" }, text: { ru: "Помогаем идеям становиться настоящими проектами.", en: "Helping ideas become real projects." } },
       ],
     },
     approach: {
@@ -722,8 +743,8 @@ window.AVENIR = {
       text: { ru: "Шаг за шагом. Здесь видно, что уже работает, а что ещё в разработке.", en: "Step by step. Here you can see what already works and what is still being built." },
       more: [
         {
-          title: { ru: "Один профиль", en: "One profile" }, status: "soon",
-          text: { ru: "Один аккаунт для SPACE, PULSE и VISION.", en: "One account for SPACE, PULSE and VISION." },
+          title: { ru: "Один аккаунт", en: "One account" }, status: "live", href: "account.html",
+          text: { ru: "Сейчас он открывает Space и профиль, а позже подойдёт для Pulse и Vision.", en: "Today it opens Space and your profile, and later it will work in Pulse and Vision." },
         },
         {
           title: "AVENIR Clubs & Chapters", href: "chapters.html",
@@ -754,11 +775,12 @@ window.AVENIR = {
   },
 
   pulse: {
-    title: "PULSE",
-    lead: { ru: "Идеи, люди и разговоры.", en: "Ideas, people and conversations." },
+    eyebrow: "AVENIR Pulse",
+    title: { ru: "Идеи в движении.", en: "Ideas in motion." },
     text: { ru: "Пространство сообщества, где целеустремлённые люди находят друг друга.", en: "A community-driven space connecting ambitious individuals." },
+    room: { ru: "Место для новых разговоров.", en: "Make room for new conversations." },
+    roomText: { ru: "Сообщество ещё не открыто: мы его строим. Ниже то, что мы планируем, и план может измениться.", en: "The community space is not open yet: we are building it. Below is the plan, and it may change." },
     plan: { ru: "Что мы строим", en: "What we are building" },
-    planText: { ru: "PULSE ещё в разработке. Ничего из этого списка пока не работает, и он может измениться.", en: "PULSE is still in development. Nothing on this list works yet, and it may change." },
     items: [
       { title: { ru: "Лента сообщества", en: "Community feed" }, text: { ru: "Посты людей и проектов, на которые вы подписаны.", en: "Posts from the people and projects you follow." } },
       { title: { ru: "Посты и обсуждения", en: "Posts and discussions" }, text: { ru: "Текст, фото и разговор в комментариях.", en: "Text, photos and a conversation in the comments." } },
@@ -769,17 +791,18 @@ window.AVENIR = {
     ],
     now: { ru: "Что можно сделать сейчас", en: "What you can do now" },
     tiles: [
-      { icon: "discover", href: "space.html", title: { ru: "Открыть SPACE", en: "Open SPACE" }, text: { ru: "Стипендии, конкурсы и программы с дедлайнами. Без регистрации.", en: "Scholarships, competitions and programs with deadlines. No account needed." } },
-      { icon: "connect", href: "contact.html?topic=other", title: { ru: "Рассказать, что вам нужно", en: "Tell us what you need" }, text: { ru: "Для чего вам пригодился бы PULSE? Напишите команде.", en: "What would you use PULSE for? Write to the team." } },
+      { icon: "compass", href: "discover.html", title: { ru: "Посмотреть возможности", en: "See opportunities" }, text: { ru: "Стипендии, конкурсы и программы с дедлайнами. Без регистрации.", en: "Scholarships, competitions and programs with deadlines. No account needed." } },
+      { icon: "send", href: "contact.html?topic=other", title: { ru: "Рассказать, что вам нужно", en: "Tell us what you need" }, text: { ru: "Для чего вам пригодился бы Pulse? Напишите команде.", en: "What would you use Pulse for? Write to the team." } },
     ],
   },
 
   vision: {
-    title: "VISION",
-    lead: { ru: "Идеи, которые видно.", en: "Turn ideas into visible impact." },
-    text: { ru: "Платформа, где можно показать проекты, инициативы и творческие работы.", en: "A platform for showcasing projects, initiatives and creative work." },
+    eyebrow: "AVENIR Vision",
+    title: { ru: "Сцена для того, что вы создаёте.", en: "A stage for what you build." },
+    text: { ru: "Проекты, исследования, творческие работы и инициативы, которым есть что сказать.", en: "Projects, research, creative work and initiatives with something to say." },
+    room: { ru: "Место для важной работы.", en: "Make room for meaningful work." },
+    roomText: { ru: "Витрина проектов и приём заявок ещё не открыты: мы их строим. Ниже то, что мы планируем, и план может измениться.", en: "The project showcase and submissions are not open yet: we are building them. Below is the plan, and it may change." },
     plan: { ru: "Что мы строим", en: "What we are building" },
-    planText: { ru: "VISION ещё в разработке. Ничего из этого списка пока не работает, и он может измениться.", en: "VISION is still in development. Nothing on this list works yet, and it may change." },
     items: [
       { title: { ru: "Витрина проектов", en: "Project showcases" }, text: { ru: "Страница проекта: команда, идея и её история.", en: "A page for a project: the team, the idea and its story." } },
       { title: { ru: "Истории основателей", en: "Founder stories" }, text: { ru: "Как всё начиналось, от первого лица.", en: "How it all started, told by the people behind it." } },
@@ -790,13 +813,21 @@ window.AVENIR = {
     ],
     now: { ru: "Что можно сделать сейчас", en: "What you can do now" },
     tiles: [
-      { icon: "showcase", href: "contact.html?topic=project", title: { ru: "Рассказать о проекте", en: "Tell us about your project" }, text: { ru: "Напишите команде, что вы делаете, пока VISION строится.", en: "Write to the team about what you are making while VISION is being built." } },
-      { icon: "discover", href: "space.html", title: { ru: "Найти конкурс", en: "Find a competition" }, text: { ru: "В SPACE есть конкурсы, куда можно подать проект уже сейчас.", en: "SPACE lists competitions you can enter with a project today." } },
+      { icon: "send", href: "contact.html?topic=project", title: { ru: "Рассказать о проекте", en: "Tell us about your project" }, text: { ru: "Напишите команде, что вы делаете, пока Vision строится.", en: "Write to the team about what you are making while Vision is being built." } },
+      { icon: "trophy", href: "discover.html", title: { ru: "Найти конкурс", en: "Find a competition" }, text: { ru: "В каталоге есть конкурсы, куда можно подать проект уже сейчас.", en: "The catalogue lists competitions you can enter with a project today." } },
     ],
   },
 
   chaptersPage: {
-    title: { ru: "AVENIR Clubs и Chapters", en: "AVENIR Clubs and Chapters" },
+    eyebrow: "AVENIR Clubs & Chapters",
+    title: { ru: "Локальное начало. Глобальные возможности.", en: "Local beginnings. Global possibilities." },
+    // shown while no city has `active: true`
+    quiet: {
+      ru: "Сеть только создаётся. Мы приглашаем тех, кто откроет первые Clubs и Chapters, поэтому списка городов пока нет.",
+      en: "A network in the making. We are inviting people to start the first Clubs and Chapters, so no locations are listed yet.",
+    },
+    label: { ru: "Локальные корни. Глобальный охват.", en: "Local roots. Global reach." },
+    card: { ru: "Сообщества AVENIR в школе, университете, городе или стране.", en: "AVENIR communities at a school or university, in a city or a country." },
     text: {
       ru: "AVENIR — не только платформа с возможностями и полезными материалами, но и сообщество, где участники сами создают новое. Начните своё.",
       en: "AVENIR is more than a platform with opportunities and useful materials. It is a community where members create new things themselves. Start your own.",
@@ -806,7 +837,7 @@ window.AVENIR = {
     // `text` is the short version for the home page
     items: [
       {
-        id: "club", sign: "connection", title: "AVENIR Clubs",
+        id: "club", icon: "cap", title: "Clubs",
         text: { ru: "Сообщества внутри школы, университета или другой образовательной организации.", en: "Communities inside a school, a university or another educational organisation." },
         where: { ru: "Внутри одной школы, университета или другой образовательной организации", en: "Inside one school, university or other educational organisation" },
         goal: {
@@ -827,7 +858,7 @@ window.AVENIR = {
         },
       },
       {
-        id: "chapter", sign: "place", title: "AVENIR Chapters",
+        id: "chapter", icon: "earth", title: "Chapters",
         text: { ru: "Представительства AVENIR в городе или стране для участников из разных школ и университетов.", en: "AVENIR in a city or a country, for members from different schools and universities." },
         where: { ru: "В городе или стране, для участников из разных школ и университетов", en: "In a city or a country, for members from different schools and universities" },
         goal: {
@@ -873,6 +904,7 @@ window.AVENIR = {
   },
 
   partnersPage: {
+    eyebrow: { ru: "Партнёрам", en: "Partnerships" },
     title: { ru: "Давайте создавать возможности вместе", en: "Let's create opportunities together" },
     text: {
       ru: "Мы работаем с организациями, учебными заведениями и инициативами, которые верят в новое поколение.",
@@ -883,7 +915,7 @@ window.AVENIR = {
     items: [
       { title: { ru: "Образовательные партнёрства", en: "Educational partnerships" }, text: { ru: "Школы, вузы и курсы: материалы, выступления и программы для учащихся.", en: "Schools, universities and courses: materials, talks and programs for students." } },
       { title: { ru: "Совместные события", en: "Event collaborations" }, text: { ru: "Вебинар, конкурс или фестиваль, который мы проводим вместе.", en: "A webinar, a competition or a festival we hold together." } },
-      { title: { ru: "Продвижение программ", en: "Program promotion" }, text: { ru: "Пришлите официальную страницу программы, стипендии или стажировки, и мы рассмотрим её для SPACE.", en: "Send the official page of a program, scholarship or internship, and we will consider it for SPACE." } },
+      { title: { ru: "Продвижение программ", en: "Program promotion" }, text: { ru: "Пришлите официальную страницу программы, стипендии или стажировки, и мы рассмотрим её для каталога.", en: "Send the official page of a program, scholarship or internship, and we will consider it for the catalogue." } },
       { title: { ru: "Инициативы сообщества", en: "Community initiatives" }, text: { ru: "Поддержка проектов, Clubs и Chapters.", en: "Support for projects, Clubs and Chapters." } },
       { title: { ru: "Вовлечение молодёжи", en: "Youth engagement" }, text: { ru: "Разговор с подростками и студентами, которые ищут свой следующий шаг.", en: "A conversation with teenagers and students who are looking for their next step." } },
       { title: { ru: "Спонсорство", en: "Sponsorships" }, text: { ru: "Помощь событию, призовому фонду или проекту.", en: "Support for an event, a prize or a project." } },
@@ -893,6 +925,7 @@ window.AVENIR = {
 
   /* Contact form. It prepares an email; the visitor sends it. A link such as contact.html?topic=club opens it on that topic. */
   write: {
+    eyebrow: { ru: "Связь", en: "Contact" },
     title: { ru: "Написать команде", en: "Write to the team" },
     text: { ru: "Выберите тему, напишите сообщение и отправьте его из своей почты.", en: "Choose a topic, write your message and send it from your own email." },
     topic: { ru: "Тема", en: "Topic" },
@@ -900,7 +933,7 @@ window.AVENIR = {
       { id: "partner", name: { ru: "Партнёрство", en: "Partnership" }, hint: { ru: "Расскажите, кто вы, что хотите сделать вместе и когда.", en: "Say who you are, what you would like to do together and when." } },
       { id: "club", apply: true, name: "AVENIR Club", place: { ru: "Школа, университет или организация", en: "School, university or organisation" } },
       { id: "chapter", apply: true, name: "AVENIR Chapter", place: { ru: "Город или страна", en: "City or country" } },
-      { id: "opportunity", name: { ru: "Возможность для SPACE", en: "Opportunity for SPACE" }, hint: { ru: "Название, дедлайн и ссылка на официальную страницу.", en: "The name, the deadline and a link to the official page." } },
+      { id: "opportunity", name: { ru: "Возможность в каталог", en: "Opportunity for the catalogue" }, hint: { ru: "Название, дедлайн и ссылка на официальную страницу.", en: "The name, the deadline and a link to the official page." } },
       { id: "team", name: { ru: "Хочу в команду", en: "Join the team" }, hint: { ru: "Что вы умеете и сколько времени готовы уделять. Можно приложить ссылку на работы.", en: "What you can do and how much time you have. A link to your work helps." } },
       { id: "project", name: { ru: "Мой проект", en: "My project" }, hint: { ru: "Что вы делаете, для кого и на каком вы этапе.", en: "What you are making, who it is for and how far you are." } },
       { id: "other", name: { ru: "Другое", en: "Something else" }, hint: { ru: "Вопрос, идея или ошибка на сайте.", en: "A question, an idea or a mistake on the site." } },
@@ -908,6 +941,8 @@ window.AVENIR = {
     // Topics with `apply: true` are an application: these questions replace the message field.
     apply: {
       title: { ru: "Заявка", en: "Application" },
+      open: { ru: "Подать заявку", en: "Apply to start your own" },
+      role: { ru: "Что вы хотите открыть", en: "What would you like to start" },
       note: { ru: "Хватит 2–4 предложений на каждый вопрос.", en: "Two to four sentences for each question are enough." },
       empty: { ru: "Ответьте на все вопросы, чтобы продолжить.", en: "Answer every question to continue." },
       asks: [
@@ -934,23 +969,24 @@ window.AVENIR = {
 
   /* Sign-up, sign-in and profile pages */
   account: {
+    eyebrow: { ru: "Ваш AVENIR начинается здесь", en: "Your AVENIR starts here" },
     join: {
-      title: { ru: "Создать аккаунт", en: "Join AVENIR" },
-      text: { ru: "Один аккаунт для SPACE, PULSE и VISION. Нужны только почта и пароль.", en: "One account for SPACE, PULSE and VISION. All you need is an email and a password." },
+      title: { ru: "Начните свою следующую главу.", en: "Build your next chapter." },
+      text: { ru: "Один аккаунт для всей экосистемы AVENIR: сохранённое, заявки и профиль в одном месте.", en: "One account for the whole AVENIR ecosystem: saved opportunities, applications and your profile in one place." },
       go: { ru: "Создать аккаунт", en: "Create account" },
-      have: { ru: "Уже есть аккаунт? Войти", en: "Already have an account? Sign in" },
+      have: { ru: "Уже с нами? Войти", en: "Already a member? Log in" },
     },
     in: {
-      title: { ru: "С возвращением", en: "Welcome back" },
-      text: { ru: "Войдите, чтобы увидеть профиль и сохранённые возможности.", en: "Sign in to see your profile and saved opportunities." },
-      go: { ru: "Войти", en: "Sign in" },
+      title: { ru: "С возвращением.", en: "Welcome back." },
+      text: { ru: "Войдите, чтобы увидеть профиль и сохранённые возможности.", en: "Log in to see your profile and saved opportunities." },
+      go: { ru: "Войти", en: "Log in" },
       forgot: { ru: "Забыли пароль?", en: "Forgot your password?" },
       none: { ru: "Нет аккаунта? Создать", en: "No account yet? Create one" },
     },
     sent: {
       title: { ru: "Проверьте почту", en: "Check your email" },
       text: { ru: "Мы отправили письмо со ссылкой. Откройте её, чтобы завершить регистрацию.", en: "We sent you a link. Open it to finish signing up." },
-      hint: { ru: "Письма нет? Посмотрите в папке «Спам». Если аккаунт с этой почтой уже есть, просто войдите.", en: "No email? Look in the spam folder. If this email already has an account, just sign in." },
+      hint: { ru: "Письма нет? Посмотрите в папке «Спам». Если аккаунт с этой почтой уже есть, просто войдите.", en: "No email? Look in the spam folder. If this email already has an account, just log in." },
       again: { ru: "Отправить ещё раз", en: "Send it again" },
       done: { ru: "Письмо отправлено ещё раз", en: "Sent again" },
     },
@@ -1005,14 +1041,16 @@ window.AVENIR = {
     },
     gone: {
       title: { ru: "Аккаунт удалён", en: "Account deleted" },
-      text: { ru: "Все данные аккаунта удалены. SPACE по-прежнему работает без входа.", en: "All account data is gone. SPACE still works without signing in." },
+      text: { ru: "Все данные аккаунта удалены. Каталог по-прежнему работает без входа.", en: "All account data is gone. The catalogue still works without an account." },
     },
     closed: {
       title: { ru: "Аккаунты скоро откроются", en: "Accounts open soon" },
-      text: { ru: "SPACE уже работает без входа: сохраняйте возможности и отмечайте заявки.", en: "SPACE already works without one: save opportunities and track your applications." },
+      text: { ru: "Каталог уже работает без входа: сохраняйте возможности и отмечайте заявки.", en: "The catalogue already works without one: save opportunities and track your applications." },
     },
-    space: { ru: "Открыть SPACE", en: "Open SPACE" },
+    space: { ru: "Смотреть возможности", en: "See opportunities" },
     fields: {
+      full_name: { ru: "Имя", en: "Name" },
+      nameHolder: { ru: "Как к вам обращаться", en: "What should we call you?" },
       email: { ru: "Почта", en: "Email" },
       password: { ru: "Пароль", en: "Password" },
       passwordHint: { ru: "Не короче 8 символов", en: "At least 8 characters" },
@@ -1077,7 +1115,7 @@ window.AVENIR = {
     errors: {
       other: { ru: "Не получилось. Попробуйте ещё раз.", en: "That did not work. Please try again." },
       offline: { ru: "Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.", en: "The server cannot be reached. Check your connection and try again." },
-      sync: { ru: "Пока не сохранено в аккаунте. Отправим при следующем открытии SPACE.", en: "Not saved to your account yet. It will be sent next time you open SPACE." },
+      sync: { ru: "Пока не сохранено в аккаунте. Отправим при следующем открытии каталога.", en: "Not saved to your account yet. It will be sent next time you open the catalogue." },
       invalid_credentials: { ru: "Почта или пароль не подходят.", en: "The email or password is wrong." },
       weak_password: { ru: "Слишком простой пароль: нужно не меньше 8 символов.", en: "This password is too weak: use at least 8 characters." },
       same_password: { ru: "Это ваш текущий пароль. Придумайте другой.", en: "This is your current password. Choose a different one." },
@@ -1090,13 +1128,14 @@ window.AVENIR = {
       reserved: { ru: "Это имя зарезервировано для команды AVENIR.", en: "This name is reserved for the AVENIR team." },
       username: { ru: "Username: латинские буквы, цифры и _, от 3 до 20 символов.", en: "Username: letters a–z, digits and _, 3 to 20 characters." },
       long: { ru: "Слишком длинный текст или список.", en: "A text or a list is too long." },
+      name: { ru: "Напишите, как к вам обращаться.", en: "Tell us what to call you." },
       agree: { ru: "Отметьте оба пункта, чтобы продолжить.", en: "Tick both boxes to continue." },
     },
   },
 
   privacy: {
     title: { ru: "Приватность", en: "Privacy Policy" },
-    updated: { ru: "Обновлено 29 декабря 2026", en: "Updated December 29, 2026" },
+    updated: { ru: "Обновлено 30 декабря 2026", en: "Updated December 30, 2026" },
     // `when: "closed"` is shown while accounts are closed, `when: "open"` once they are open
     parts: [
       {
@@ -1157,8 +1196,8 @@ window.AVENIR = {
       {
         title: { ru: "Кто ещё получает технические данные", en: "Who else receives technical data" },
         text: {
-          ru: "Сайт размещён на GitHub Pages, а шрифты загружаются с Google Fonts. Как и при открытии любого сайта, эти сервисы видят ваш IP-адрес и тип браузера и обрабатывают их по своим правилам.",
-          en: "The site is hosted on GitHub Pages, and its fonts load from Google Fonts. As with any website, these services see your IP address and browser type and handle them under their own policies.",
+          ru: "Сайт размещён на GitHub Pages. Как и при открытии любого сайта, этот сервис видит ваш IP-адрес и тип браузера и обрабатывает их по своим правилам.",
+          en: "The site is hosted on GitHub Pages. As with any website, this service sees your IP address and browser type and handles them under its own policies.",
         },
       },
       {
@@ -1222,7 +1261,7 @@ window.AVENIR = {
         },
       },
       {
-        title: { ru: "Возможности в SPACE", en: "Opportunities in SPACE" },
+        title: { ru: "Возможности в каталоге", en: "Opportunities in the catalogue" },
         text: {
           ru: "Программы, стипендии и конкурсы проводят другие организации. Даты, взносы и условия могут измениться, поэтому перед подачей проверяйте официальную страницу. Решения о приёме принимают организаторы.",
           en: "The programs, scholarships and competitions are run by other organisations. Dates, fees and rules can change, so check the official page before you apply. The organisers decide who is accepted.",
@@ -1238,15 +1277,15 @@ window.AVENIR = {
       {
         title: { ru: "Названия и материалы", en: "Names and content" },
         text: {
-          ru: "Названия программ и организаций принадлежат их владельцам. Упоминание в SPACE не означает партнёрства с AVENIR.",
-          en: "Names of programs and organisations belong to their owners. Being listed in SPACE does not mean a partnership with AVENIR.",
+          ru: "Названия программ и организаций принадлежат их владельцам. Упоминание в каталоге не означает партнёрства с AVENIR.",
+          en: "Names of programs and organisations belong to their owners. Being listed in the catalogue does not mean a partnership with AVENIR.",
         },
       },
       {
         title: { ru: "Изменения", en: "Changes" },
         text: {
-          ru: "Когда появятся аккаунты, PULSE и VISION, мы дополним эти условия и укажем новую дату вверху страницы.",
-          en: "When accounts, PULSE and VISION open, we will extend these terms and change the date at the top of the page.",
+          ru: "Когда откроются Pulse и Vision, мы дополним эти условия и укажем новую дату вверху страницы.",
+          en: "When Pulse and Vision open, we will extend these terms and change the date at the top of the page.",
         },
       },
       {
@@ -1262,13 +1301,13 @@ window.AVENIR = {
 
   guidelines: {
     title: { ru: "Правила сообщества", en: "Community Guidelines" },
-    updated: { ru: "Обновлено 29 декабря 2026", en: "Updated December 29, 2026" },
+    updated: { ru: "Обновлено 30 декабря 2026", en: "Updated December 30, 2026" },
     parts: [
       {
         title: { ru: "Где действуют правила", en: "Where these rules apply" },
         text: {
-          ru: "Во всём, что проводит AVENIR: на событиях, в Clubs, Chapters и каналах, а после открытия — в PULSE и VISION.",
-          en: "In everything AVENIR runs: events, clubs, chapters and channels, and in PULSE and VISION once they open.",
+          ru: "Во всём, что проводит AVENIR: на событиях, в Clubs, Chapters и каналах, а после открытия — в Pulse и Vision.",
+          en: "In everything AVENIR runs: events, clubs, chapters and channels, and in Pulse and Vision once they open.",
         },
       },
       {
@@ -1325,9 +1364,9 @@ window.AVENIR = {
   },
 
   footer: {
-    tagline: { ru: "AVENIR: место, где *возможности становятся ближе.*", en: "AVENIR: the place where *opportunities get closer.*" },
-    sections: { ru: "Разделы", en: "Explore" },
-    products: { ru: "Продукты", en: "Products" },
+    tagline: { ru: "Маленькие шаги сегодня создают глобальные возможности завтра.", en: "Small steps today create global opportunities tomorrow." },
+    rights: { ru: "Создаём то, что будет дальше.", en: "Building what comes next." },
+    world: { ru: "Глобальный взгляд. Общее будущее.", en: "A global vision. A shared future." },
     follow: { ru: "Соцсети", en: "Follow" },
     contact: { ru: "Связь", en: "Contact" },
     legal: { ru: "Документы", en: "Legal" },

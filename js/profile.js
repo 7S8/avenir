@@ -15,7 +15,7 @@
     document.title = head + " — AVENIR";
     const text = v => Array.isArray(v) ? `<ul>${v.map(x => `<li>${t(T.interests[x] || x)}</li>`).join("")}</ul>` : `<p>${esc(v)}</p>`;
     const place = p && [p.city, p.country].filter(Boolean).join(", "), parts = p ? PARTS.filter(k => p[k]?.length) : [];
-    $("#profile").innerHTML = !p ? `<a class="pill dark" href="index.html">AVENIR</a>` : `<div class="split"><div class="me">
+    $("#profile").innerHTML = !p ? `<a class="btn" href="index.html"><span>AVENIR</span></a>` : `<div class="top"><div class="me">
       <div class="who"><span class="face" aria-hidden="true">${p.is_official ? '<svg viewBox="' + window.AVENIR_SHAPES.mark.box + '"><path fill-rule="evenodd" d="' + window.AVENIR_SHAPES.mark.d + '"/></svg>' : esc([...p.display_name][0].toUpperCase())}</span><div>${p.bio ? `<p>${esc(p.bio)}</p>` : ""}${place ? `<p class="fine">${esc(place)}</p>` : ""}</div></div>
       ${note ? `<p class="fine">${t(T.profile[note])}</p><div class="more"><a href="account.html#edit">${t(T.home.edit)}</a></div>` : ""}
     </div><div class="about-parts">${parts.map(k => `<section><h2>${t(F[k])}</h2>${text(p[k])}</section>`).join("") || (p.is_official ? "" : `<p>${t(T.profile.empty)}</p>`)}</div></div>`;

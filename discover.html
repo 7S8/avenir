@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opportunities and deadlines — AVENIR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Scholarships, competitions, olympiads and summer programs: search, filters, saved items and a personal application tracker.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body data-page="discover">
+<a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR<i>.</i></b></a>
+    <nav id="menu" aria-label="AVENIR" data-list="nav"></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+      </div>
+      <div class="doors" data-list="doors"></div>
+      <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-head">
+    <p class="eyebrow" data-t="discover.eyebrow"></p>
+    <h1 data-rich="discover.title"></h1>
+    <p class="lead" data-t="discover.text"></p>
+  </section>
+
+  <section class="wrap tight" id="catalog">
+    <p class="notice" data-t="catalog.text"></p>
+    <form class="filters" id="filters">
+      <div class="search"><i data-icon="search"></i><input type="search" id="f-q" autocomplete="off"><button type="button" id="f-more" aria-expanded="false" aria-controls="picks"><i data-icon="sliders"></i></button></div>
+      <div class="picks" id="picks" hidden></div>
+      <div class="chips" id="types" role="group"></div>
+    </form>
+    <div class="count"><p id="shown" role="status"></p><p><button type="button" id="f-reset" data-t="catalog.reset" hidden></button><span id="f-sort" data-t="catalog.sort"></span></p></div>
+    <ul class="cards three" id="found"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR.</b></a>
+      <p data-t="footer.tagline"></p>
+    </div>
+    <nav class="links" aria-label="AVENIR" data-list="footnav"></nav>
+    <div class="legal">
+      <div><p>© <span id="year">2026</span> AVENIR. <span data-t="footer.rights"></span></p><p class="world"><i data-icon="earth"></i><span data-t="footer.world"></span></p></div>
+      <div data-list="papers"></div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status"></div>
+
+<script src="js/logo.js?v=28"></script>
+<script src="js/icons.js?v=28"></script>
+<script src="js/content.js?v=28"></script>
+<script src="js/cloud.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
+<script src="js/catalog.js?v=28"></script>
+</body>
+</html>

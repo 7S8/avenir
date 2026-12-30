@@ -3,157 +3,141 @@
 <head>
 <meta charset="utf-8">
 <title>AVENIR</title>
-<meta name="claude:search" content="Website of AVENIR, a digital ecosystem for young people, in English and Russian. The home page has a night Earth, three products (SPACE, PULSE, VISION) joined by one thin line, the nearest deadlines, values, projects, chapters and clubs, and partnerships. The SPACE page lists scholarships, competitions and summer programs with filters, saved items and a personal application tracker. Black background, white Inter type, thin silver lines, pink accents.">
+<meta name="claude:search" content="Website of AVENIR, a digital ecosystem for young people, in English and Russian. The home page opens with the headline Build what comes next and a card with three steps: Discover, Develop, Create. Discover lists scholarships, competitions and summer programs with filters; Space keeps saved items and applications; there are pages for Pulse, Vision, Clubs and Chapters, About, and sign-up. Near-black background, bold white uppercase Inter headlines, thin borders, pink buttons.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A connected digital ecosystem for the next generation: opportunities, people and projects in one place.">
-<meta name="theme-color" content="#08080A">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body data-page="home">
 <a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-<canvas id="symbols" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
-  <nav id="menu" data-list="nav"></nav>
-  <div class="tools">
-    <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
-      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR<i>.</i></b></a>
+    <nav id="menu" aria-label="AVENIR" data-list="nav"></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+      </div>
+      <div class="doors" data-list="doors"></div>
+      <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
-    <div class="doors" data-list="doors"></div>
-    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <canvas id="earth" aria-hidden="true"></canvas>
+  <section class="wrap hero" id="top">
     <div class="hero-copy">
-      <h1 data-lines="hero.title"><span>Build your future.</span><span>Create your impact.</span></h1>
-      <p data-t="hero.text">AVENIR is a global ecosystem connecting ambitious young people with opportunities, communities and the resources to turn their ideas into impact.</p>
-      <div class="acts">
-        <a class="pill" href="#products" data-t="hero.cta">Explore AVENIR</a>
-        <a class="pill ghost" href="about.html" data-t="hero.about">About us</a>
-      </div>
+      <p class="eyebrow" data-t="hero.eyebrow">The next generation starts here</p>
+      <h1 data-rich="hero.title" data-dot>Build what comes next.</h1>
+      <p class="lead" data-t="hero.text">A global ecosystem for ambitious young people to discover opportunities, develop ideas, build projects and create meaningful impact.</p>
+      <div class="acts"><a class="btn" href="discover.html"><span data-t="hero.cta"></span><i data-icon="up"></i></a><a class="btn ghost" href="#ecosystem"><span data-t="hero.about"></span><i data-icon="down"></i></a></div>
+      <p class="dash" data-t="hero.line"></p>
     </div>
-  </section>
-
-  <section class="wrap" id="products">
-    <div class="split head"><h2 data-t="products.title"></h2><p class="sub" data-t="products.text"></p></div>
-    <div class="trio" data-list="products"></div>
-    <div class="soonest">
-      <div><h3 data-t="catalog.next"></h3><a class="more-link" href="space.html" data-t="catalog.allItems"></a></div>
-      <ol data-list="soonest"></ol>
+    <div class="card frame">
+      <div class="frame-top"><span class="label" data-t="framework.title"></span><i data-icon="up"></i></div>
+      <ol data-list="framework"></ol>
+      <div class="frame-end"><p data-rich="framework.end"></p><a class="btn square" href="about.html" aria-label="About AVENIR" data-label="products.cta"><i data-icon="up"></i></a></div>
     </div>
+    <div class="under"><span data-t="hero.under"></span><a href="#ecosystem"><span class="label" data-t="hero.scroll"></span><i data-icon="down"></i></a></div>
   </section>
+  <div class="strip"><ul class="wrap" data-list="words"></ul></div>
 
-  <section class="wrap" id="about" data-symbols>
-    <p class="lit" data-lit="mission.lead"></p>
-    <div class="split why">
-      <h2 data-t="mission.title"></h2>
-      <div data-list="mission"></div>
+  <section class="wrap" id="ecosystem">
+    <p class="eyebrow num"><i>01</i><span data-t="products.eyebrow"></span></p>
+    <div class="top">
+      <div><h2 class="big" data-rich="products.title"></h2><p class="lead" data-t="products.text"></p></div>
+      <a class="go" href="about.html"><span data-t="products.cta"></span><i data-icon="up"></i></a>
     </div>
+    <div class="cards four" data-list="ecosystem"></div>
   </section>
 
-  <section class="wrap" id="values">
-    <h2 data-t="about.values.title"></h2>
-    <div class="values" data-list="values"></div>
+  <section class="wrap line" id="opportunities">
+    <p class="eyebrow num"><i>02</i><span data-t="discover.home"></span></p>
+    <div class="top">
+      <h2 class="big" data-rich="discover.title"></h2>
+      <a class="go" href="discover.html"><span data-t="catalog.allItems"></span><i data-icon="up"></i></a>
+    </div>
+    <ul class="cards three" id="found"></ul>
   </section>
 
-  <section class="wrap" id="gains">
-    <h2 data-t="gains.title"></h2>
-    <div class="gains" data-list="gains"></div>
+  <section class="wrap line" id="about">
+    <p class="eyebrow num"><i>03</i><span data-t="about.story.title"></span></p>
+    <div class="top">
+      <h2 class="big calm" data-t="about.story.lead"></h2>
+      <div class="text" data-list="story"></div>
+    </div>
+    <div class="cards three mini" data-list="values"></div>
   </section>
 
-  <section class="wrap" id="projects">
-    <div class="split head"><h2 data-t="projects.title"></h2><p class="sub" data-t="projects.text"></p></div>
-    <div class="works" data-list="projects"></div>
-  </section>
-
-  <section class="chapters" id="chapters">
-    <div class="wrap">
-      <div class="chapters-copy">
-        <h2 data-t="chapters.title"></h2>
-        <p class="sub" data-t="chapters.text"></p>
+  <section class="wrap line" id="chapters">
+    <p class="eyebrow num"><i>04</i><span data-t="chaptersPage.label"></span></p>
+    <div class="world-map">
+      <div>
+        <h2 class="big" data-t="chapters.title"></h2>
+        <p class="lead" data-t="chapters.text"></p>
         <div class="cities" id="cities"></div>
         <p class="city" id="city" role="status"></p>
         <ul class="duo" data-list="duo"></ul>
-        <div class="acts">
-          <a class="pill" href="contact.html?topic=chapter" data-write="chapter" data-t="chaptersPage.leader"></a>
-          <a class="pill ghost" href="contact.html?topic=club" data-write="club" data-t="chaptersPage.club"></a>
-        </div>
+        <div class="acts"><a class="btn" href="chapters.html#apply"><span data-t="write.apply.open"></span><i data-icon="up"></i></a><a class="btn ghost" href="chapters.html"><span data-t="ui.more"></span><i data-icon="right"></i></a></div>
       </div>
       <div class="globe"><canvas id="map" role="img"></canvas><canvas id="map-top" aria-hidden="true"></canvas></div>
     </div>
   </section>
 
-  <section class="band chrome" id="clubs">
-    <div class="wrap split">
-      <div>
-        <h2 data-t="start.title"></h2>
-        <p class="sub" data-t="start.text"></p>
-        <div class="tabs" id="plans"></div>
-      </div>
-      <div>
-        <ol class="rows steps" id="steps"></ol>
-        <p class="count"><span id="done" role="status"></span> <a data-write="plan" href="contact.html" data-t="start.write"></a></p>
-      </div>
-    </div>
+  <section class="wrap line" id="projects">
+    <p class="eyebrow num"><i>05</i><span data-t="projects.title"></span></p>
+    <h2 class="big" data-t="impact.title"></h2>
+    <dl data-list="stats"></dl>
+    <div class="cards two" data-list="projects"></div>
   </section>
 
-  <section class="wrap" id="impact">
-    <div class="split">
-      <h2 data-t="impact.title"></h2>
-      <dl data-list="stats"></dl>
+  <section class="wrap line" id="partnerships">
+    <p class="eyebrow num"><i>06</i><span data-t="partnersPage.eyebrow"></span></p>
+    <div class="top">
+      <div><h2 class="big" data-t="partners.title"></h2><p class="lead" data-t="partners.text"></p></div>
+      <a class="btn" href="contact.html?topic=partner" data-write="partner"><span data-t="partners.cta"></span><i data-icon="up"></i></a>
     </div>
+    <div class="cards three" data-list="partners"></div>
   </section>
 
-  <section class="band soft" id="partnerships">
-    <div class="wrap split">
-      <div>
-        <h2 data-t="partners.title"></h2>
-        <p class="sub" data-t="partners.text"></p>
-        <a class="pill dark" data-write="partner" href="contact.html?topic=partner" data-t="partners.cta"></a>
-      </div>
-      <ul class="rows" data-list="partners"></ul>
-    </div>
-  </section>
-
-  <section class="join" id="join">
-    <div class="wrap">
-      <h2 data-t="join.title"></h2>
+  <section class="wrap" id="join">
+    <div class="empty">
+      <span class="round"><span data-shape="mark"></span></span>
+      <h2 class="big calm" data-t="join.title"></h2>
       <p data-t="join.lead"></p>
-      <div class="follow" data-list="social"></div>
-      <p class="fine" data-t="join.text"></p>
+      <div class="acts" data-list="joinus"></div>
     </div>
-    <div class="ridge" aria-hidden="true"><div class="wrap"><svg viewBox="0 0 211.5 192.5"><path d="M-4000 192.5H0L106.5 0L132 57L139.5 45.5L211.5 192.5H4000"/><circle cx="106.5" cy="0" r="4.5"/></svg></div></div>
   </section>
 </main>
 
-<footer data-symbols>
-  <div class="wrap foot">
-    <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
-    <div><h2 data-t="footer.sections"></h2><div data-list="footnav"></div></div>
-    <div><h2 data-t="footer.products"></h2><div data-list="footproducts"></div></div>
-    <div data-list="follow"></div>
-    <div><h2 data-t="footer.legal"></h2><div data-list="papers"></div></div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR.</b></a>
+      <p data-t="footer.tagline"></p>
+    </div>
+    <nav class="links" aria-label="AVENIR" data-list="footnav"></nav>
+    <div class="legal">
+      <div><p>© <span id="year">2026</span> AVENIR. <span data-t="footer.rights"></span></p><p class="world"><i data-icon="earth"></i><span data-t="footer.world"></span></p></div>
+      <div data-list="papers"></div>
+    </div>
   </div>
-  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
-  <canvas data-word aria-hidden="true"></canvas>
 </footer>
 
 <div class="toast" role="status"></div>
 
-<script src="js/logo.js?v=27"></script>
-<script src="js/content.js?v=27"></script>
-<script src="js/cloud.js?v=27"></script>
-<script src="js/earth.js?v=27"></script>
-<script src="js/globe.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
-<script src="js/symbols.js?v=27"></script>
+<script src="js/logo.js?v=28"></script>
+<script src="js/icons.js?v=28"></script>
+<script src="js/content.js?v=28"></script>
+<script src="js/cloud.js?v=28"></script>
+<script src="js/earth.js?v=28"></script>
+<script src="js/globe.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
+<script src="js/catalog.js?v=28"></script>
 </body>
 </html>
