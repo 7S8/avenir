@@ -1365,6 +1365,7 @@ window.AVENIR = {
 
   footer: {
     tagline: { ru: "Маленькие шаги сегодня создают глобальные возможности завтра.", en: "Small steps today create global opportunities tomorrow." },
+    pages: { ru: "Страницы сайта", en: "Site pages" },
     rights: { ru: "Создаём то, что будет дальше.", en: "Building what comes next." },
     world: { ru: "Глобальный взгляд. Общее будущее.", en: "A global vision. A shared future." },
     follow: { ru: "Соцсети", en: "Follow" },

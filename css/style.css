@@ -188,7 +188,7 @@ a.card,.work,.chance{display:flex;flex-direction:column}
 .save[aria-pressed=true]{color:var(--hot)}
 .card .kind-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;min-height:26px;color:var(--soft);font-size:14px}
 .tag{padding:2px 9px;border:1px solid var(--edge);border-radius:4px;font-size:13px;color:var(--copy)}
-.chance h3{font-size:21px;font-weight:600}
+.chance .name{font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
 .where{display:flex;flex-wrap:wrap;gap:4px 22px}
 .where span{display:inline-flex;align-items:center;gap:8px}
 .where .i{width:17px;height:17px}
@@ -499,5 +499,6 @@ footer a:hover{color:var(--ink)}
   .btn.small{padding:8px 13px;gap:8px;font-size:14px}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:380px){.doors .i{display:none}}
 @media(max-width:359px){.doors .btn{display:none}.four:not(ol){grid-template-columns:minmax(0,1fr)}.choice.even{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

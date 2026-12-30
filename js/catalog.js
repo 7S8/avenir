@@ -108,12 +108,13 @@
   }
 
   /* One card. The whole card opens the details window. */
+  const H = page === "home" ? "h3" : "h2"; // the level of a card title under the headings of the page
   const card = i => {
     const my = track[i.id] || {}, status = K.statuses[my.status], id = esc(i.id), on = saved.has(i.id);
     return `<li class="card chance">
       <span class="card-top"><span class="badge">${icon(K.icons[key(i.type)])}</span></span>
       <p class="kind-line"><span>${t(i.type)}</span>${status ? `<span class="tag">${t(status)}</span>` : past(i) ? `<span class="tag">${t(K.closed)}</span>` : ""}</p>
-      <h3>${t(i.title)}</h3><p>${t(i.info)}</p>
+      <${H} class="name">${t(i.title)}</${H}><p>${t(i.info)}</p>
       <p class="where">${place(i)}</p>
       <div class="card-end"><span class="until">${icon("calendar")}<span>${until(i, K.by)}</span></span><button type="button" class="learn" data-open="${id}" aria-label="${t(K.learn)}: ${t(i.title)}"><span>${t(K.learn)}</span>${icon("up")}</button></div>
       <button type="button" class="save" data-save="${id}" aria-pressed="${on}" aria-label="${t(on ? K.saved : K.save)}: ${t(i.title)}">${icon("bookmark")}</button></li>`;
