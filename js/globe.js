@@ -121,7 +121,7 @@ void main(){
     gl.uniform2f(u.uC, place.x * dpr, (H - place.y) * dpr); gl.uniform1f(u.uR, place.r * dpr); gl.uniform1f(u.uPx, dpr);
     gl.uniform2f(u.uView, lat * rad, lon * rad); gl.uniform1f(u.uT, still.matches ? 0 : (now / 1000) % 1000); gl.uniform1f(u.uFlare, opt.flare ?? 1);
     gl.uniform1f(u.uReady, loaded < 2 ? 0 : still.matches ? 1 : Math.min(1, (now - readyAt) / 900));
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); canvas.classList.add("on"); // stays hidden until the first picture is ready
     opt.after?.(now);
     if (!still.matches || target || drag) wake();
   }

@@ -283,6 +283,8 @@ input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
 .globe canvas{position:absolute;inset:0;width:100%;height:100%}
 /* the edge of the picture melts into the page */
 #map{-webkit-mask-image:radial-gradient(circle closest-side,#000 88%,transparent);mask-image:radial-gradient(circle closest-side,#000 88%,transparent)}
+#map{opacity:0;transition:opacity .6s}
+#map.on{opacity:1}
 #map-top{pointer-events:none}
 .cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .cities button{min-height:44px;padding:0 16px;border-radius:var(--r);border:1px solid var(--edge)}
