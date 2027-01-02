@@ -49,15 +49,18 @@
   const openNow = () => { const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return C.catalog.items.filter(x => !dated(x) || day(x.deadline) >= today); };
   const rows = items => items.map(p => `<li class="item"><h3>${p.href ? link(p.href, t(p.title || p.name)) : t(p.title || p.name)}</h3><p>${t(p.text)}</p>${p.status ? state(p.status) : ""}</li>`).join("");
 
+  // while accounts are closed, the texts under `closed` take the place of the usual ones
+  if (!CLOUD.open) for (const o of [C.join, ...C.products.items, ...C.about.approach.more]) Object.assign(o, o.closed);
+
   /* Lists built from content.js */
   const lists = {
     // on a phone the menu also holds the pages marked `more` and the way into an account
     nav: () => [...C.nav.filter(n => n.id !== "partners"), ...C.nav.filter(n => n.id === "partners"),
-      { id: "account", more: true, href: "account.html" + (CLOUD.signedIn() ? "" : "#in"), label: CLOUD.signedIn() ? C.ui.me : C.ui.both }]
+      ...(CLOUD.open ? [{ id: "account", more: true, href: "account.html" + (CLOUD.signedIn() ? "" : "#in"), label: CLOUD.signedIn() ? C.ui.me : C.ui.both }] : [])]
       .map(n => link(n.href, `<span>${t(n.label)}</span>${icon("up")}`, ` data-nav="${esc(n.id)}"${n.more ? ' class="extra"' : ""}`)).join(""),
     footnav: () => C.nav.filter(n => n.id !== "home").map(n => link(n.href, t(n.label))).join("") + link(write(), t(C.footer.contact)),
     // Log in and Join, or My profile for a person who is signed in
-    doors: () => !CLOUD.open ? `<button type="button" class="signin" data-soon="accountSoon">${t(C.ui.signin)}</button>` + btn("account.html", C.ui.join, "up", "small")
+    doors: () => !CLOUD.open ? `<button type="button" class="signin" data-soon="accountSoon">${t(C.ui.signin)}</button>` + btn("index.html#join", C.ui.join, "up", "small")
       : CLOUD.signedIn() ? btn("account.html", C.ui.me, "user", "small ghost")
       : link("account.html#in", t(C.ui.signin), ' class="signin"') + btn("account.html#join", C.ui.join, "up", "small"),
 
@@ -72,7 +75,7 @@
     projects: () => C.projects.items.map(p => `<article class="card work"><span class="kind">${t(p.kind)}</span><h3>${t(p.title)}</h3><p>${t(p.text)}</p>${p.details ? `<p class="fine">${t(p.details)}</p>` : ""}${
       p.url ? `<a class="go" href="${esc(to(p.url))}"${ext(p.url)}><span>${t(p.action || C.ui.more)}</span>${icon("up")}</a>` : ""}</article>`).join(""),
     partners: () => C.partners.items.map(o => link(o.href, `<h3>${t(o.title)}</h3><p>${t(o.text)}</p>`, ' class="card"')).join(""),
-    joinus: () => btn(CLOUD.signedIn() ? "account.html" : "account.html#join", CLOUD.signedIn() ? C.ui.me : C.join.go) + btn("discover.html", C.join.platform, "right", "ghost"),
+    joinus: () => !CLOUD.open ? btn("discover.html", C.join.platform, "right") + btn("chapters.html#apply", C.join.club, "up", "ghost") : btn(CLOUD.signedIn() ? "account.html" : "account.html#join", CLOUD.signedIn() ? C.ui.me : C.join.go) + btn("discover.html", C.join.platform, "right", "ghost"),
 
     social: () => networks.map(s => link(s.url, shape(s.id) + esc(s.name), ' class="btn ghost"')).join(""),
     papers: () => ["privacy", "terms", "guidelines"].map(k => link(k + ".html", t(C[k].title))).join("") + social() + link(mail, esc(C.contact.email)),
@@ -246,5 +249,5 @@
     steps(); cities();
   };
   hot?.ready ? hot.ready(restore) : restore(hot?.data);
-  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }); // no long ride from the top when another page led here
 }

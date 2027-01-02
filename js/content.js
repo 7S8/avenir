@@ -31,7 +31,7 @@
   - A line break in a title is written as \n. In a title, *stars* mark the soft pink words.
 */
 window.AVENIR = {
-  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: true },
+  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: false },
 
   meta: {
     home: {
@@ -43,7 +43,7 @@ window.AVENIR = {
     },
     space: {
       title: { ru: "AVENIR Space: сохранённое и мои заявки", en: "AVENIR Space: saved items and my applications" },
-      description: { ru: "Личное пространство AVENIR: сохранённые возможности, статусы заявок и профиль.", en: "Your personal AVENIR workspace: saved opportunities, application statuses and your profile." },
+      description: { ru: "Личное пространство AVENIR: сохранённые возможности и статусы заявок.", en: "Your personal AVENIR workspace: saved opportunities and application statuses." },
     },
     discover: {
       title: { ru: "Возможности и дедлайны — AVENIR", en: "Opportunities and deadlines — AVENIR" },
@@ -170,6 +170,7 @@ window.AVENIR = {
         name: "Space", icon: "space", status: "live", href: "space.html",
         label: { ru: "Ваше личное пространство", en: "Your personal workspace" },
         text: { ru: "Сохраняйте возможности, ведите заявки и заполняйте профиль.", en: "Save opportunities, track applications and build your profile." },
+        closed: { text: { ru: "Сохраняйте возможности и ведите заявки.", en: "Save opportunities and track applications." } },
       },
       {
         name: "Pulse", icon: "pulse", status: "soon", href: "pulse.html",
@@ -676,6 +677,13 @@ window.AVENIR = {
     },
     go: { ru: "Создать аккаунт", en: "Create account" },
     platform: { ru: "Смотреть возможности", en: "See opportunities" },
+    club: { ru: "Открыть Club или Chapter", en: "Start a Club or a Chapter" },
+    closed: {
+      lead: {
+        ru: "Аккаунты скоро откроются. Уже сейчас можно искать возможности, сохранять их в Space и подать заявку на свой Club или Chapter.",
+        en: "Accounts open soon. Today you can already explore opportunities, save them in Space and apply to start your own Club or Chapter.",
+      },
+    },
   },
 
   about: {
@@ -745,6 +753,7 @@ window.AVENIR = {
         {
           title: { ru: "Один аккаунт", en: "One account" }, status: "live", href: "account.html",
           text: { ru: "Сейчас он открывает Space и профиль, а позже подойдёт для Pulse и Vision.", en: "Today it opens Space and your profile, and later it will work in Pulse and Vision." },
+          closed: { status: "soon", href: "", text: { ru: "Один аккаунт для Space, Pulse и Vision.", en: "One account for Space, Pulse and Vision." } },
         },
         {
           title: "AVENIR Clubs & Chapters", href: "chapters.html",

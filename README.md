@@ -33,7 +33,7 @@ To use your own domain, enter it under **Custom domain** on the same page.
 
 ## Accounts (Supabase)
 
-The database is the Supabase project **AVENIR** (Frankfurt). `accounts.open` in `js/content.js` is the switch: with `true` anyone can sign up, with `false` visitors see "Accounts open soon" and nothing is sent anywhere (the team can still try accounts at `account.html?try`; `account.html?try=off` leaves the test).
+The database is the Supabase project **AVENIR** (Frankfurt). `accounts.open` in `js/content.js` is the switch: with `true` anyone can sign up, with `false` visitors see "Accounts open soon" and nothing is sent anywhere (the team can still try accounts at `account.html?try`; `account.html?try=off` leaves the test). Texts under `closed` in `js/content.js` take the place of the usual ones while the switch is `false`.
 
 What accounts need:
 
