@@ -3,13 +3,13 @@
   The part after # in the address chooses the screen. Texts are in content.js, `account`.
 */
 {
-  const { $, $$, C, raw, t, esc, list, store, toast, render, onRender } = window.AVENIR_PAGE, CLOUD = window.AVENIR_CLOUD, T = C.account, F = T.fields;
+  const { $, $$, C, raw, t, esc, icon, btn, list, store, toast, render, onRender } = window.AVENIR_PAGE, CLOUD = window.AVENIR_CLOUD, T = C.account, F = T.fields;
   const TEXTS = ["bio", "country", "city", "about", "education", "experience", "projects", "achievements"], LISTS = ["skills", "languages"];
-  const TERMS = "2026-12-25"; // the version of the terms a person agrees to
+  const TERMS = "2026-12-30"; // the version of the terms a person agrees to
   const here = location.origin + location.pathname;
 
   /* State */
-  let me = null, user = null, forced = CLOUD.open ? "" : "closed", mail = "", view = "", busy = false, following = [];
+  let me = null, user = null, named = "", forced = CLOUD.open ? "" : "closed", mail = "", view = "", busy = false, following = [];
 
   /* Pieces of a form */
   const input = (name, { label = F[name], hint, type = "text", value = "", attr = "", rows, only } = {}) => `<div class="field"><label for="i-${name}">${t(label)}</label>${
@@ -18,38 +18,38 @@
   const onlyMe = part => `<label class="only"><input type="checkbox" name="hidden" value="${part}"${me.hidden.includes(part) ? " checked" : ""}>${t(T.edit.only)}</label>`;
   const secret = (name, label, auto, hint) => `<div class="field"><label for="i-${name}">${t(label)}</label><div class="secret"><input id="i-${name}" name="${name}" type="password" autocomplete="${auto}" required${
     auto === "new-password" ? ' minlength="8"' : ""}><button type="button" data-show aria-controls="i-${name}">${t(F.show)}</button></div>${hint ? `<small>${t(hint)}</small>` : ""}</div>`;
-  const email = () => input("email", { type: "email", value: mail, attr: 'autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required' });
-  const form = (name, inner, go, more = "", attr = "") => `<form class="form" data-do="${name}" novalidate ${attr}>${inner}<p class="err" role="alert"></p><button class="pill dark">${t(go)}</button></form>${more && `<div class="more">${more}</div>`}`;
+  const email = () => input("email", { type: "email", value: mail, attr: 'placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required' });
+  const form = (name, inner, go, more = "", attr = "") => `<form class="form" data-do="${name}" novalidate ${attr}>${inner}<p class="err" role="alert"></p><button class="btn wide"><span>${t(go)}</span>${icon("up")}</button></form>${more && `<div class="more">${more}</div>`}`;
   const a = (href, v) => `<a href="${href}">${t(v)}</a>`;
   const linked = (v, urls) => { let i = 0; return t(v).replace(/\*([^*]+)\*/g, (_, s) => `<a href="${urls[i++]}" target="_blank">${s}</a>`); };
   const interests = () => `<fieldset class="field"><legend>${t(F.interests)}</legend><div class="choice">${Object.entries(T.interests).map(([k, v]) =>
     `<label><input type="checkbox" name="interests" value="${k}"${me.interests.includes(k) ? " checked" : ""}><span>${t(v)}</span></label>`).join("")}</div></fieldset>`;
-  const names = () => input("display_name", { value: me.display_name || "", hint: F.nameHint, attr: 'autocomplete="nickname" maxlength="60" required' })
+  const names = () => input("display_name", { value: me.display_name || (user.user_metadata?.name || "").slice(0, 60), hint: F.nameHint, attr: 'autocomplete="nickname" maxlength="60" required' })
     + input("username", { value: me.username || "", hint: F.usernameHint, attr: 'autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" required aria-describedby="h-username"' });
   const face = () => `<span class="face" aria-hidden="true">${esc([...(me.display_name || "?")][0].toUpperCase())}</span>`;
-  const row = (title, text, tag = "", href) => `<li class="item"><h3>${href ? `<a href="${href}">${title}</a>` : title}${tag && `<span class="tag">${tag}</span>`}</h3><p>${text}</p></li>`;
+  const row = (title, text, tag = "", href) => `<li class="item"><h3>${href ? `<a href="${href}">${title}</a>` : title}</h3><p>${text}</p>${tag && `<span class="status">${tag}</span>`}</li>`;
 
   /* Screens */
   const SCREENS = {
-    join: () => form("join", email() + secret("password", F.password, "new-password", F.passwordHint)
+    join: () => form("join", input("full_name", { value: named, attr: `autocomplete="name" maxlength="60" placeholder="${t(F.nameHolder)}" required` }) + email() + secret("password", F.password, "new-password", F.passwordHint)
       + `<label class="check"><input type="checkbox" name="age" required><span>${t(F.age)}</span></label>
         <label class="check"><input type="checkbox" name="agree" required><span>${linked(F.agree, ["terms.html", "privacy.html"])}</span></label>
         <p class="fine">${t(F.follow)}</p>`, T.join.go, a("#in", T.join.have)),
     in: () => form("in", email() + secret("password", F.password, "current-password"), T.in.go, a("#forgot", T.in.forgot) + a("#join", T.in.none)),
     forgot: () => form("forgot", email(), T.forgot.go, a("#in", T.in.go)),
-    sent: () => `<div class="form"><p><b>${esc(mail)}</b></p><p>${t(T.sent.hint)}</p><p class="err" role="alert"></p><button type="button" class="pill dark" data-act="again">${t(T.sent.again)}</button></div><div class="more">${a("#in", T.in.go)}</div>`,
+    sent: () => `<div class="form"><p><b>${esc(mail)}</b></p><p>${t(T.sent.hint)}</p><p class="err" role="alert"></p><button type="button" class="btn ghost" data-act="again">${t(T.sent.again)}</button></div><div class="more">${a("#in", T.in.go)}</div>`,
     fresh: () => form("fresh", secret("password", F.fresh, "new-password", F.passwordHint), T.fresh.go),
     start: () => form("start", names() + input("country", { value: me.country, hint: F.optional, attr: 'autocomplete="country-name" maxlength="60"' }) + interests(), T.start.go, `<button type="button" data-act="out">${t(T.home.out)}</button>`),
     home: () => {
       const count = (n, v) => `${t(v)}: ${n}`;
-      return `<div class="split"><div class="me">
+      return `<div class="top"><div class="me">
         <div class="who">${face()}<div><h2>${esc(me.display_name)}</h2><p class="fine">@${esc(me.username)}</p></div></div>
         ${me.bio ? `<p class="sub">${esc(me.bio)}</p>` : ""}
         <p class="fine">${t(F.visibility)}: ${t(T.visibility[me.visibility])}</p>
         <div class="more">${a("#edit", T.home.edit)}${a("profile.html?u=" + encodeURIComponent(me.username), T.home.preview)}${a("#settings", T.home.settings)}<button type="button" data-act="out">${t(T.home.out)}</button></div>
       </div><ul class="rows people">${
-        row(count(list("saved").length, T.home.saved), "SPACE", "", "space.html#saved")
-        + row(count(Object.keys(store.get("tracker", {})).length, T.home.mine), "SPACE", "", "space.html#mine")
+        row(count(list("saved").length, T.home.saved), "Space", "", "space.html#saved")
+        + row(count(Object.keys(store.get("tracker", {})).length, T.home.mine), "Space", "", "space.html#mine")
         + C.products.items.filter(p => p.status === "soon").map(p => row(t(p.name), t(p.text), t(C.ui.soon))).join("")
         + following.map(f => row(esc(f.display_name), f.is_system_follow ? t(T.home.systemText) : "@" + esc(f.username), f.is_system_follow ? t(T.home.system) : "", "profile.html?u=" + encodeURIComponent(f.username))).join("")}</ul></div>`;
     },
@@ -66,11 +66,11 @@
       T.edit.go, a("#", T.edit.back), `data-view="${me.visibility}"`),
     settings: () => `<div class="setting"><h2>${t(F.email)}</h2><p>${esc(user.email)}</p></div>
       <div class="setting"><h2>${t(T.settings.password)}</h2>${form("password", secret("current", F.current, "current-password") + secret("password", F.fresh, "new-password", F.passwordHint), T.fresh.go)}</div>
-      <div class="setting"><h2>${t(T.settings.data)}</h2><p>${t(T.settings.dataText)}</p><button type="button" class="pill dark" data-act="download">${t(T.settings.download)}</button></div>
+      <div class="setting"><h2>${t(T.settings.data)}</h2><p>${t(T.settings.dataText)}</p><button type="button" class="btn ghost" data-act="download">${t(T.settings.download)}</button></div>
       <div class="setting"><h2>${t(T.settings.remove)}</h2><p>${t(T.settings.removeText)}</p>${form("remove", secret("gone", F.current, "current-password"), T.settings.remove)}</div>
       <div class="more">${a("#", T.edit.back)}</div>`,
-    gone: () => `<a class="pill dark" href="space.html">${t(T.space)}</a>`,
-    closed: () => `<a class="pill dark" href="space.html">${t(T.space)}</a>`,
+    gone: () => btn("discover.html", T.space),
+    closed: () => btn("discover.html", T.space),
   };
   const wanted = () => {
     if (forced) return forced;
@@ -83,6 +83,7 @@
     const next = wanted(), box = $("#account"), old = next === view && $("form", box) ? $$("input, textarea", box).map(e => [e.value, e.checked]) : null;
     view = next;
     const own = view === "home" && me;
+    $("#screen").dataset.view = view;
     $("#a-title").textContent = raw(T[view].title) + (own ? ", " + me.display_name : "");
     $("#a-text").textContent = raw(T[view].text);
     box.innerHTML = SCREENS[view]();
@@ -120,9 +121,10 @@
 
   const DO = {
     async join(c, d) {
-      mail = d.email.trim();
-      await CLOUD.ask(c.auth.signUp({ email: mail, password: d.password, options: { emailRedirectTo: here, data: { terms: TERMS, lang: document.documentElement.lang } } }));
-      go("sent");
+      mail = d.email.trim(); named = d.full_name.trim();
+      const { session } = await CLOUD.ask(c.auth.signUp({ email: mail, password: d.password, options: { emailRedirectTo: here, data: { name: named, terms: TERMS, lang: document.documentElement.lang } } }));
+      if (!session) return go("sent");
+      await load(); render(); go(); // no letter to wait for when email confirmation is switched off
     },
     async in(c, d) {
       mail = d.email.trim();
@@ -171,9 +173,9 @@
   const root = $("#account");
   root.addEventListener("submit", e => {
     e.preventDefault();
-    const box = e.target, data = new FormData(box), d = Object.fromEntries(data), miss = $$("input, textarea", box).find(i => !i.checkValidity());
-    if (miss) return say(box, miss.type === "checkbox" ? T.errors.agree : { username: T.errors.username, email: T.errors.email_address_invalid, password: T.errors.weak_password, current: T.errors.invalid_credentials, gone: T.errors.invalid_credentials }[miss.name] || T.errors.other, miss);
-    run(box, $("button.pill", box), c => DO[box.dataset.do](c, d, k => data.getAll(k), box));
+    const box = e.target, data = new FormData(box), d = Object.fromEntries(data), miss = $$("input, textarea", box).find(i => !i.checkValidity() || i.required && i.type !== "password" && !i.value.trim());
+    if (miss) return say(box, miss.type === "checkbox" ? T.errors.agree : { username: T.errors.username, full_name: T.errors.name, display_name: T.errors.name, email: T.errors.email_address_invalid, password: T.errors.weak_password, current: T.errors.invalid_credentials, gone: T.errors.invalid_credentials }[miss.name] || T.errors.other, miss);
+    run(box, $("button.btn", box), c => DO[box.dataset.do](c, d, k => data.getAll(k), box));
   });
   root.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;

@@ -5,100 +5,86 @@
 <title>Chapters and Clubs — AVENIR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What AVENIR Local Chapters and Clubs are, and how to start one.">
-<meta name="theme-color" content="#08080A">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body data-page="chapters">
 <a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-<canvas id="symbols" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
-  <nav id="menu" data-list="nav"></nav>
-  <div class="tools">
-    <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
-      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR<i>.</i></b></a>
+    <nav id="menu" aria-label="Menu" data-label="ui.menu" data-list="nav"></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+      </div>
+      <div class="doors" data-list="doors"></div>
+      <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
-    <div class="doors" data-list="doors"></div>
-    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <main id="main">
   <section class="wrap page-head">
-    <h1 class="plain" data-t="chaptersPage.title"></h1>
-    <p class="sub" data-t="chaptersPage.text"></p>
+    <p class="eyebrow" data-t="chaptersPage.eyebrow"></p>
+    <h1 data-rich="chaptersPage.title"></h1>
+    <p class="lead" data-t="chaptersPage.text"></p>
   </section>
 
-  <section class="wrap next">
-    <h2 data-t="chaptersPage.what"></h2>
-    <div class="trio pair" data-list="kinds"></div>
-    <div class="night" data-list="active"></div>
+  <section class="wrap tight">
+    <div data-list="active"></div>
+    <div class="cards two" data-list="kinds"></div>
   </section>
 
-  <section class="band chrome">
-    <div class="wrap split">
-      <h2 data-t="chaptersPage.gain.title"></h2>
-      <ul class="rows" data-list="perks"></ul>
-    </div>
+  <section class="wrap line">
+    <h2 data-t="chaptersPage.gain.title"></h2>
+    <ol class="cards four mini" data-list="perks"></ol>
   </section>
 
-  <section class="band chrome" id="lead">
-    <div class="wrap split">
+  <section class="wrap line" id="start">
+    <p class="eyebrow" data-t="start.eyebrow"></p>
+    <div class="top side">
       <div>
-        <h2 data-t="chaptersPage.lead"></h2>
-        <p class="sub" data-t="chaptersPage.leadText"></p>
-        <p class="sub" data-t="chaptersPage.why"></p>
+        <h2 class="big" data-rich="start.title"></h2>
+        <p class="lead" data-t="start.text"></p>
+        <div class="tabs" id="plans" role="group"></div>
+        <ol class="steps" id="steps"></ol>
+        <p class="fine" id="done" role="status"></p>
+        <div class="text"><p data-t="chaptersPage.leadText"></p><p data-t="chaptersPage.why"></p></div>
       </div>
-      <div>
-        <h3 class="cap" data-t="chaptersPage.tell"></h3>
-        <ul class="rows" data-list="asks"></ul>
-        <div class="acts below">
-          <a class="pill" data-write="chapter" href="contact.html?topic=chapter" data-t="chaptersPage.leader"></a>
-          <a class="pill ghost" data-write="club" href="contact.html?topic=club" data-t="chaptersPage.club"></a>
-        </div>
+      <div class="card form-card" id="apply">
+        <h2 class="calm" data-t="write.apply.open"></h2>
+        <form class="form" id="write" data-topics="club,chapter" novalidate></form>
       </div>
     </div>
   </section>
-
-  <section class="band chrome" id="clubs">
-    <div class="wrap split">
-      <div>
-        <h2 data-t="start.title"></h2>
-        <p class="sub" data-t="start.text"></p>
-        <div class="tabs" id="plans"></div>
-      </div>
-      <div>
-        <ol class="rows steps" id="steps"></ol>
-        <p class="count"><span id="done" role="status"></span> <a data-write="plan" href="contact.html" data-t="start.write"></a></p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer data-symbols>
-  <div class="wrap foot">
-    <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
-    <div><h2 data-t="footer.sections"></h2><div data-list="footnav"></div></div>
-    <div><h2 data-t="footer.products"></h2><div data-list="footproducts"></div></div>
-    <div data-list="follow"></div>
-    <div><h2 data-t="footer.legal"></h2><div data-list="papers"></div></div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR.</b></a>
+      <p data-t="footer.tagline"></p>
+    </div>
+    <nav class="links" aria-label="Site pages" data-label="footer.pages" data-list="footnav"></nav>
+    <div class="legal">
+      <div><p>© <span id="year">2026</span> AVENIR. <span data-t="footer.rights"></span></p><p class="world"><i data-icon="earth"></i><span data-t="footer.world"></span></p></div>
+      <div data-list="papers"></div>
+    </div>
   </div>
-  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
-  <canvas data-word aria-hidden="true"></canvas>
 </footer>
 
 <div class="toast" role="status"></div>
 
-<script src="js/logo.js?v=27"></script>
-<script src="js/content.js?v=27"></script>
-<script src="js/cloud.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
-<script src="js/symbols.js?v=27"></script>
+<script src="js/logo.js?v=28"></script>
+<script src="js/icons.js?v=28"></script>
+<script src="js/content.js?v=28"></script>
+<script src="js/cloud.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
+<script src="js/contact.js?v=28"></script>
 </body>
 </html>

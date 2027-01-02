@@ -2,75 +2,79 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AVENIR VISION: turn ideas into visible impact</title>
+<title>AVENIR Vision: turn ideas into visible impact</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="VISION is the AVENIR project showcase, now in development: projects, founder stories and portfolios.">
-<meta name="theme-color" content="#08080A">
+<meta name="description" content="Vision is the AVENIR project showcase, now in development: projects, founder stories and portfolios.">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body data-page="vision">
 <a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-<canvas id="symbols" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
-  <nav id="menu" data-list="nav"></nav>
-  <div class="tools">
-    <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
-      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR<i>.</i></b></a>
+    <nav id="menu" aria-label="Menu" data-label="ui.menu" data-list="nav"></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+      </div>
+      <div class="doors" data-list="doors"></div>
+      <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
-    <div class="doors" data-list="doors"></div>
-    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <main id="main">
   <section class="wrap page-head">
-    <span class="tag" data-t="ui.soon"></span>
-    <h1><span data-t="vision.title"></span></h1>
-    <p class="mid lead-in" data-t="vision.lead"></p>
-    <p class="sub" data-t="vision.text"></p>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <div class="stay">
-        <h2 data-t="vision.plan"></h2>
-        <p class="sub" data-t="vision.planText"></p>
-        <div class="scene" data-sign="vision"></div>
-      </div>
-      <ul class="rows" data-list="plan"></ul>
-    </div>
+    <p class="eyebrow" data-t="vision.eyebrow"></p>
+    <h1 data-rich="vision.title"></h1>
+    <p class="lead" data-t="vision.text"></p>
   </section>
 
   <section class="wrap">
+    <div class="empty">
+      <span class="round"><i data-icon="vision"></i></span>
+      <h2 class="calm" data-t="vision.room"></h2>
+      <p data-t="vision.roomText"></p>
+      <span class="status" data-t="ui.soon"></span>
+    </div>
+  </section>
+
+  <section class="wrap line">
+    <h2 data-t="vision.plan"></h2>
+    <ol class="cards three mini" data-list="plan"></ol>
+  </section>
+
+  <section class="wrap line">
     <h2 data-t="vision.now"></h2>
-    <div class="offers" data-list="now"></div>
+    <div class="cards two" data-list="now"></div>
   </section>
 </main>
 
-<footer data-symbols>
-  <div class="wrap foot">
-    <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
-    <div><h2 data-t="footer.sections"></h2><div data-list="footnav"></div></div>
-    <div><h2 data-t="footer.products"></h2><div data-list="footproducts"></div></div>
-    <div data-list="follow"></div>
-    <div><h2 data-t="footer.legal"></h2><div data-list="papers"></div></div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR.</b></a>
+      <p data-t="footer.tagline"></p>
+    </div>
+    <nav class="links" aria-label="Site pages" data-label="footer.pages" data-list="footnav"></nav>
+    <div class="legal">
+      <div><p>© <span id="year">2026</span> AVENIR. <span data-t="footer.rights"></span></p><p class="world"><i data-icon="earth"></i><span data-t="footer.world"></span></p></div>
+      <div data-list="papers"></div>
+    </div>
   </div>
-  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
-  <canvas data-word aria-hidden="true"></canvas>
 </footer>
 
 <div class="toast" role="status"></div>
 
-<script src="js/logo.js?v=27"></script>
-<script src="js/content.js?v=27"></script>
-<script src="js/cloud.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
-<script src="js/symbols.js?v=27"></script>
+<script src="js/logo.js?v=28"></script>
+<script src="js/icons.js?v=28"></script>
+<script src="js/content.js?v=28"></script>
+<script src="js/cloud.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
 </body>
 </html>

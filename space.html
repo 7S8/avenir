@@ -2,80 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AVENIR SPACE</title>
+<title>AVENIR Space: saved items and my applications</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Scholarships, competitions, olympiads and summer programs: search, filters, saved items and a personal application tracker.">
-<meta name="theme-color" content="#08080A">
+<meta name="description" content="Your personal AVENIR workspace: saved opportunities and application statuses.">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body data-page="space">
 <a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-<canvas id="symbols" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><span data-shape="word"></span></a>
-  <nav id="menu" data-list="nav"></nav>
-  <div class="tools">
-    <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
-      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR<i>.</i></b></a>
+    <nav id="menu" aria-label="Menu" data-label="ui.menu" data-list="nav"></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+      </div>
+      <div class="doors" data-list="doors"></div>
+      <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
-    <div class="doors" data-list="doors"></div>
-    <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <main id="main">
   <section class="wrap page-head">
-    <h1><span data-t="space.title">SPACE</span></h1>
-    <p class="sub" data-t="space.text">Scholarships, competitions, olympiads and summer programs. Find them, save them and mark how far you are.</p>
+    <p class="eyebrow" data-t="space.eyebrow"></p>
+    <h1 data-rich="space.title"></h1>
+    <p class="lead" data-t="space.text"></p>
   </section>
 
-  <section class="band soft" id="catalog">
-    <div class="wrap split">
-      <div class="stay">
-        <p data-t="catalog.text"></p>
-        <form class="filters" id="filters">
-          <input type="search" id="f-q" autocomplete="off">
-          <div class="two" id="picks"></div>
-          <div class="two">
-            <button type="button" class="chip" id="f-saved" aria-pressed="false" data-t="catalog.savedOnly"></button>
-            <button type="button" class="chip" id="f-mine" aria-pressed="false" data-t="catalog.mine"></button>
-            <button type="button" class="chip" id="f-reset" data-t="catalog.reset"></button>
-          </div>
-          <p class="fine" data-t="catalog.privacy"></p>
-        </form>
-      </div>
-      <div>
-        <p class="count" id="shown" role="status"></p>
-        <ul class="rows" id="found"></ul>
-      </div>
-    </div>
+  <section class="wrap tight">
+    <div id="door"></div>
+    <div class="tabs" id="tabs" role="group"></div>
+    <ul class="cards three" id="found"></ul>
+    <p class="fine" data-t="catalog.privacy"></p>
   </section>
 </main>
 
-<footer data-symbols>
-  <div class="wrap foot">
-    <div class="lead"><p class="tagline" data-lit="footer.tagline"></p><div data-list="mail"></div></div>
-    <div><h2 data-t="footer.sections"></h2><div data-list="footnav"></div></div>
-    <div><h2 data-t="footer.products"></h2><div data-list="footproducts"></div></div>
-    <div data-list="follow"></div>
-    <div><h2 data-t="footer.legal"></h2><div data-list="papers"></div></div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html" aria-label="AVENIR"><span data-shape="mark"></span><b>AVENIR.</b></a>
+      <p data-t="footer.tagline"></p>
+    </div>
+    <nav class="links" aria-label="Site pages" data-label="footer.pages" data-list="footnav"></nav>
+    <div class="legal">
+      <div><p>© <span id="year">2026</span> AVENIR. <span data-t="footer.rights"></span></p><p class="world"><i data-icon="earth"></i><span data-t="footer.world"></span></p></div>
+      <div data-list="papers"></div>
+    </div>
   </div>
-  <div class="wrap legal"><span>© <span id="year">2026</span> AVENIR</span><a href="#main" data-t="footer.top"></a></div>
-  <canvas data-word aria-hidden="true"></canvas>
 </footer>
 
 <div class="toast" role="status"></div>
 
-<script src="js/logo.js?v=27"></script>
-<script src="js/content.js?v=27"></script>
-<script src="js/cloud.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
-<script src="js/space.js?v=27"></script>
-<script src="js/symbols.js?v=27"></script>
+<script src="js/logo.js?v=28"></script>
+<script src="js/icons.js?v=28"></script>
+<script src="js/content.js?v=28"></script>
+<script src="js/cloud.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
+<script src="js/catalog.js?v=28"></script>
 </body>
 </html>
