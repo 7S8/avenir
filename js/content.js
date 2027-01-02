@@ -31,7 +31,7 @@
   - A line break in a title is written as \n. In a title, *stars* mark the soft pink words.
 */
 window.AVENIR = {
-  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: false },
+  accounts: { url: "https://ekxisxkjttxirluyfodo.supabase.co", key: "sb_publishable_HETTIxIV3dOnzdfN91ZTBw_vxVOeChN", open: true },
 
   meta: {
     home: {
